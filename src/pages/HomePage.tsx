@@ -7,9 +7,8 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import ungaImage from "@/assets/unga-summit.jpg";
-import lpFlyer from "@/assets/lp-banner.png";
-import founderProfile from "@/assets/founder-glow.png";
-import envirocastBg from "@/assets/envirocast-bg.png";
+import lpWhiteFlyer from "@/assets/lp-white.png";
+import founderProfile from "@/assets/founder-new.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -98,7 +97,7 @@ const StatTabs = () => {
 export default function HomePage() {
   return (
     <Layout>
-      {/* Hero Section - Varied Gradient */}
+      {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-[120px] animate-pulse" />
@@ -140,7 +139,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The Urgency (Statistics) - Varied Background */}
+      {/* The Urgency (Statistics) */}
       <section className="section-padding bg-gradient-to-b from-background to-secondary/30 border-t border-white/5 relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
 
@@ -156,9 +155,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Founder / About Section - Creative Static (No Reveal) with Animated Background */}
+      {/* Founder / About Section - Creative Static */}
       <section className="section-padding relative overflow-hidden bg-[#050505]">
-        {/* Creative Background: Animated Grid/Tech Lines */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
           <div className="absolute top-0 left-0 w-full h-full animate-[pulse_8s_ease-in-out_infinite] bg-[radial-gradient(circle_800px_at_100%_200px,#3b82f61a,transparent)]" />
@@ -202,7 +200,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Profile Picture - No Reveal Animation, just static clean entrance */}
+            {/* Profile Picture - using the new glow image */}
             <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in">
               <div className="relative w-80 h-80 md:w-96 md:h-96 group">
                 <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-emerald-500 rounded-full opacity-30 blur-[60px] group-hover:opacity-50 transition-opacity duration-700" />
@@ -221,7 +219,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Events Preview - Updated with specific cards */}
+      {/* Events Preview */}
       <section className="section-padding bg-secondary/10 border-t border-white/5">
         <div className="section-container">
           <RevealSection className="flex items-end justify-between mb-12">
@@ -232,15 +230,14 @@ export default function HomePage() {
           </RevealSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Learning Planet */}
-            <RevealSection className="group relative rounded-2xl bg-black border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500">
+            {/* Learning Planet - White Flyer */}
+            <RevealSection className="group relative rounded-2xl bg-white border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500">
               <div className="aspect-[4/5] overflow-hidden relative">
-                <img src={lpFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 z-10 w-full bg-gradient-to-t from-black/90 to-transparent pt-20">
+                <img src={lpWhiteFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute bottom-0 left-0 p-6 z-10 w-full bg-gradient-to-t from-black/80 to-transparent pt-20">
                   <div className="text-emerald-400 text-xs font-bold tracking-widest uppercase mb-2">Paris, France</div>
                   <h3 className="text-xl font-bold text-white mb-2 leading-tight">UNESCO Learning Planet</h3>
-                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-white/70 hover:text-white transition-colors mt-2">
+                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-emerald-400 hover:text-white transition-colors mt-2">
                     Register Now <ExternalLink className="ml-2 h-3 w-3" />
                   </a>
                 </div>
@@ -260,18 +257,17 @@ export default function HomePage() {
               </div>
             </RevealSection>
 
-            {/* EnviroCast - Uses the OLD founder image as background now */}
-            <RevealSection delay={400} className="group relative rounded-2xl bg-black border border-white/10 overflow-hidden hover:border-indigo-500/50 transition-all duration-500 flex flex-col">
-              <div className="absolute inset-0">
-                <img src={envirocastBg} alt="EnviroCast Context" className="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700" />
-                <div className="absolute inset-0 bg-indigo-900/40 mix-blend-multiply" />
-              </div>
-
+            {/* EnviroCast -  Clean Dark Card (No Overlay Issue) */}
+            <RevealSection delay={400} className="group relative rounded-2xl bg-[#0a0a1a] border border-white/10 overflow-hidden hover:border-indigo-500/50 transition-all duration-500 flex flex-col">
               <div className="flex-1 p-8 flex flex-col justify-center items-center text-center relative z-10">
-                <Globe className="w-20 h-20 text-white mb-6 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)] group-hover:scale-110 transition-transform duration-500" />
-                <h3 className="text-2xl font-bold text-white mb-2">Geo EnviroCast</h3>
-                <p className="text-sm text-indigo-100 mb-6 font-medium">Data-driven insights on environmental tech governance.</p>
-                <Button variant="outline" className="rounded-full border-white/30 text-white hover:text-white hover:bg-white/10 backdrop-blur-sm" asChild>
+                <div className="w-24 h-24 rounded-full bg-indigo-900/30 flex items-center justify-center mb-6 group-hover:bg-indigo-900/50 transition-colors">
+                  <Globe className="w-12 h-12 text-indigo-400 group-hover:scale-110 transition-transform duration-500" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">Geo EnviroCast</h3>
+                <p className="text-sm text-indigo-200/80 mb-6 font-medium leading-relaxed max-w-[200px]">
+                  Data-driven insights on environmental tech governance.
+                </p>
+                <Button variant="outline" className="rounded-full border-indigo-500/30 text-indigo-300 hover:text-white hover:bg-indigo-500/20" asChild>
                   <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
                     Launch Platform
                   </a>

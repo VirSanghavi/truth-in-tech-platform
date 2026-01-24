@@ -5,6 +5,7 @@ import { Layout } from "@/components/layout/Layout";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import ungaImage from "@/assets/unga-summit.jpg";
+import lpColorBanner from "@/assets/lp-color.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -35,7 +36,7 @@ export default function EventsPage() {
         </RevealSection>
 
         <div className="space-y-12">
-          {/* Learning Planet */}
+          {/* Learning Planet - Use Color Banner */}
           <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
             <div className="order-2 md:order-1">
               <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Paris, France • Jan 2026</div>
@@ -50,9 +51,9 @@ export default function EventsPage() {
                 </a>
               </Button>
             </div>
-            <div className="order-1 md:order-2 aspect-video bg-black rounded-xl overflow-hidden relative">
-              <div className="absolute inset-0 bg-primary/20 mix-blend-overlay z-10" />
-              <div className="flex items-center justify-center h-full text-white/10 text-6xl font-black">LP</div>
+            <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10">
+              {/* Horizontal Banner visible fully */}
+              <img src={lpColorBanner} alt="Learning Planet Festival Banner" className="w-full h-full object-contain bg-[#1a1a2e]" />
             </div>
           </RevealSection>
 
