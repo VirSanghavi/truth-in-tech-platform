@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Globe, Users, BookOpen, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
+import founderImage from "@/assets/founder-profile.png";
 
 export default function AboutPage() {
   return (
@@ -125,9 +126,11 @@ export default function AboutPage() {
             <div className="bg-secondary rounded-lg p-8 md:p-12">
               <div className="grid md:grid-cols-3 gap-8 items-center">
                 <div className="md:col-span-1">
-                  <div className="w-48 h-48 bg-primary rounded-lg mx-auto flex items-center justify-center">
-                    <span className="text-primary-foreground font-display text-6xl font-bold">LN</span>
-                  </div>
+                  <img 
+                    src={founderImage} 
+                    alt="Long Nguyen" 
+                    className="w-48 h-48 rounded-lg mx-auto object-cover object-top"
+                  />
                 </div>
                 <div className="md:col-span-2">
                   <h3 className="font-display text-2xl font-bold mb-2">Long Nguyen</h3>
