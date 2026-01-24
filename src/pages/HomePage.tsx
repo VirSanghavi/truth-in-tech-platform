@@ -7,8 +7,9 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import ungaImage from "@/assets/unga-summit.jpg";
-import lpFlyer from "@/assets/learning-planet-flyer.png";
-import founderProfile from "@/assets/founder-long.png";
+import lpFlyer from "@/assets/lp-banner.png";
+import founderProfile from "@/assets/founder-glow.png";
+import envirocastBg from "@/assets/envirocast-bg.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -117,10 +118,7 @@ export default function HomePage() {
 
             <RevealSection delay={200}>
               <h1 className="text-6xl md:text-7xl lg:text-9xl font-bold tracking-tight leading-[0.9] text-white">
-                Truth <span className="text-white/20">In</span> <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400">
-                  Technology
-                </span>
+                Truth<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400">InTech</span>
               </h1>
             </RevealSection>
 
@@ -158,19 +156,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Founder / About Section - Unique Varied Look */}
-      <section className="section-padding bg-black relative overflow-hidden">
-        {/* Background texture */}
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-900/20 rounded-full blur-[100px]" />
+      {/* Founder / About Section - Creative Static (No Reveal) with Animated Background */}
+      <section className="section-padding relative overflow-hidden bg-[#050505]">
+        {/* Creative Background: Animated Grid/Tech Lines */}
+        <div className="absolute inset-0 pointer-events-none opacity-20">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+          <div className="absolute top-0 left-0 w-full h-full animate-[pulse_8s_ease-in-out_infinite] bg-[radial-gradient(circle_800px_at_100%_200px,#3b82f61a,transparent)]" />
+        </div>
 
         <div className="section-container relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <RevealSection className="order-2 lg:order-1">
-              <div className="inline-block px-3 py-1 mb-6 border border-purple-500/30 rounded-full bg-purple-500/10 text-purple-300 text-xs font-bold tracking-widest uppercase">
-                Leadership
+            <div className="order-2 lg:order-1">
+              <div className="inline-block px-3 py-1 mb-6 border border-cyan-500/30 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-bold tracking-widest uppercase shadow-[0_0_10px_rgba(34,211,238,0.2)]">
+                Visionary Leadership
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Driven by Experience</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Driven by Experience</h2>
               <div className="prose prose-invert prose-lg text-muted-foreground">
                 <p className="mb-6">
                   "As a <span className="text-white font-medium">Youth Delegate</span>, I've seen firsthand the disconnect between technological acceleration and regulatory lethargy."
@@ -186,7 +186,7 @@ export default function HomePage() {
                     "UNGA 80 Science Summit"
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-3 text-white">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_5px_#22d3ee]" />
                       {item}
                     </li>
                   ))}
@@ -200,22 +200,23 @@ export default function HomePage() {
                   LinkedIn
                 </a>
               </div>
-            </RevealSection>
+            </div>
 
-            <RevealSection delay={200} className="order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="relative w-80 h-80 md:w-96 md:h-96">
-                <div className="absolute inset-0 bg-gradient-to-tr from-purple-500 to-cyan-500 rounded-full opacity-20 blur-2xl animate-pulse" />
+            {/* Profile Picture - No Reveal Animation, just static clean entrance */}
+            <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in">
+              <div className="relative w-80 h-80 md:w-96 md:h-96 group">
+                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-emerald-500 rounded-full opacity-30 blur-[60px] group-hover:opacity-50 transition-opacity duration-700" />
                 <img
                   src={founderProfile}
                   alt="Long Nguyen"
-                  className="relative w-full h-full object-cover rounded-full border-2 border-white/10 p-2 bg-black/50 backdrop-blur-sm"
+                  className="relative w-full h-full object-cover rounded-full border border-white/20 shadow-2xl"
                 />
-                <div className="absolute -bottom-6 -left-6 bg-card border border-white/10 p-4 rounded-xl shadow-xl backdrop-blur-md">
-                  <p className="text-white font-bold">Long Nguyen</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest">Founder</p>
+                <div className="absolute -bottom-4 -left-4 bg-black/80 border border-cyan-500/30 p-4 rounded-xl backdrop-blur-md">
+                  <p className="text-white font-bold text-lg">Long Nguyen</p>
+                  <p className="text-xs text-cyan-400 uppercase tracking-widest font-bold">Founder</p>
                 </div>
               </div>
-            </RevealSection>
+            </div>
           </div>
         </div>
       </section>
@@ -234,9 +235,9 @@ export default function HomePage() {
             {/* Learning Planet */}
             <RevealSection className="group relative rounded-2xl bg-black border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500">
               <div className="aspect-[4/5] overflow-hidden relative">
-                <img src={lpFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 z-10 w-full">
+                <img src={lpFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 p-6 z-10 w-full bg-gradient-to-t from-black/90 to-transparent pt-20">
                   <div className="text-emerald-400 text-xs font-bold tracking-widest uppercase mb-2">Paris, France</div>
                   <h3 className="text-xl font-bold text-white mb-2 leading-tight">UNESCO Learning Planet</h3>
                   <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-white/70 hover:text-white transition-colors mt-2">
@@ -259,14 +260,18 @@ export default function HomePage() {
               </div>
             </RevealSection>
 
-            {/* EnviroCast */}
-            <RevealSection delay={400} className="group relative rounded-2xl bg-gradient-to-br from-indigo-900/20 to-black border border-white/10 overflow-hidden hover:border-indigo-500/50 transition-all duration-500 flex flex-col">
-              <div className="flex-1 p-8 flex flex-col justify-center items-center text-center relative">
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10" />
-                <Globe className="w-20 h-20 text-indigo-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
+            {/* EnviroCast - Uses the OLD founder image as background now */}
+            <RevealSection delay={400} className="group relative rounded-2xl bg-black border border-white/10 overflow-hidden hover:border-indigo-500/50 transition-all duration-500 flex flex-col">
+              <div className="absolute inset-0">
+                <img src={envirocastBg} alt="EnviroCast Context" className="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-indigo-900/40 mix-blend-multiply" />
+              </div>
+
+              <div className="flex-1 p-8 flex flex-col justify-center items-center text-center relative z-10">
+                <Globe className="w-20 h-20 text-white mb-6 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)] group-hover:scale-110 transition-transform duration-500" />
                 <h3 className="text-2xl font-bold text-white mb-2">Geo EnviroCast</h3>
-                <p className="text-sm text-indigo-200/70 mb-6">Data-driven insights on environmental tech governance.</p>
-                <Button variant="outline" className="rounded-full border-indigo-500/30 text-indigo-300 hover:text-white hover:bg-indigo-500/20" asChild>
+                <p className="text-sm text-indigo-100 mb-6 font-medium">Data-driven insights on environmental tech governance.</p>
+                <Button variant="outline" className="rounded-full border-white/30 text-white hover:text-white hover:bg-white/10 backdrop-blur-sm" asChild>
                   <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
                     Launch Platform
                   </a>

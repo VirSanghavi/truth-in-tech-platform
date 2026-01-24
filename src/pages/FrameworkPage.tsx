@@ -137,10 +137,8 @@ export default function FrameworkPage() {
       {/* CTA */}
       <section className="py-24 border-t border-white/5 bg-secondary/20">
         <div className="section-container text-center">
-          <h2 className="text-3xl font-bold mb-8">Adopt the Framework</h2>
-          <Button variant="default" size="lg" className="rounded-full bg-primary text-black font-bold px-10">
-            Download PDF Guide
-          </Button>
+          <h2 className="text-3xl font-bold mb-4 text-white">Adopt the Framework</h2>
+          <p className="text-muted-foreground">Join the global standard for AI governance.</p>
         </div>
       </section>
     </Layout>
