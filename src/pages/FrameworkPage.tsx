@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
+import { cn } from "@/lib/utils";
 
 const frameworkSteps = [
   {
@@ -65,71 +66,76 @@ export default function FrameworkPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground section-padding">
-        <div className="section-container">
+      <section className="bg-primary text-primary-foreground section-padding relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-navy-light opacity-20 transform skew-x-12 translate-x-1/2" />
+        <div className="section-container relative z-10">
           <div className="max-w-3xl">
-            <p className="text-gold font-medium tracking-wide uppercase text-sm mb-4">
+            <p className="text-accent font-bold tracking-widest uppercase text-xs mb-6">
               Policy Framework
             </p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">
               The TRANSPARENT Framework
             </h1>
-            <p className="text-xl text-primary-foreground/80 leading-relaxed">
-              An 11-step structured methodology for examining and advancing ethical AI governance. 
-              Designed for policymakers, educators, and civil society actors working to ensure 
+            <p className="text-xl md:text-2xl text-primary-foreground/90 leading-relaxed font-light">
+              An 11-step structured methodology for examining and advancing ethical AI governance.
+              Designed for policymakers, educators, and civil society actors working to ensure
               technology serves democratic values.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Framework Overview */}
-      <section className="section-padding bg-cream">
+      {/* Framework Timeline */}
+      <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-1">
-              <div className="sticky top-24">
-                <h2 className="font-display text-2xl font-bold mb-4">Framework Principles</h2>
-                <p className="text-muted-foreground mb-6">
-                  Each step builds upon the previous, creating a comprehensive approach 
-                  to AI governance that balances innovation with protection of rights.
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+            {/* Sidebar Context */}
+            <div className="lg:col-span-4 sticky top-24 h-fit">
+              <h2 className="text-2xl font-bold text-primary mb-6 tracking-tight">Core Principles</h2>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                Each step in the TRANSPARENT acronym represents a fundamental pillar of democratic AI governance.
+                Together, they form a comprehensive audit tool for legislative and technical oversight.
+              </p>
+
+              <div className="rounded-xl bg-secondary p-8 border border-border">
+                <h3 className="font-semibold text-primary mb-4">Implementation Guide</h3>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Download our detailed implementation handbook for policymakers and civil society organizations.
                 </p>
-                <div className="bg-primary text-primary-foreground rounded-lg p-6">
-                  <p className="text-gold font-display text-lg mb-2">TRANSPARENT</p>
-                  <p className="text-sm text-primary-foreground/70">
-                    The acronym encapsulates our core commitment: making AI systems 
-                    visible, accountable, and aligned with democratic principles.
-                  </p>
-                </div>
+                <Button variant="default" className="w-full">
+                  Download PDF
+                </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-2">
-              <div className="space-y-6">
+            {/* Steps Timeline */}
+            <div className="lg:col-span-8 relative">
+              <div className="absolute left-8 md:left-12 top-0 bottom-0 w-px bg-border" />
+
+              <div className="space-y-16">
                 {frameworkSteps.map((step, index) => (
-                  <div 
-                    key={index}
-                    className="bg-card rounded-lg border border-border p-6 md:p-8 hover:shadow-md transition-shadow"
-                  >
-                    <div className="flex items-start gap-4 md:gap-6">
-                      <div className="flex-shrink-0">
-                        <div className="w-12 h-12 md:w-14 md:h-14 bg-primary rounded-lg flex items-center justify-center">
-                          <span className="text-primary-foreground font-display text-xl md:text-2xl font-bold">
-                            {step.letter}
-                          </span>
-                        </div>
-                        <div className="text-center mt-2 text-sm text-muted-foreground">
-                          Step {index + 1}
-                        </div>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-display text-xl font-semibold mb-3">
+                  <div key={index} className="relative pl-24 md:pl-32">
+                    {/* Number Indicator */}
+                    <div className="absolute left-0 w-16 md:w-24 h-16 md:h-24 flex items-center justify-center bg-background border border-accent/20 rounded-full z-10">
+                      <span className="text-2xl md:text-3xl font-bold text-accent font-mono">
+                        {step.letter}
+                      </span>
+                    </div>
+
+                    {/* Step Details */}
+                    <div className="group">
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="text-xs font-mono text-muted-foreground bg-secondary px-2 py-1 rounded">
+                          Step {(index + 1).toString().padStart(2, '0')}
+                        </span>
+                        <h3 className="text-2xl font-bold text-primary tracking-tight group-hover:text-accent transition-colors">
                           {step.title}
                         </h3>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {step.description}
-                        </p>
                       </div>
+
+                      <p className="text-lg text-muted-foreground leading-relaxed">
+                        {step.description}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -139,16 +145,15 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      {/* Implementation Section */}
-      <section className="section-padding bg-background">
+      {/* Practical Application */}
+      <section className="section-padding bg-secondary/30">
         <div className="section-container">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              Putting the Framework into Practice
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold text-primary mb-4 tracking-tight">
+              Actionable Pathways
             </h2>
             <p className="text-lg text-muted-foreground">
-              The TRANSPARENT Framework is designed to be actionable across different 
-              contexts and stakeholder groups.
+              Tailored resources for every stakeholder in the governance ecosystem.
             </p>
           </div>
 
@@ -157,38 +162,38 @@ export default function FrameworkPage() {
               {
                 title: "For Policymakers",
                 items: [
-                  "Legislative assessment tools",
-                  "Regulatory gap analysis",
-                  "International coordination guides",
-                  "Impact assessment frameworks"
+                  "Legislative impact assessments",
+                  "Regulatory gap analysis models",
+                  "Cross-border coordination",
+                  "Oversight mechanisms"
                 ]
               },
               {
-                title: "For Educators",
+                title: "For Institutions",
                 items: [
-                  "Curriculum integration guides",
-                  "Discussion facilitation tools",
-                  "Case study collections",
-                  "Youth engagement resources"
+                  "Internal audit frameworks",
+                  "Compliance checklists",
+                  "Ethical deployment guidelines",
+                  "Stakeholder engagement"
                 ]
               },
               {
                 title: "For Civil Society",
                 items: [
-                  "Advocacy toolkit",
+                  "Advocacy & monitoring tools",
                   "Community dialogue guides",
-                  "Monitoring frameworks",
-                  "Coalition-building strategies"
+                  "Digital rights literacy",
+                  "Coalition building"
                 ]
               }
             ].map((category) => (
-              <div key={category.title} className="card-elevated p-8">
-                <h3 className="font-display text-xl font-semibold mb-6">{category.title}</h3>
-                <ul className="space-y-3">
+              <div key={category.title} className="bg-background border border-border rounded-xl p-8 hover:border-accent/30 transition-colors shadow-sm">
+                <h3 className="text-xl font-bold text-primary mb-6">{category.title}</h3>
+                <ul className="space-y-4">
                   {category.items.map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <CheckCircle className="h-5 w-5 text-gold flex-shrink-0" />
-                      <span className="text-muted-foreground">{item}</span>
+                    <li key={item} className="flex items-start gap-3">
+                      <div className="mt-1 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                      <span className="text-muted-foreground text-sm">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -199,23 +204,20 @@ export default function FrameworkPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-secondary section-padding">
+      <section className="bg-primary text-primary-foreground section-padding">
         <div className="section-container text-center">
-          <h2 className="font-display text-3xl font-bold mb-4">
-            Apply the Framework
+          <h2 className="text-3xl font-bold mb-6 tracking-tight">
+            Deploy the Framework
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Interested in implementing the TRANSPARENT Framework in your organization 
-            or community? We offer workshops, consultations, and educational resources.
+          <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto mb-10">
+            Partner with us to implement these governance standards in your local or national context.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="default" size="lg">
-              Request a Workshop
+            <Button variant="default" className="bg-white text-primary hover:bg-white/90 font-semibold h-12 px-8 rounded-full">
+              Request Consultation
             </Button>
-            <Button variant="navyOutline" size="lg" asChild>
-              <Link to="/events">
-                Attend an Event <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+            <Button variant="outline" className="h-12 px-8 rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white">
+              <Link to="/events">Join Upcoming Workshop</Link>
             </Button>
           </div>
         </div>

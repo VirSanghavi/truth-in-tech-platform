@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,98 +6,82 @@
 
 @layer base {
   :root {
-    /* Core palette - institutional navy and warm neutrals */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+    /* Backgrounds: Soft off-white to create a calm reading environment */
+    --background: 210 20% 98%; 
+    --foreground: 222 47% 11%; /* Deep Charcoal/Navy */
 
+    /* Cards & Surfaces */
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
-
+    
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    /* Deep navy - authoritative and trustworthy */
+    /* Primary: Deep Navy - Authoritative & Trustworthy */
     --primary: 222 47% 11%;
     --primary-foreground: 210 40% 98%;
 
-    /* Light gray-blue for secondary elements */
-    --secondary: 214 32% 91%;
+    /* Secondary: very subtle cool gray for backgrounds/borders */
+    --secondary: 210 20% 96%;
     --secondary-foreground: 222 47% 11%;
 
-    /* Muted tones for supporting text */
-    --muted: 214 32% 91%;
-    --muted-foreground: 215 16% 47%;
+    /* Muted: For supporting text */
+    --muted: 215 16% 94%;
+    --muted-foreground: 215 16% 40%; /* Accessible gray */
 
-    /* Subtle gold accent for CTAs and highlights */
-    --accent: 43 74% 49%;
-    --accent-foreground: 222 47% 11%;
+    /* Accent: Muted Teal (replacing Gold) - sophisticated, not loud */
+    --accent: 187 35% 42%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 222 47% 11%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 187 35% 42%; /* Focus ring uses accent color */
 
-    --radius: 0.5rem;
+    --radius: 0.25rem; /* Tighter radius for a more professional look */
 
-    /* Custom tokens for TruthInTech */
+    /* Custom Extended Palette */
     --navy: 222 47% 11%;
-    --navy-light: 222 30% 20%;
-    --cream: 45 29% 97%;
-    --gold: 43 74% 49%;
-    --gold-muted: 43 40% 70%;
-    --slate: 215 16% 47%;
-    --slate-light: 214 20% 69%;
-
-    /* Sidebar tokens */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --navy-light: 222 35% 25%; /* Slightly lighter for gradients/hovers */
+    
+    /* Deprecated Gold - mapped to Accent for backward compatibility, but should be phased out */
+    --gold: 187 35% 42%;
+    --gold-muted: 187 20% 65%;
+    
+    --cream: 210 20% 98%; /* Mapped to background off-white */
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    /* Dark Mode - Deep, sophisticated charcoal/navy */
+    --background: 222 47% 8%;
+    --foreground: 210 20% 90%;
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 222 47% 10%;
+    --card-foreground: 210 20% 90%;
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 20% 90%;
 
-    --primary: 210 40% 98%;
+    --primary: 210 20% 90%;
     --primary-foreground: 222 47% 11%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 222 35% 15%;
+    --secondary-foreground: 210 20% 90%;
 
-    --muted: 217 33% 17%;
+    --muted: 222 35% 15%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 43 74% 49%;
+    --accent: 187 35% 50%; /* Slightly brighter teal for dark mode */
     --accent-foreground: 222 47% 11%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 212 27% 84%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 222 35% 20%;
+    --input: 222 35% 20%;
+    --ring: 187 35% 50%;
   }
 }
 
@@ -107,21 +91,31 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-accent/20 selection:text-primary;
   }
 
+  /* Typography: Enforce Inter/Sans for a modern institutional look */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
+    @apply font-sans tracking-tight font-semibold text-primary;
+    letter-spacing: -0.02em; /* Tighter tracking for headings specifically */
+  }
+  
+  h1 {
+    @apply text-balance;
+  }
+  
+  p {
+    @apply leading-relaxed;
   }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl mx-auto px-6 lg:px-8; /* Slightly wider padding */
   }
 
   .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+    @apply py-20 md:py-32; /* Generous breathing room */
   }
 
   .text-balance {
@@ -132,61 +126,51 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-navy-light;
   }
 
+  /* Refined Card Style - Minimalist, light border, very subtle shadow */
   .card-elevated {
-    @apply bg-card rounded-lg border border-border shadow-sm hover:shadow-md transition-shadow duration-300;
+    @apply bg-card rounded-lg border border-border shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-500 ease-out;
   }
 
+  /* Link Styles - Understated and precise */
   .link-underline {
-    @apply relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full hover:text-accent transition-colors;
   }
 }
 
 @layer utilities {
   .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+    animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
 
   .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
-
-  .animate-fade-in-delayed {
-    animation: fadeIn 0.6s ease-out 0.2s forwards;
+  
+  /* Smooth reveal animation for sections */
+  .reveal-on-scroll {
     opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transform: translateY(20px);
   }
-
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
+  
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(30px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-
-  @keyframes slideInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
     }
   }
 }

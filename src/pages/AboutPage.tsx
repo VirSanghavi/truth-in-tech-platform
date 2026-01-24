@@ -8,18 +8,22 @@ export default function AboutPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground section-padding">
-        <div className="section-container">
+      <section className="bg-primary text-primary-foreground section-padding relative overflow-hidden">
+        {/* Abstract pattern */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] border border-white/5 rounded-full translate-x-1/3 -translate-y-1/3" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] border border-white/5 rounded-full translate-x-1/3 -translate-y-1/3" />
+
+        <div className="section-container relative z-10">
           <div className="max-w-3xl">
-            <p className="text-gold font-medium tracking-wide uppercase text-sm mb-4">
+            <p className="text-accent font-bold tracking-widest uppercase text-xs mb-6">
               About TruthInTech
             </p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Building a Future Where Technology Serves Democracy
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">
+              Building a Future Where <br /> Technology Serves Democracy
             </h1>
-            <p className="text-xl text-primary-foreground/80 leading-relaxed">
-              TruthInTech is a youth-led, globally oriented initiative working at the 
-              intersection of AI ethics, law, public policy, and education to ensure 
+            <p className="text-xl md:text-2xl text-primary-foreground/90 leading-relaxed font-light">
+              We are a youth-led, globally oriented initiative working at the
+              intersection of AI ethics, public policy, and education to ensure
               that technology advances democratic values.
             </p>
           </div>
@@ -29,37 +33,40 @@ export default function AboutPage() {
       {/* Mission Section */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+            <div className="space-y-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-primary tracking-tight">
                 Our Mission
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                We believe that artificial intelligence should be developed and governed 
-                in ways that respect human rights, promote transparency, and strengthen 
-                democratic institutions. Our mission is to bridge the gap between rapid 
-                technological advancement and the governance frameworks needed to ensure 
-                AI serves the public good.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Through education, dialogue, and policy engagement, we empower communities 
-                worldwide to participate meaningfully in decisions about the technologies 
-                that shape their lives.
-              </p>
+              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+                <p>
+                  We believe that artificial intelligence should be developed and governed
+                  in ways that respect human rights, promote transparency, and strengthen
+                  democratic institutions.
+                </p>
+                <p>
+                  Our mission is to bridge the gap between rapid technological advancement
+                  and the governance frameworks needed to ensure AI serves the public good.
+                  Through education, dialogue, and policy engagement, we empower communities
+                  worldwide to participate meaningfully in decisions about the technologies
+                  that shape their lives.
+                </p>
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-6">
+
+            <div className="grid sm:grid-cols-2 gap-6">
               {[
                 { icon: Globe, title: "Global Reach", description: "Active in 35+ countries across all continents" },
                 { icon: Users, title: "Youth-Led", description: "Centering young voices in AI governance" },
                 { icon: BookOpen, title: "Education First", description: "Building understanding through learning" },
                 { icon: Target, title: "Policy Impact", description: "Shaping real-world governance outcomes" }
               ].map((item) => (
-                <div key={item.title} className="card-elevated p-6 text-center">
-                  <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <item.icon className="h-6 w-6 text-foreground" />
+                <div key={item.title} className="p-6 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors shadow-sm">
+                  <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4 text-primary">
+                    <item.icon className="h-6 w-6" />
                   </div>
-                  <h3 className="font-semibold mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                  <h3 className="font-bold text-primary mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -68,14 +75,14 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="section-padding bg-cream">
+      <section className="section-padding bg-secondary/30">
         <div className="section-container">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 tracking-tight">
               Our Values
             </h2>
             <p className="text-lg text-muted-foreground">
-              These principles guide everything we do, from our policy recommendations 
+              These principles guide everything we do, from our policy recommendations
               to how we convene our community.
             </p>
           </div>
@@ -99,14 +106,14 @@ export default function AboutPage() {
                 description: "We believe in the power of multi-stakeholder partnership to create lasting change."
               }
             ].map((value) => (
-              <div key={value.title} className="text-center">
-                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-primary-foreground font-display text-2xl font-bold">
+              <div key={value.title} className="text-center group">
+                <div className="w-16 h-16 bg-white border border-border rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                  <span className="text-primary font-sans text-2xl font-bold group-hover:text-primary-foreground transition-colors">
                     {value.title[0]}
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-semibold mb-3">{value.title}</h3>
-                <p className="text-muted-foreground">{value.description}</p>
+                <h3 className="text-xl font-bold text-primary mb-3">{value.title}</h3>
+                <p className="text-muted-foreground leading-relaxed text-sm">{value.description}</p>
               </div>
             ))}
           </div>
@@ -116,37 +123,34 @@ export default function AboutPage() {
       {/* Founder Section */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-                Leadership
-              </h2>
-            </div>
-
-            <div className="bg-secondary rounded-lg p-8 md:p-12">
-              <div className="grid md:grid-cols-3 gap-8 items-center">
-                <div className="md:col-span-1">
-                  <img 
-                    src={founderImage} 
-                    alt="Long Nguyen" 
-                    className="w-48 h-48 rounded-lg mx-auto object-cover object-top"
-                  />
+          <div className="max-w-5xl mx-auto bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
+            <div className="grid md:grid-cols-12 gap-0">
+              <div className="md:col-span-5 h-64 md:h-auto relative bg-secondary">
+                <img
+                  src={founderImage}
+                  alt="Long Nguyen"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-primary/10" />
+              </div>
+              <div className="md:col-span-7 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                <div className="mb-2 text-accent font-bold tracking-widest uppercase text-xs">
+                  Leadership
                 </div>
-                <div className="md:col-span-2">
-                  <h3 className="font-display text-2xl font-bold mb-2">Long Nguyen</h3>
-                  <p className="text-gold font-medium mb-4">Founder & Director</p>
-                  <p className="text-muted-foreground leading-relaxed mb-4">
-                    Long Nguyen founded TruthInTech to address the critical governance gap 
-                    in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has 
-                    presented at major international forums including UNGA80 and UNESCO's 
+                <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Long Nguyen</h2>
+                <p className="text-muted-foreground font-medium mb-6">Founder & Director</p>
+
+                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                  <p>
+                    Long Nguyen founded TruthInTech to address the critical governance gap
+                    in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has
+                    presented at major international forums including UNGA80 and UNESCO's
                     Learning Planet 2026 conference.
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    With a background spanning law, public policy, AI ethics, and global 
-                    education, Long brings an interdisciplinary perspective to the challenge 
-                    of ensuring technology serves democratic values. Through TruthInTech, 
-                    Long has built a global network of young leaders, policymakers, and 
-                    technologists committed to ethical AI governance.
+                  <p>
+                    With a background spanning law, public policy, AI ethics, and global
+                    education, Long brings an interdisciplinary perspective to the challenge
+                    of ensuring technology serves democratic values.
                   </p>
                 </div>
               </div>
@@ -156,52 +160,54 @@ export default function AboutPage() {
       </section>
 
       {/* Partners Section */}
-      <section className="section-padding bg-cream">
-        <div className="section-container">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-3xl font-bold mb-4">Global Collaboration</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              TruthInTech works with a diverse network of partners including academic 
+      <section className="section-padding bg-primary text-primary-foreground">
+        <div className="section-container text-center">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold mb-4 tracking-tight">Global Collaboration</h2>
+            <p className="text-primary-foreground/70 max-w-2xl mx-auto">
+              TruthInTech works with a diverse network of partners including academic
               institutions, civil society organizations, and international bodies.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
             {[
               "Academic Partners",
-              "NGO Partners", 
+              "NGO Partners",
               "Government Bodies",
               "Tech Companies"
             ].map((partner) => (
-              <div key={partner} className="bg-card rounded-lg p-8 text-center border border-border">
-                <p className="font-semibold text-muted-foreground">{partner}</p>
+              <div key={partner} className="bg-white/5 rounded-lg p-8 text-center border border-white/10 backdrop-blur-sm">
+                <p className="font-semibold text-white/90">{partner}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-center text-muted-foreground mt-8">
-            Interested in partnering with TruthInTech? We welcome collaboration opportunities.
-          </p>
+          <div className="inline-block">
+            <Link to="#" className="text-accent hover:text-white transition-colors border-b border-accent/50 hover:border-white pb-1">
+              Become a Partner
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="bg-primary text-primary-foreground section-padding">
+      <section className="bg-background section-padding border-t border-border">
         <div className="section-container text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 tracking-tight">
             Join Our Mission
           </h2>
-          <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto mb-8">
-            Whether through attending events, contributing to research, or partnering 
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
+            Whether through attending events, contributing to research, or partnering
             with us on initiatives, there are many ways to get involved.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="gold" size="xl">
+            <Button variant="default" size="lg" className="rounded-full px-8">
               Contact Us
             </Button>
-            <Button variant="heroOutline" size="xl" asChild>
+            <Button variant="outline" size="lg" className="rounded-full px-8" asChild>
               <Link to="/events">
-                View Events <ArrowRight className="ml-2 h-5 w-5" />
+                View Events <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>

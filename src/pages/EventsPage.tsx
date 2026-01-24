@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Calendar, MapPin, ArrowRight, Video, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
+import { cn } from "@/lib/utils";
 
 const upcomingEvents = [
   {
@@ -67,45 +68,56 @@ const pastEvents = [
 
 function EventCard({ event, isPast = false }: { event: typeof upcomingEvents[0]; isPast?: boolean }) {
   return (
-    <div className={`card-elevated p-6 md:p-8 ${isPast ? 'opacity-80' : ''}`}>
-      <div className="flex flex-wrap gap-2 mb-4">
-        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${
-          event.type === 'Virtual' 
-            ? 'bg-blue-100 text-blue-800' 
-            : event.type === 'Hybrid'
-            ? 'bg-purple-100 text-purple-800'
-            : 'bg-green-100 text-green-800'
-        }`}>
-          {event.type === 'Virtual' ? <Video className="h-3 w-3" /> : <Users className="h-3 w-3" />}
-          {event.type}
-        </span>
-        {isPast && (
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-secondary text-muted-foreground">
-            Completed
+    <div className={cn(
+      "group border-t border-border py-12 transition-all duration-500 hover:bg-secondary/20",
+      isPast && "opacity-75 hover:opacity-100"
+    )}>
+      <div className="flex flex-col md:flex-row gap-8 md:items-start justify-between">
+        <div className="w-full md:w-1/4">
+          <div className="flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-accent mb-2">
+            <Calendar className="h-4 w-4" />
+            <span>{event.date.split(',')[0]}</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin className="h-4 w-4" />
+            <span>{event.location}</span>
+          </div>
+        </div>
+
+        <div className="w-full md:w-2/4">
+          <h3 className="text-2xl font-bold text-primary mb-3 group-hover:text-accent transition-colors tracking-tight">
+            {event.title}
+          </h3>
+          <p className="text-muted-foreground leading-relaxed">
+            {event.description}
+          </p>
+        </div>
+
+        <div className="w-full md:w-1/4 flex flex-col items-start md:items-end gap-3">
+          <span className={cn(
+            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border",
+            event.type === 'Virtual'
+              ? 'bg-blue-50 text-blue-700 border-blue-100'
+              : event.type === 'Hybrid'
+                ? 'bg-purple-50 text-purple-700 border-purple-100'
+                : 'bg-green-50 text-green-700 border-green-100'
+          )}>
+            {event.type === 'Virtual' ? <Video className="h-3 w-3" /> : <Users className="h-3 w-3" />}
+            {event.type}
           </span>
-        )}
-      </div>
-      
-      <h3 className="font-display text-xl font-semibold mb-3">{event.title}</h3>
-      
-      <div className="space-y-2 mb-4">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Calendar className="h-4 w-4" />
-          <span>{event.date}</span>
-        </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <MapPin className="h-4 w-4" />
-          <span>{event.location}</span>
+
+          {!isPast && (
+            <Button variant="link" className="p-0 h-auto text-primary font-semibold group-hover:translate-x-1 transition-transform">
+              Register <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          )}
+          {isPast && (
+            <Button variant="link" className="p-0 h-auto text-muted-foreground group-hover:text-primary transition-colors">
+              View Recap
+            </Button>
+          )}
         </div>
       </div>
-      
-      <p className="text-muted-foreground mb-6">{event.description}</p>
-      
-      {!isPast && (
-        <Button variant="navyOutline" size="sm">
-          Learn More <ArrowRight className="ml-2 h-3 w-3" />
-        </Button>
-      )}
     </div>
   );
 }
@@ -114,19 +126,18 @@ export default function EventsPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground section-padding">
+      <section className="bg-background section-padding pb-0">
         <div className="section-container">
-          <div className="max-w-3xl">
-            <p className="text-gold font-medium tracking-wide uppercase text-sm mb-4">
+          <div className="max-w-4xl">
+            <p className="text-accent font-bold tracking-widest uppercase text-xs mb-6">
               Events & Media
             </p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Convening for Change
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 tracking-tight text-primary">
+              Global <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Dialogue</span>
             </h1>
-            <p className="text-xl text-primary-foreground/80 leading-relaxed">
-              From international summits to virtual dialogues, TruthInTech brings together 
-              diverse stakeholders to advance ethical AI governance through meaningful 
-              conversation and collaboration.
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-light border-l-2 border-accent pl-8 ml-2">
+              We convene diverse stakeholders—from policymakers to youth activists—to shape the
+              future of AI governance through rigorous debate and collaboration.
             </p>
           </div>
         </div>
@@ -135,14 +146,14 @@ export default function EventsPage() {
       {/* Upcoming Events */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl font-bold mb-4">Upcoming Events</h2>
-            <p className="text-muted-foreground max-w-2xl">
-              Join us at our upcoming convenings to engage with the global AI governance community.
+          <div className="flex items-end justify-between mb-16 border-b border-primary/10 pb-4">
+            <h2 className="text-3xl font-bold text-primary tracking-tight">Upcoming Schedule</h2>
+            <p className="text-sm text-muted-foreground hidden md:block">
+              {upcomingEvents.length} events scheduled
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex flex-col">
             {upcomingEvents.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
@@ -150,90 +161,69 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Newsletter CTA */}
-      <section className="bg-cream py-16">
-        <div className="section-container">
-          <div className="bg-primary rounded-lg p-8 md:p-12 text-primary-foreground">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="font-display text-2xl md:text-3xl font-bold mb-4">
-                  Stay Informed
-                </h3>
-                <p className="text-primary-foreground/80">
-                  Subscribe to our newsletter for event announcements, policy updates, 
-                  and opportunities to get involved.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4">
+      {/* Media/Newsletter Interstitial */}
+      <section className="bg-primary text-primary-foreground py-24 relative overflow-hidden">
+        {/* Background pattern */}
+        <div className="absolute inset-0 opacity-5"
+          style={{ backgroundImage: 'linear-gradient(45deg, #ffffff 25%, transparent 25%, transparent 75%, #ffffff 75%, #ffffff), linear-gradient(45deg, #ffffff 25%, transparent 25%, transparent 75%, #ffffff 75%, #ffffff)', backgroundSize: '60px 60px', backgroundPosition: '0 0, 30px 30px' }}
+        />
+
+        <div className="section-container relative z-10">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight">Stay Connected</h2>
+              <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
+                Our quarterly intelligence briefing delivers key insights on AI policy trends and
+                governance developments directly to your inbox.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 max-w-md">
                 <input
                   type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 rounded-md bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:ring-2 focus:ring-gold"
+                  placeholder="Work email address"
+                  className="flex-1 px-4 py-3 rounded-md bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-accent"
                 />
-                <Button variant="gold" size="lg">
+                <Button variant="default" className="bg-white text-primary hover:bg-white/90">
                   Subscribe
                 </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-white/5 p-6 rounded-lg border border-white/10 backdrop-blur-sm">
+                <h3 className="text-xl font-bold mb-2">Press Inquiries</h3>
+                <p className="text-sm text-white/60 mb-4">For media comments and interview requests.</p>
+                <Link to="#" className="text-accent hover:text-white transition-colors text-sm font-semibold">Contact Press Team &rarr;</Link>
+              </div>
+              <div className="bg-white/5 p-6 rounded-lg border border-white/10 backdrop-blur-sm">
+                <h3 className="text-xl font-bold mb-2">Speaking</h3>
+                <p className="text-sm text-white/60 mb-4">Request a speaker from our leadership team.</p>
+                <Link to="#" className="text-accent hover:text-white transition-colors text-sm font-semibold">Request Speaker &rarr;</Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Past Events */}
+      {/* Past Events Archive */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl font-bold mb-4">Past Events</h2>
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold text-primary tracking-tight mb-4">Past Convenings</h2>
             <p className="text-muted-foreground max-w-2xl">
-              Explore our history of impactful convenings and the conversations that have 
-              shaped our approach to AI governance.
+              An archive of our previous summits, workshops, and dialogues.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="flex flex-col">
             {pastEvents.map((event) => (
               <EventCard key={event.id} event={event} isPast />
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Media Section */}
-      <section className="section-padding bg-secondary">
-        <div className="section-container">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-3xl font-bold mb-4">Media & Publications</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Access recordings, policy briefs, and educational materials from our events.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Event Recordings",
-                description: "Watch recordings of keynotes, panels, and workshops from our past events.",
-                cta: "View Library"
-              },
-              {
-                title: "Policy Briefs",
-                description: "Download policy recommendations and research outputs from our convenings.",
-                cta: "Browse Documents"
-              },
-              {
-                title: "Photo Gallery",
-                description: "Visual documentation of our global engagement and community impact.",
-                cta: "View Gallery"
-              }
-            ].map((item) => (
-              <div key={item.title} className="bg-card rounded-lg p-8 text-center">
-                <h3 className="font-display text-xl font-semibold mb-3">{item.title}</h3>
-                <p className="text-muted-foreground mb-6">{item.description}</p>
-                <Button variant="outline" size="sm">
-                  {item.cta} <ArrowRight className="ml-2 h-3 w-3" />
-                </Button>
-              </div>
-            ))}
+          <div className="mt-12 text-center">
+            <Button variant="outline" size="lg" className="rounded-full">
+              View Full Archive
+            </Button>
           </div>
         </div>
       </section>
