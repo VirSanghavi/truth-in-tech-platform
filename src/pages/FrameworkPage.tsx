@@ -6,58 +6,58 @@ import { Layout } from "@/components/layout/Layout";
 const frameworkSteps = [
   {
     letter: "T",
-    title: "Transparency in AI Systems",
-    description: "Ensuring that AI decision-making processes are open, explainable, and accessible to public scrutiny. This includes documentation of training data, algorithmic logic, and deployment contexts."
+    title: "Truth",
+    description: "Promote integrity in AI systems by educating youth on how algorithms are trained and deployed and advocating for evidence-based policies."
   },
   {
     letter: "R",
-    title: "Responsibility and Accountability",
-    description: "Establishing clear chains of responsibility for AI outcomes, including mechanisms for redress when systems cause harm or violate rights."
+    title: "Representation",
+    description: "Ensure that youth and marginalized communities are included in discussions about AI governance and advisory boards at local and national levels."
   },
   {
     letter: "A",
-    title: "Awareness and Education",
-    description: "Building public understanding of AI capabilities, limitations, and implications through comprehensive educational initiatives across all demographics."
+    title: "Access",
+    description: "Develop mechanisms where access to AI tools are provided on an equitable and inclusive basis."
   },
   {
     letter: "N",
-    title: "Non-discrimination and Fairness",
-    description: "Actively identifying and mitigating bias in AI systems to prevent discrimination based on race, gender, socioeconomic status, or other protected characteristics."
+    title: "Networks",
+    description: "Build a multi-stakeholder community which is mission-aligned to bring together the necessary resources."
   },
   {
     letter: "S",
-    title: "Safeguards for Rights",
-    description: "Implementing robust protections for civil liberties, privacy, and human dignity in the design, deployment, and governance of AI technologies."
+    title: "Safeguards",
+    description: "Encourage the formation of guardrails in the form of governance that ensure civil liberties and privacy are protected in AI deployment."
   },
   {
     letter: "P",
-    title: "Participation of Stakeholders",
-    description: "Ensuring meaningful inclusion of affected communities, civil society, and diverse voices in AI governance discussions and decision-making processes."
+    title: "Precision",
+    description: "Create structured, detail-oriented pathways that focus on clearly defined interventions addressing pressing issues of AI-driven surveillance and censorship."
   },
   {
     letter: "A",
-    title: "Accountability Mechanisms",
-    description: "Creating institutional structures, regulatory frameworks, and enforcement mechanisms that hold AI developers and deployers responsible for their systems."
+    title: "Accountability",
+    description: "Push for oversight mechanisms that effectively hold both governments and corporations accountable for misuse and abuse of AI technologies."
   },
   {
     letter: "R",
-    title: "Resilience and Adaptability",
-    description: "Building governance frameworks that can evolve with rapidly advancing technology while maintaining core ethical principles and democratic values."
+    title: "Resilience",
+    description: "Design governance models that endure and contribute to long-term democratic stability."
   },
   {
     letter: "E",
-    title: "Equity in Access",
-    description: "Addressing the global digital divide to ensure that the benefits of AI are distributed fairly and that all communities can participate in the AI-driven economy."
+    title: "Equity",
+    description: "Address algorithmic bias and ensure that AI systems serve all communities fairly."
   },
   {
     letter: "N",
-    title: "Networked Governance",
-    description: "Fostering international cooperation and coordination among governments, institutions, and civil society to address AI challenges that transcend borders."
+    title: "Innovation",
+    description: "Advance technological development that combines progress with responsibility and prioritizes public trust."
   },
   {
     letter: "T",
-    title: "Trust-building Measures",
-    description: "Developing long-term strategies to rebuild and maintain public trust in technology through consistent ethical practice, transparency, and democratic engagement."
+    title: "Trust",
+    description: "Harness truth to rebuild public trust by encouraging transparency and dialogue with all partners that allows citizens and youth to understand the systems affecting their lives."
   }
 ];
 
