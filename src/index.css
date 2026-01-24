@@ -6,82 +6,43 @@
 
 @layer base {
   :root {
-    /* Backgrounds: Soft off-white to create a calm reading environment */
-    --background: 210 20% 98%; 
-    --foreground: 222 47% 11%; /* Deep Charcoal/Navy */
+    /* "Dark Mode" by default now */
+    --background: 222 47% 6%;
+    /* #080c16 - Almost black navy */
+    --foreground: 210 40% 98%;
+    /* White text */
 
-    /* Cards & Surfaces */
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
 
-    /* Primary: Deep Navy - Authoritative & Trustworthy */
-    --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
 
-    /* Secondary: very subtle cool gray for backgrounds/borders */
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --primary: 173 80% 40%;
+    /* #14b8a6 - Teal (matching logo green/blue vibe) */
+    --primary-foreground: 222 47% 6%;
+    /* Contrast on teal */
 
-    /* Muted: For supporting text */
-    --muted: 215 16% 94%;
-    --muted-foreground: 215 16% 40%; /* Accessible gray */
-
-    /* Accent: Muted Teal (replacing Gold) - sophisticated, not loud */
-    --accent: 187 35% 42%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214 20% 90%;
-    --input: 214 20% 90%;
-    --ring: 187 35% 42%; /* Focus ring uses accent color */
-
-    --radius: 0.25rem; /* Tighter radius for a more professional look */
-
-    /* Custom Extended Palette */
-    --navy: 222 47% 11%;
-    --navy-light: 222 35% 25%; /* Slightly lighter for gradients/hovers */
-    
-    /* Deprecated Gold - mapped to Accent for backward compatibility, but should be phased out */
-    --gold: 187 35% 42%;
-    --gold-muted: 187 20% 65%;
-    
-    --cream: 210 20% 98%; /* Mapped to background off-white */
-  }
-
-  .dark {
-    /* Dark Mode - Deep, sophisticated charcoal/navy */
-    --background: 222 47% 8%;
-    --foreground: 210 20% 90%;
-
-    --card: 222 47% 10%;
-    --card-foreground: 210 20% 90%;
-
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 20% 90%;
-
-    --primary: 210 20% 90%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 222 35% 15%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 222 35% 12%;
+    /* Slightly lighter navy for sections */
+    --secondary-foreground: 210 40% 98%;
 
     --muted: 222 35% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted-foreground: 215 20% 70%;
+    /* Light grey for readability */
 
-    --accent: 187 35% 50%; /* Slightly brighter teal for dark mode */
-    --accent-foreground: 222 47% 11%;
+    --accent: 199 89% 48%;
+    /* #0ea5e9 - Sky Blue (for the blue part of green/blue) */
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 222 35% 20%;
-    --input: 222 35% 20%;
-    --ring: 187 35% 50%;
+    --border: 222 35% 15%;
+    --input: 222 35% 15%;
+    --ring: 173 80% 40%;
+
+    --radius: 0.5rem;
   }
 }
 
@@ -91,86 +52,47 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-accent/20 selection:text-primary;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
   }
 
-  /* Typography: Enforce Inter/Sans for a modern institutional look */
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-sans tracking-tight font-semibold text-primary;
-    letter-spacing: -0.02em; /* Tighter tracking for headings specifically */
-  }
-  
-  h1 {
-    @apply text-balance;
-  }
-  
-  p {
-    @apply leading-relaxed;
+  /* Ensure headings are clean and legible */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight font-bold text-white;
   }
 }
 
-@layer components {
+@layer utilities {
   .section-container {
-    @apply max-w-7xl mx-auto px-6 lg:px-8; /* Slightly wider padding */
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .section-padding {
-    @apply py-20 md:py-32; /* Generous breathing room */
+    @apply py-24 md:py-32;
+  }
+
+  /* Text gradient for "Green/Blue" effect */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
   }
 
   .text-balance {
     text-wrap: balance;
   }
 
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-navy-light;
-  }
-
-  /* Refined Card Style - Minimalist, light border, very subtle shadow */
-  .card-elevated {
-    @apply bg-card rounded-lg border border-border shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-500 ease-out;
-  }
-
-  /* Link Styles - Understated and precise */
-  .link-underline {
-    @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full hover:text-accent transition-colors;
-  }
-}
-
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  
-  /* Smooth reveal animation for sections */
-  .reveal-on-scroll {
+  /* Reveal Animations */
+  .reveal-hidden {
     opacity: 0;
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    transform: translateY(20px);
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
-  .reveal-on-scroll.is-visible {
+
+  .reveal-visible {
     opacity: 1;
     transform: translateY(0);
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 }
