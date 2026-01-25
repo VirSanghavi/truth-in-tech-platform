@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle } from "lucide-react";
+import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, Play, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
@@ -94,9 +94,43 @@ const StatTabs = () => {
   );
 };
 
+const FloatingVideoWidget = () => {
+  const [isVisible, setIsVisible] = useState(true);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed bottom-8 right-8 z-50 animate-fade-in">
+      <div className="relative group">
+        <button
+          onClick={() => setIsVisible(false)}
+          className="absolute -top-2 -right-2 bg-black/80 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity border border-white/20 z-10"
+        >
+          <X className="w-3 h-3" />
+        </button>
+        <a
+          href="https://drive.google.com/file/d/1tQAIGxJ6KrVE7EoQLaVZ43Bfo6ccaj9_/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-4 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 hover:border-emerald-500/50 shadow-2xl transition-all hover:scale-105"
+        >
+          <div className="h-10 w-10 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
+            <Play className="w-5 h-5 text-emerald-400 fill-emerald-400/20" />
+          </div>
+          <div className="text-left">
+            <p className="text-xs text-emerald-400 font-bold tracking-wider uppercase">New Release</p>
+            <p className="text-sm font-bold text-white">UNESCO Summit Recap</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  );
+};
+
 export default function HomePage() {
   return (
     <Layout>
+      <FloatingVideoWidget />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -45,11 +45,18 @@ export default function EventsPage() {
                 "Tracking the Times: Trust, Technology, and Transparency in Tech." <br />
                 We are leading a critical workshop on how youth can audit AI systems for bias and truthfulness in an era of misinformation.
               </p>
-              <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
-                <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer">
-                  Event Details <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <div className="flex flex-wrap gap-4">
+                <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
+                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer">
+                    Event Details <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
+                  <a href="https://drive.google.com/file/d/1tQAIGxJ6KrVE7EoQLaVZ43Bfo6ccaj9_/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                    Watch Recording <Play className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
             </div>
             <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10">
               {/* Horizontal Banner visible fully */}
