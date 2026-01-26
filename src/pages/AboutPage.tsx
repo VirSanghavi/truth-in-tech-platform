@@ -3,6 +3,44 @@ import { ArrowRight, Globe, Users, BookOpen, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import founderImage from "@/assets/founder-profile.png";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { cn } from "@/lib/utils";
+
+// Reusable animated section component similar to HomePage
+const RevealSection = ({
+  children,
+  className,
+  delay = 0,
+  animation = "up" // 'up' | 'left' | 'right'
+}: {
+  children: React.ReactNode,
+  className?: string,
+  delay?: number,
+  animation?: "up" | "left" | "right"
+}) => {
+  const { ref, isVisible } = useScrollReveal(0.1);
+
+  let hiddenClass = "reveal-hidden";
+  let visibleClass = "reveal-visible";
+
+  if (animation === "left") {
+    hiddenClass = "reveal-hidden-left";
+    visibleClass = "reveal-visible-left";
+  } else if (animation === "right") {
+    hiddenClass = "reveal-hidden-right";
+    visibleClass = "reveal-visible-right";
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={cn(hiddenClass, isVisible && visibleClass, className)}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+};
 
 export default function AboutPage() {
   return (
@@ -14,7 +52,7 @@ export default function AboutPage() {
         <div className="absolute top-0 right-0 w-[400px] h-[400px] border border-white/5 rounded-full translate-x-1/3 -translate-y-1/3" />
 
         <div className="section-container relative z-10">
-          <div className="max-w-3xl">
+          <RevealSection className="max-w-3xl">
             <p className="text-accent font-bold tracking-widest uppercase text-xs mb-6">
               About TruthInTech
             </p>
@@ -26,7 +64,7 @@ export default function AboutPage() {
               intersection of AI ethics, public policy, and education to ensure
               that technology advances democratic values.
             </p>
-          </div>
+          </RevealSection>
         </div>
       </section>
 
@@ -34,7 +72,7 @@ export default function AboutPage() {
       <section className="section-padding bg-background">
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-            <div className="space-y-6">
+            <RevealSection animation="left" className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-bold text-primary tracking-tight">
                 Our Mission
               </h2>
@@ -52,7 +90,7 @@ export default function AboutPage() {
                   that shape their lives.
                 </p>
               </div>
-            </div>
+            </RevealSection>
 
             <div className="grid sm:grid-cols-2 gap-6">
               {[
@@ -60,14 +98,16 @@ export default function AboutPage() {
                 { icon: Users, title: "Youth-Led", description: "Centering young voices in AI governance" },
                 { icon: BookOpen, title: "Education First", description: "Building understanding through learning" },
                 { icon: Target, title: "Policy Impact", description: "Shaping real-world governance outcomes" }
-              ].map((item) => (
-                <div key={item.title} className="p-6 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors shadow-sm">
-                  <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4 text-primary">
-                    <item.icon className="h-6 w-6" />
+              ].map((item, idx) => (
+                <RevealSection key={item.title} animation="right" delay={idx * 100}>
+                  <div className="p-6 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors shadow-sm h-full">
+                    <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4 text-primary">
+                      <item.icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-bold text-primary mb-2">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </div>
-                  <h3 className="font-bold text-primary mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                </div>
+                </RevealSection>
               ))}
             </div>
           </div>
@@ -77,7 +117,7 @@ export default function AboutPage() {
       {/* Values Section */}
       <section className="section-padding bg-secondary/30">
         <div className="section-container">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <RevealSection className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 tracking-tight">
               Our Values
             </h2>
@@ -85,7 +125,7 @@ export default function AboutPage() {
               These principles guide everything we do, from our policy recommendations
               to how we convene our community.
             </p>
-          </div>
+          </RevealSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
@@ -105,8 +145,8 @@ export default function AboutPage() {
                 title: "Collaboration",
                 description: "We believe in the power of multi-stakeholder partnership to create lasting change."
               }
-            ].map((value) => (
-              <div key={value.title} className="text-center group">
+            ].map((value, idx) => (
+              <RevealSection key={value.title} delay={idx * 100} className="text-center group">
                 <div className="w-16 h-16 bg-white border border-border rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-300">
                   <span className="text-primary font-sans text-2xl font-bold group-hover:text-primary-foreground transition-colors">
                     {value.title[0]}
@@ -114,7 +154,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-xl font-bold text-primary mb-3">{value.title}</h3>
                 <p className="text-muted-foreground leading-relaxed text-sm">{value.description}</p>
-              </div>
+              </RevealSection>
             ))}
           </div>
         </div>
@@ -123,52 +163,54 @@ export default function AboutPage() {
       {/* Founder Section */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="max-w-5xl mx-auto bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
-            <div className="grid md:grid-cols-12 gap-0">
-              <div className="md:col-span-5 h-64 md:h-auto relative bg-secondary">
-                <img
-                  src={founderImage}
-                  alt="Long Nguyen"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-primary/10" />
-              </div>
-              <div className="md:col-span-7 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
-                <div className="mb-2 text-accent font-bold tracking-widest uppercase text-xs">
-                  Leadership
+          <RevealSection>
+            <div className="max-w-5xl mx-auto bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
+              <div className="grid md:grid-cols-12 gap-0">
+                <div className="md:col-span-5 h-64 md:h-auto relative bg-secondary">
+                  <img
+                    src={founderImage}
+                    alt="Long Nguyen"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-primary/10" />
                 </div>
-                <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Long Nguyen</h2>
-                <p className="text-muted-foreground font-medium mb-6">Founder & Director</p>
+                <div className="md:col-span-7 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                  <div className="mb-2 text-accent font-bold tracking-widest uppercase text-xs">
+                    Leadership
+                  </div>
+                  <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Long Nguyen</h2>
+                  <p className="text-muted-foreground font-medium mb-6">Founder & Director</p>
 
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                  <p>
-                    Long Nguyen founded TruthInTech to address the critical governance gap
-                    in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has
-                    presented at major international forums including UNGA80 and UNESCO's
-                    Learning Planet 2026 conference.
-                  </p>
-                  <p>
-                    With a background spanning law, public policy, AI ethics, and global
-                    education, Long brings an interdisciplinary perspective to the challenge
-                    of ensuring technology serves democratic values.
-                  </p>
+                  <div className="space-y-4 text-muted-foreground leading-relaxed">
+                    <p>
+                      Long Nguyen founded TruthInTech to address the critical governance gap
+                      in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has
+                      presented at major international forums including UNGA80 and UNESCO's
+                      Learning Planet 2026 conference.
+                    </p>
+                    <p>
+                      With a background spanning law, public policy, AI ethics, and global
+                      education, Long brings an interdisciplinary perspective to the challenge
+                      of ensuring technology serves democratic values.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </section>
 
       {/* Partners Section */}
       <section className="section-padding bg-primary text-primary-foreground">
         <div className="section-container text-center">
-          <div className="mb-12">
+          <RevealSection className="mb-12">
             <h2 className="text-3xl font-bold mb-4 tracking-tight">Global Collaboration</h2>
             <p className="text-primary-foreground/70 max-w-2xl mx-auto">
               TruthInTech works with a diverse network of partners including academic
               institutions, civil society organizations, and international bodies.
             </p>
-          </div>
+          </RevealSection>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
             {[
@@ -176,41 +218,43 @@ export default function AboutPage() {
               "NGO Partners",
               "Government Bodies",
               "Tech Companies"
-            ].map((partner) => (
-              <div key={partner} className="bg-white/5 rounded-lg p-8 text-center border border-white/10 backdrop-blur-sm">
+            ].map((partner, idx) => (
+              <RevealSection key={partner} delay={idx * 100} className="bg-white/5 rounded-lg p-8 text-center border border-white/10 backdrop-blur-sm">
                 <p className="font-semibold text-white/90">{partner}</p>
-              </div>
+              </RevealSection>
             ))}
           </div>
 
-          <div className="inline-block">
+          <RevealSection className="inline-block">
             <Link to="#" className="text-accent hover:text-white transition-colors border-b border-accent/50 hover:border-white pb-1">
               Become a Partner
             </Link>
-          </div>
+          </RevealSection>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="bg-background section-padding border-t border-border">
         <div className="section-container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 tracking-tight">
-            Join Our Mission
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Whether through attending events, contributing to research, or partnering
-            with us on initiatives, there are many ways to get involved.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="default" size="lg" className="rounded-full px-8">
-              Contact Us
-            </Button>
-            <Button variant="outline" size="lg" className="rounded-full px-8" asChild>
-              <Link to="/events">
-                View Events <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
+          <RevealSection>
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 tracking-tight">
+              Join Our Mission
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
+              Whether through attending events, contributing to research, or partnering
+              with us on initiatives, there are many ways to get involved.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button variant="default" size="lg" className="rounded-full px-8">
+                Contact Us
+              </Button>
+              <Button variant="outline" size="lg" className="rounded-full px-8" asChild>
+                <Link to="/events">
+                  View Events <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </RevealSection>
         </div>
       </section>
     </Layout>

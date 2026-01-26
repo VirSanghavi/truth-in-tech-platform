@@ -95,4 +95,27 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Slide Animations */
+  .reveal-hidden-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-visible-left {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-hidden-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-visible-right {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

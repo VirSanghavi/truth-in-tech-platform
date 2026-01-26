@@ -6,9 +6,11 @@ import { Layout } from "@/components/layout/Layout";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
+import { ParticleBackground } from "@/components/ui/ParticleBackground";
 import ungaImage from "@/assets/unga-summit.jpg";
 import lpWhiteFlyer from "@/assets/lp-white.png";
 import founderProfile from "@/assets/founder-new.png";
+import sdsnLogo from "@/assets/sdsn-logo.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -133,12 +135,14 @@ export default function HomePage() {
       <FloatingVideoWidget />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20">
+        <ParticleBackground />
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[100px]" />
+          {/* Subtle gradient overlays to soften the particles at edges, optional */}
+          <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-emerald-500/5 rounded-full blur-[120px] animate-pulse" />
+          <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px]" />
         </div>
 
-        <div className="relative section-container z-10">
+        <div className="relative section-container z-10 flex flex-col items-center">
           <div className="max-w-5xl mx-auto text-center space-y-8">
             <RevealSection>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -159,6 +163,14 @@ export default function HomePage() {
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mt-8">
                 Promote integrity in AI systems by educating youth on how algorithms are trained and deployed, and advocating for <span className="text-emerald-400 font-medium">evidence-based policies</span>.
               </p>
+            </RevealSection>
+
+            <RevealSection delay={500}>
+              {/* SDSN Logo Integration */}
+              <div className="flex flex-col items-center gap-3 mt-8 opacity-80 hover:opacity-100 transition-opacity">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Network Member of</p>
+                <img src={sdsnLogo} alt="UN SDSN" className="h-16 md:h-20 w-auto filter grayscale hover:grayscale-0 transition-all duration-500" />
+              </div>
             </RevealSection>
 
             <RevealSection delay={600} className="items-center justify-center flex flex-col sm:flex-row gap-6 pt-12">
