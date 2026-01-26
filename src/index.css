@@ -6,43 +6,43 @@
 
 @layer base {
   :root {
-    /* "Dark Mode" by default now */
-    --background: 222 47% 6%;
-    /* #080c16 - Almost black navy */
+    /* UN-Style Professional Theme: Deep Navy, Crisp White, Emerald Accent */
+    --background: 222 47% 4%;
+    /* #050a14 - Very deep navy, almost black */
     --foreground: 210 40% 98%;
     /* White text */
 
-    --card: 222 47% 8%;
+    --card: 222 47% 6%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 8%;
+    --popover: 222 47% 6%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 173 80% 40%;
-    /* #14b8a6 - Teal (matching logo green/blue vibe) */
-    --primary-foreground: 222 47% 6%;
-    /* Contrast on teal */
+    --primary: 160 84% 39%;
+    /* #10b981 - Emerald 500 (Growth, Safety, UN Green) */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 35% 12%;
-    /* Slightly lighter navy for sections */
+    --secondary: 217 33% 17%;
+    /* #1e293b - Slate 800 (Professional Grey-Blue) */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 222 35% 15%;
-    --muted-foreground: 215 20% 70%;
-    /* Light grey for readability */
+    --muted: 217 33% 12%;
+    --muted-foreground: 215 20% 65%;
+    /* Readable grey */
 
     --accent: 199 89% 48%;
-    /* #0ea5e9 - Sky Blue (for the blue part of green/blue) */
+    /* #0ea5e9 - Sky Blue (UN Blue) */
     --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 222 35% 15%;
-    --input: 222 35% 15%;
-    --ring: 173 80% 40%;
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 160 84% 39%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+    /* Slightly more rounded for modern feel */
   }
 }
 

@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, Play, X } from "lucide-react";
+import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, Play, X, ChevronRight, Activity, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
-import { useCountUp } from "@/hooks/useCountUp";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import { ParticleBackground } from "@/components/ui/ParticleBackground";
+import { GlassCard } from "@/components/ui/GlassCard";
+import { ParallaxSection } from "@/components/ui/ParallaxSection";
 import ungaImage from "@/assets/unga-summit.jpg";
 import lpWhiteFlyer from "@/assets/lp-white.png";
 import founderProfile from "@/assets/founder-new.png";
@@ -35,7 +36,7 @@ const StatTabs = () => {
       percentage: "80%",
       source: "Time Magazine / Center for Youth and AI (2024)",
       icon: Users,
-      color: "text-emerald-400",
+      color: "text-emerald-500",
       content: "US teens believe that lawmakers should address the dangers of AI through legislation, ranking the risk of AI ahead of issues such as climate change and inequality."
     },
     {
@@ -43,7 +44,7 @@ const StatTabs = () => {
       percentage: "43%",
       source: "Statista (2025)",
       icon: Globe,
-      color: "text-blue-400",
+      color: "text-blue-500",
       content: "Only a minority of countries believe current AI regulation is adequate. Legal frameworks are failing to keep pace with the rapid development of generative technologies."
     },
     {
@@ -51,48 +52,57 @@ const StatTabs = () => {
       percentage: "Low",
       source: "Stanford AI Index (2025)",
       icon: AlertTriangle,
-      color: "text-purple-400",
+      color: "text-amber-500",
       content: "Public concern about the risks of AI has grown tremendously, with trust in AI fairness and freedom from discrimination declining sharply across demographics."
     }
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto bg-white/5 rounded-2xl border border-white/10 overflow-hidden backdrop-blur-sm">
-      <div className="flex border-b border-white/10 overflow-x-auto">
+    <GlassCard className="w-full max-w-5xl mx-auto backdrop-blur-xl border-white/5">
+      <div className="flex border-b border-white/5 overflow-x-auto scrollbar-hide">
         {stats.map((stat, idx) => (
           <button
             key={idx}
             onClick={() => setActiveTab(idx)}
             className={cn(
-              "flex-1 px-6 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap",
-              activeTab === idx ? "bg-white/10 text-white border-b-2 border-primary" : "text-muted-foreground hover:bg-white/5 hover:text-white"
+              "flex-1 px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap",
+              activeTab === idx
+                ? "bg-white/5 text-white border-b-2 border-primary"
+                : "text-muted-foreground hover:bg-white/5 hover:text-white border-b-2 border-transparent"
             )}
           >
             {stat.title}
           </button>
         ))}
       </div>
-      <div className="p-8 md:p-12 min-h-[300px] flex flex-col justify-center relative">
+      <div className="p-10 md:p-14 min-h-[350px] flex flex-col justify-center relative bg-black/20">
         {stats.map((stat, idx) => (
-          <div key={idx} className={cn("transition-all duration-500 absolute inset-0 p-8 md:p-12 flex flex-col justify-center", activeTab === idx ? "opacity-100 translate-x-0 relative" : "opacity-0 translate-x-8 absolute pointer-events-none")}>
-            <div className="flex items-start justify-between mb-6">
-              <div className={cn("p-3 rounded-lg bg-white/5", stat.color)}>
-                <stat.icon className="h-8 w-8" />
+          <div key={idx} className={cn("transition-all duration-700 absolute inset-0 p-10 md:p-14 flex flex-col justify-center", activeTab === idx ? "opacity-100 translate-x-0 relative" : "opacity-0 translate-x-8 absolute pointer-events-none")}>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+              <div className="flex items-center gap-4">
+                <div className={cn("p-4 rounded-xl bg-white/5 border border-white/5", stat.color)}>
+                  <stat.icon className="h-8 w-8" />
+                </div>
+                <div className="h-12 w-px bg-white/10 hidden md:block" />
+                <div className="text-sm font-mono text-muted-foreground tracking-wide uppercase">
+                  CONFIDENCE LEVEL: {stat.title === "Declining Public Trust" ? "CRITICAL" : "HIGH"}
+                </div>
               </div>
-              <div className={cn("text-6xl font-black font-mono", stat.color)}>
+              <div className={cn("text-7xl font-black font-mono tracking-tighter", stat.color)}>
                 {stat.percentage}
               </div>
             </div>
-            <blockquote className="text-xl md:text-2xl font-light leading-relaxed text-white mb-6 border-l-4 border-white/10 pl-6">
+            <blockquote className="text-xl md:text-2xl font-light leading-relaxed text-white/90 mb-8 max-w-3xl">
               "{stat.content}"
             </blockquote>
-            <div className="text-sm font-mono text-muted-foreground tracking-wide uppercase">
+            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground tracking-widest uppercase">
+              <Activity className="w-4 h-4 text-primary" />
               Source: {stat.source}
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </GlassCard>
   );
 };
 
@@ -102,28 +112,30 @@ const FloatingVideoWidget = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-8 right-8 z-50 animate-fade-in">
+    <div className="fixed bottom-6 right-6 z-50 animate-fade-in hidden md:block">
       <div className="relative group">
         <button
           onClick={() => setIsVisible(false)}
-          className="absolute -top-2 -right-2 bg-black/80 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity border border-white/20 z-10"
+          className="absolute -top-3 -right-3 bg-black/60 backdrop-blur-md text-white/70 hover:text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-all duration-300 border border-white/10 z-10"
         >
           <X className="w-3 h-3" />
         </button>
-        <a
-          href="https://drive.google.com/file/d/1tQAIGxJ6KrVE7EoQLaVZ43Bfo6ccaj9_/view?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 hover:border-emerald-500/50 shadow-2xl transition-all hover:scale-105"
-        >
-          <div className="h-10 w-10 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
-            <Play className="w-5 h-5 text-emerald-400 fill-emerald-400/20" />
-          </div>
-          <div className="text-left">
-            <p className="text-xs text-emerald-400 font-bold tracking-wider uppercase">New Release</p>
-            <p className="text-sm font-bold text-white">UNESCO Summit Recap</p>
-          </div>
-        </a>
+        <GlassCard className="!rounded-full pr-6 pl-2 py-2 hover:bg-white/10 transition-all hover:scale-105 cursor-pointer group">
+          <a
+            href="https://drive.google.com/file/d/1tQAIGxJ6KrVE7EoQLaVZ43Bfo6ccaj9_/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4"
+          >
+            <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 border border-primary/20 group-hover:border-primary/50 transition-colors">
+              <Play className="w-4 h-4 text-primary fill-primary/20 ml-0.5" />
+            </div>
+            <div className="text-left">
+              <p className="text-[10px] text-primary font-bold tracking-widest uppercase mb-0.5">Latest Coverage</p>
+              <p className="text-sm font-bold text-white leading-none">UNESCO Summit Recap</p>
+            </div>
+          </a>
+        </GlassCard>
       </div>
     </div>
   );
@@ -133,66 +145,85 @@ export default function HomePage() {
   return (
     <Layout>
       <FloatingVideoWidget />
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20">
+      <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-background">
         <ParticleBackground />
+
+        {/* Parallax Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Subtle gradient overlays to soften the particles at edges, optional */}
-          <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-emerald-500/5 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px]" />
+          <ParallaxSection speed={0.2} className="absolute top-[10%] right-[5%] w-[60vw] h-[60vw] bg-primary/5 rounded-full blur-[150px] opacity-40 mix-blend-screen" />
+          <ParallaxSection speed={-0.2} className="absolute bottom-[0%] left-[-10%] w-[50vw] h-[50vw] bg-blue-600/5 rounded-full blur-[120px] opacity-40 mix-blend-screen" />
         </div>
 
-        <div className="relative section-container z-10 flex flex-col items-center">
-          <div className="max-w-5xl mx-auto text-center space-y-8">
+        <div className="relative section-container z-10 flex flex-col items-center pt-20">
+          <div className="max-w-6xl mx-auto text-center space-y-12">
             <RevealSection>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_15px_#34d399]" />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400">
-                  Global Initiative Active
+              <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/20">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                </span>
+                <span className="text-xs font-bold tracking-[0.2em] uppercase text-white/80">
+                  Global Policy Initiative
                 </span>
               </div>
             </RevealSection>
 
             <RevealSection delay={200}>
-              <h1 className="text-6xl md:text-7xl lg:text-9xl font-bold tracking-tight leading-[0.9] text-white">
-                Truth<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400">InTech</span>
+              <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] text-white">
+                Truth<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-blue-500">InTech</span>
               </h1>
             </RevealSection>
 
             <RevealSection delay={400}>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mt-8">
-                Promote integrity in AI systems by educating youth on how algorithms are trained and deployed, and advocating for <span className="text-emerald-400 font-medium">evidence-based policies</span>.
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
+                Advocating for <span className="text-primary font-medium">integrity in AI systems</span> through youth-led policy frameworks, global education, and evidence-based governance.
               </p>
             </RevealSection>
 
             <RevealSection delay={500}>
-              {/* SDSN Logo Integration */}
-              <div className="flex flex-col items-center gap-3 mt-8 opacity-80 hover:opacity-100 transition-opacity">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Network Member of</p>
-                <img src={sdsnLogo} alt="UN SDSN" className="h-16 md:h-20 w-auto filter grayscale hover:grayscale-0 transition-all duration-500" />
+              <div className="flex flex-col items-center gap-4 mt-6 opacity-70 hover:opacity-100 transition-opacity duration-500 group">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-primary transition-colors">Strategic Network Member</p>
+                <img
+                  src={sdsnLogo}
+                  alt="UN SDSN"
+                  className="h-16 md:h-20 w-auto filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
+                />
               </div>
             </RevealSection>
 
-            <RevealSection delay={600} className="items-center justify-center flex flex-col sm:flex-row gap-6 pt-12">
-              <Button size="xl" className="h-16 px-12 rounded-full text-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold border-0 shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all hover:scale-105" asChild>
-                <Link to="/framework"> Our Framework </Link>
+            <RevealSection delay={600} className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-10">
+              <Button size="xl" className="h-14 px-10 rounded-full text-base font-bold bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all hover:scale-105" asChild>
+                <Link to="/framework">
+                  Explore Framework <ArrowRight className="ml-2 w-4 h-4" />
+                </Link>
               </Button>
-              <Button variant="outline" size="xl" className="h-16 px-12 rounded-full text-lg border-white/10 text-white hover:bg-white/5 backdrop-blur-sm" asChild>
+              <Button variant="outline" size="xl" className="h-14 px-10 rounded-full text-base font-bold border-white/10 bg-white/5 text-white hover:bg-white/10 backdrop-blur-sm" asChild>
                 <Link to="/events"> Summit Schedule </Link>
               </Button>
             </RevealSection>
           </div>
         </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+          <div className="w-1 h-16 rounded-full bg-gradient-to-b from-white/0 via-white/20 to-white/0" />
+        </div>
       </section>
 
       {/* The Urgency (Statistics) */}
-      <section className="section-padding bg-gradient-to-b from-background to-secondary/30 border-t border-white/5 relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+      <section className="section-padding relative overflow-hidden bg-[#0a0a0a]">
+        {/* Background Gradients */}
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px]" />
 
-        <div className="section-container">
-          <RevealSection className="mb-16 text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Now?</span></h2>
-            <p className="text-muted-foreground text-lg">The window for effective governance is closing.</p>
+        <div className="section-container relative z-10">
+          <RevealSection className="mb-20 text-center max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">The Governance <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">Gap</span></h2>
+            <p className="text-muted-foreground text-lg md:text-xl font-light leading-relaxed">
+              We stand at a critical juncture. The window for effective, human-centric AI governance is closing as technology outpaces regulation.
+            </p>
           </RevealSection>
 
           <RevealSection delay={200}>
@@ -201,141 +232,203 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Founder / About Section - Creative Static */}
-      <section className="section-padding relative overflow-hidden bg-[#050505]">
-        <div className="absolute inset-0 pointer-events-none opacity-20">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-          <div className="absolute top-0 left-0 w-full h-full animate-[pulse_8s_ease-in-out_infinite] bg-[radial-gradient(circle_800px_at_100%_200px,#3b82f61a,transparent)]" />
+      {/* Founder / About Section */}
+      <section className="section-padding relative overflow-hidden bg-background">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         </div>
 
         <div className="section-container relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-20 items-center">
+
+            {/* Text Content */}
             <div className="order-2 lg:order-1">
-              <div className="inline-block px-3 py-1 mb-6 border border-cyan-500/30 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-bold tracking-widest uppercase shadow-[0_0_10px_rgba(34,211,238,0.2)]">
-                Visionary Leadership
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Driven by Experience</h2>
-              <div className="prose prose-invert prose-lg text-muted-foreground">
-                <p className="mb-6">
-                  "As a <span className="text-white font-medium">Youth Delegate</span>, I've seen firsthand the disconnect between technological acceleration and regulatory lethargy."
-                </p>
-                <p className="mb-8">
-                  TruthInTech was founded by <span className="text-white font-medium">Long Nguyen</span> to bridge this gap. Our advocacy is informed by direct participation in high-level global forums:
-                </p>
-                <ul className="space-y-4">
+              <RevealSection>
+                <div className="inline-block px-4 py-1.5 mb-8 border border-primary/20 rounded-full bg-primary/5 text-primary text-xs font-bold tracking-widest uppercase">
+                  From the Founder
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
+                  Bridging the <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">Generation Gap</span>
+                </h2>
+
+                <div className="prose prose-invert prose-lg text-muted-foreground/80 mb-10">
+                  <p className="mb-6 font-light text-xl text-white">
+                    "As a Youth Delegate, I witnessed a critical disconnect: technological acceleration vs. regulatory lethargy."
+                  </p>
+                  <p>
+                    TruthInTech was founded by <span className="text-white font-medium">Long Nguyen</span> to bridge this gap. Our advocacy is informed by direct participation in high-level global forums, bringing the youth perspective to tables where decisions are made.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                   {[
-                    "High-level forums at Columbia University",
-                    "Cornell Climate Week Conference",
+                    "Columbia University Forums",
+                    "Cornell Climate Week",
                     "Deloitte Governance Summits",
                     "UNGA 80 Science Summit"
                   ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-white">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_5px_#22d3ee]" />
-                      {item}
-                    </li>
+                    <GlassCard key={i} className="px-5 py-4 flex items-center gap-3 !bg-white/5 hover:!bg-white/10 md:text-sm">
+                      <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
+                      <span className="text-white font-medium">{item}</span>
+                    </GlassCard>
                   ))}
-                </ul>
-              </div>
-              <div className="mt-10 flex gap-4">
-                <a href="mailto:blnguyen2918@gmail.com" className="px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium transition-colors">
-                  Contact Long
-                </a>
-                <a href="https://www.linkedin.com/in/long-nguyen4/" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-lg bg-[#0077b5]/10 hover:bg-[#0077b5]/20 border border-[#0077b5]/30 text-[#0077b5] font-medium transition-colors">
-                  LinkedIn
-                </a>
-              </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Button variant="outline" className="h-12 border-white/20 text-white hover:bg-white hover:text-black rounded-lg px-8 transition-colors" asChild>
+                    <a href="mailto:blnguyen2918@gmail.com">Contact Long</a>
+                  </Button>
+                  <Button variant="ghost" className="h-12 text-muted-foreground hover:text-white rounded-lg px-8" asChild>
+                    <a href="https://www.linkedin.com/in/long-nguyen4/" target="_blank" rel="noopener noreferrer">
+                      LinkedIn Profile <ExternalLink className="ml-2 w-4 h-4" />
+                    </a>
+                  </Button>
+                </div>
+              </RevealSection>
             </div>
 
-            {/* Profile Picture - using the new glow image */}
-            <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in">
-              <div className="relative w-80 h-80 md:w-96 md:h-96 group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-emerald-500 rounded-full opacity-30 blur-[60px] group-hover:opacity-50 transition-opacity duration-700" />
-                <img
-                  src={founderProfile}
-                  alt="Long Nguyen"
-                  className="relative w-full h-full object-cover rounded-full border border-white/20 shadow-2xl"
-                />
-                <div className="absolute -bottom-4 -left-4 bg-black/80 border border-cyan-500/30 p-4 rounded-xl backdrop-blur-md">
-                  <p className="text-white font-bold text-lg">Long Nguyen</p>
-                  <p className="text-xs text-cyan-400 uppercase tracking-widest font-bold">Founder</p>
+            {/* Profile Picture */}
+            <div className="order-1 lg:order-2 flex justify-center lg:justify-end relative">
+              <ParallaxSection speed={0.1} className="relative z-10">
+                <div className="relative w-72 h-72 md:w-[450px] md:h-[450px] group">
+                  {/* Glowing backdrop */}
+                  <div className="absolute -inset-1 bg-gradient-to-tr from-primary to-blue-500 rounded-full opacity-20 blur-[50px] group-hover:opacity-40 transition-opacity duration-1000" />
+
+                  <div className="relative h-full w-full rounded-full border border-white/10 p-2 bg-black/40 backdrop-blur-sm">
+                    <img
+                      src={founderProfile}
+                      alt="Long Nguyen"
+                      className="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-700"
+                    />
+                  </div>
+
+                  {/* Floating Card */}
+                  <ParallaxSection speed={0.05} className="absolute -bottom-6 -left-6 z-20">
+                    <GlassCard className="p-6 !bg-black/80 !border-white/10 backdrop-blur-xl">
+                      <p className="text-xl font-bold text-white mb-1">Long Nguyen</p>
+                      <p className="text-xs text-primary uppercase tracking-widest font-bold">Founder & Youth Delegate</p>
+                    </GlassCard>
+                  </ParallaxSection>
                 </div>
-              </div>
+              </ParallaxSection>
             </div>
           </div>
         </div>
       </section>
 
       {/* Events Preview */}
-      <section className="section-padding bg-secondary/10 border-t border-white/5">
-        <div className="section-container">
-          <RevealSection className="flex items-end justify-between mb-12">
-            <div>
-              <h2 className="text-4xl font-bold text-white mb-2">Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Engagements</span></h2>
-              <p className="text-muted-foreground">Strategic international interventions.</p>
+      <section className="section-padding bg-black border-t border-white/5 relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05),transparent_70%)]" />
+
+        <div className="section-container relative z-10">
+          <RevealSection className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
+            <div className="max-w-xl">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">Engagements</span></h2>
+              <p className="text-muted-foreground text-lg">Strategic international interventions and speaking roles.</p>
             </div>
+            <Button variant="link" className="text-primary hover:text-primary/80 p-0 text-lg group" asChild>
+              <Link to="/events">
+                View Full Schedule <ChevronRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
           </RevealSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Learning Planet - White Flyer */}
-            <RevealSection className="group relative rounded-2xl bg-white border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500">
-              <div className="aspect-[4/5] overflow-hidden relative">
-                <img src={lpWhiteFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute bottom-0 left-0 p-6 z-10 w-full bg-gradient-to-t from-black/80 to-transparent pt-20">
-                  <div className="text-emerald-400 text-xs font-bold tracking-widest uppercase mb-2">Paris, France</div>
-                  <h3 className="text-xl font-bold text-white mb-2 leading-tight">UNESCO Learning Planet</h3>
-                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-emerald-400 hover:text-white transition-colors mt-2">
-                    Register Now <ExternalLink className="ml-2 h-3 w-3" />
+            {/* Learning Planet */}
+            <RevealSection>
+              <GlassCard hoverEffect className="group h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden relative border-b border-white/5">
+                  <img src={lpWhiteFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest backdrop-blur-md border border-primary/20">
+                      Paris, France
+                    </span>
+                  </div>
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">UNESCO Learning Planet</h3>
+                  <p className="text-muted-foreground text-sm mb-6 flex-1">
+                    Presenting "TruthInTech: Trust, Technology & Transparency" to a global audience of educators and policymakers.
+                  </p>
+                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-white hover:text-primary transition-colors mt-auto">
+                    Event Details <ExternalLink className="ml-2 h-3 w-3" />
                   </a>
                 </div>
-              </div>
+              </GlassCard>
             </RevealSection>
 
             {/* UNGA 80 */}
-            <RevealSection delay={200} className="group relative rounded-2xl bg-black border border-white/10 overflow-hidden hover:border-blue-500/50 transition-all duration-500">
-              <div className="aspect-[4/5] overflow-hidden relative">
-                <img src={ungaImage} alt="UNGA 80 Summit" className="object-cover w-full h-full opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 grayscale group-hover:grayscale-0" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 z-10 w-full">
-                  <div className="text-blue-400 text-xs font-bold tracking-widest uppercase mb-2">New York, USA</div>
-                  <h3 className="text-xl font-bold text-white mb-2 leading-tight">UNGA 80 Summit</h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2 mb-3">Presenting youth perspectives on AI governance to global leaders.</p>
+            <RevealSection delay={200}>
+              <GlassCard hoverEffect className="group h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden relative border-b border-white/5">
+                  <img src={ungaImage} alt="UNGA 80 Summit" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md border border-blue-500/20">
+                      New York, USA
+                    </span>
+                  </div>
                 </div>
-              </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">UNGA 80 Summit</h3>
+                  <p className="text-muted-foreground text-sm mb-6 flex-1">
+                    Advocating for the "Pact for the Future" and youth inclusion in AI governance mechanisms at the United Nations.
+                  </p>
+                  <div className="inline-flex items-center text-sm font-bold text-muted-foreground mt-auto">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" /> Completed
+                  </div>
+                </div>
+              </GlassCard>
             </RevealSection>
 
-            {/* EnviroCast -  Clean Dark Card (No Overlay Issue) */}
-            <RevealSection delay={400} className="group relative rounded-2xl bg-[#0a0a1a] border border-white/10 overflow-hidden hover:border-indigo-500/50 transition-all duration-500 flex flex-col">
-              <div className="flex-1 p-8 flex flex-col justify-center items-center text-center relative z-10">
-                <div className="w-24 h-24 rounded-full bg-indigo-900/30 flex items-center justify-center mb-6 group-hover:bg-indigo-900/50 transition-colors">
-                  <Globe className="w-12 h-12 text-indigo-400 group-hover:scale-110 transition-transform duration-500" />
+            {/* EnviroCast */}
+            <RevealSection delay={400}>
+              <GlassCard hoverEffect className="group h-full flex flex-col bg-gradient-to-br from-[#0a0a1a] to-black">
+                <div className="aspect-[4/3] flex items-center justify-center relative border-b border-white/5 bg-indigo-950/20 group-hover:bg-indigo-950/30 transition-colors">
+                  <div className="w-24 h-24 rounded-full bg-indigo-500/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-indigo-500/20">
+                    <Globe className="w-10 h-10 text-indigo-400" />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3">Geo EnviroCast</h3>
-                <p className="text-sm text-indigo-200/80 mb-6 font-medium leading-relaxed max-w-[200px]">
-                  Data-driven insights on environmental tech governance.
-                </p>
-                <Button variant="outline" className="rounded-full border-indigo-500/30 text-indigo-300 hover:text-white hover:bg-indigo-500/20" asChild>
-                  <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
-                    Launch Platform
-                  </a>
-                </Button>
-              </div>
+                <div className="p-8 flex-1 flex flex-col text-center">
+                  <h3 className="text-2xl font-bold text-white mb-2">Geo EnviroCast</h3>
+                  <p className="text-indigo-300/60 text-xs uppercase tracking-widest font-bold mb-4">Partner Platform</p>
+                  <p className="text-muted-foreground text-sm mb-6 flex-1">
+                    Data-driven insights on environmental tech governance. A key resource for evidence-based policy making.
+                  </p>
+                  <Button variant="outline" className="w-full rounded-full border-indigo-500/30 text-indigo-300 hover:text-white hover:bg-indigo-500/20 mt-auto" asChild>
+                    <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
+                      Launch Platform
+                    </a>
+                  </Button>
+                </div>
+              </GlassCard>
             </RevealSection>
           </div>
         </div>
       </section>
 
       {/* Join Mission */}
-      <section className="py-24 text-center bg-black relative">
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <section className="py-32 text-center bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
         <RevealSection>
-          <h2 className="text-3xl md:text-5xl font-bold mb-8 text-white">Join the <span className="text-emerald-400">Movement</span></h2>
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <a href="mailto:blnguyen2918@gmail.com" className="inline-flex items-center justify-center h-14 px-10 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform">
-              Contact Us
-            </a>
+          <div className="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 className="text-4xl md:text-7xl font-bold mb-8 text-white tracking-tighter">
+              Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">Take Action?</span>
+            </h2>
+            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+              Join the movement for transparent, ethical, and human-centric technology governance.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-6">
+              <a href="mailto:blnguyen2918@gmail.com" className="inline-flex items-center justify-center h-16 px-12 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                Get in Touch
+              </a>
+            </div>
           </div>
         </RevealSection>
       </section>
     </Layout>
   );
 }
+
