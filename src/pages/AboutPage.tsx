@@ -53,7 +53,7 @@ export default function AboutPage() {
 
         <div className="section-container relative z-10">
           <RevealSection className="max-w-3xl">
-            <p className="text-accent font-bold tracking-widest uppercase text-xs mb-6">
+            <p className="text-white/90 font-bold tracking-widest uppercase text-xs mb-6">
               About TruthInTech
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">

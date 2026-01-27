@@ -6,6 +6,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import ungaImage from "@/assets/unga-summit.jpg";
 import lpColorBanner from "@/assets/lp-color.png";
+import geoImage from "@/assets/geo-envirocast.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -96,7 +97,7 @@ export default function EventsPage() {
               </Button>
             </div>
             <div className="order-1 md:order-2 aspect-video bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center">
-              <span className="text-primary text-6xl font-bold">G/E</span>
+              <img src={geoImage} alt="Geo EnviroCast" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500" />
             </div>
           </RevealSection>
         </div>

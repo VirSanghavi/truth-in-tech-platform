@@ -170,10 +170,84 @@ export default function HomePage() {
               </div>
             </RevealSection>
 
+// Typing Title Component
+const TypingTitle = () => {
+  const [text1, setText1] = useState("");
+  const [text2, setText2] = useState("");
+  const [showCursor, setShowCursor] = useState(true);
+  const [isTypingFirst, setIsTypingFirst] = useState(true);
+
+  useEffect(() => {
+    const fullText1 = "Truth";
+    const fullText2 = "InTech";
+    let timeout: NodeJS.Timeout;
+
+    const typeWriter = (index: number, isFirstPart: boolean) => {
+      if (isFirstPart) {
+        if (index <= fullText1.length) {
+          setText1(fullText1.slice(0, index));
+          timeout = setTimeout(() => typeWriter(index + 1, true), 150);
+        } else {
+          setIsTypingFirst(false);
+          timeout = setTimeout(() => typeWriter(1, false), 150);
+        }
+      } else {
+        if (index <= fullText2.length) {
+          setText2(fullText2.slice(0, index));
+          timeout = setTimeout(() => typeWriter(index + 1, false), 150);
+        } else {
+          setTimeout(() => setShowCursor(false), 3000);
+        }
+      }
+    };
+
+    timeout = setTimeout(() => typeWriter(1, true), 500);
+
+    return () => clearTimeout(timeout);
+  }, []);
+
+  return (
+    <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] text-white min-h-[1.1em]">
+      {text1}
+      <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-blue-500">
+        {text2}
+      </span>
+      <span className={cn("inline-block w-2 md:w-3 lg:w-4 h-[0.8em] bg-primary ml-1 align-middle animate-pulse", !showCursor && "opacity-0 transition-opacity duration-1000")}></span>
+    </h1>
+  );
+};
+
+export default function HomePage() {
+  return (
+    <Layout>
+      <FloatingVideoWidget />
+
+      {/* Hero Section */}
+      <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-background">
+        <ParticleBackground />
+
+        {/* Parallax Background Elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <ParallaxSection speed={0.2} className="absolute top-[10%] right-[5%] w-[60vw] h-[60vw] bg-primary/5 rounded-full blur-[150px] opacity-40 mix-blend-screen" />
+          <ParallaxSection speed={-0.2} className="absolute bottom-[0%] left-[-10%] w-[50vw] h-[50vw] bg-blue-600/5 rounded-full blur-[120px] opacity-40 mix-blend-screen" />
+        </div>
+
+        <div className="relative section-container z-10 flex flex-col items-center pt-20">
+          <div className="max-w-6xl mx-auto text-center space-y-12">
+            <RevealSection>
+              <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/20">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                </span>
+                <span className="text-xs font-bold tracking-[0.2em] uppercase text-white/80">
+                  Global Policy Initiative
+                </span>
+              </div>
+            </RevealSection>
+
             <RevealSection delay={200}>
-              <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] text-white">
-                Truth<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-blue-500">InTech</span>
-              </h1>
+               <TypingTitle />
             </RevealSection>
 
             <RevealSection delay={400}>
