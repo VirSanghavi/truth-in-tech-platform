@@ -43,22 +43,22 @@ const TypingTitle = () => {
       if (isFirstPart) {
         if (index <= fullText1.length) {
           setText1(fullText1.slice(0, index));
-          timeout = setTimeout(() => typeWriter(index + 1, true), 150);
+          timeout = setTimeout(() => typeWriter(index + 1, true), 60);
         } else {
           setIsTypingFirst(false);
-          timeout = setTimeout(() => typeWriter(1, false), 150);
+          timeout = setTimeout(() => typeWriter(1, false), 60);
         }
       } else {
         if (index <= fullText2.length) {
           setText2(fullText2.slice(0, index));
-          timeout = setTimeout(() => typeWriter(index + 1, false), 150);
+          timeout = setTimeout(() => typeWriter(index + 1, false), 60);
         } else {
           setTimeout(() => setShowCursor(false), 3000);
         }
       }
     };
 
-    timeout = setTimeout(() => typeWriter(1, true), 500);
+    timeout = setTimeout(() => typeWriter(1, true), 200);
 
     return () => clearTimeout(timeout);
   }, []);
