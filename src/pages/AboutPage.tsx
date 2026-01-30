@@ -94,14 +94,14 @@ export default function AboutPage() {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {[
-                { icon: Globe, title: "Global Reach", description: "Active in 35+ countries across all continents" },
-                { icon: Users, title: "Youth-Led", description: "Centering young voices in AI governance" },
-                { icon: BookOpen, title: "Education First", description: "Building understanding through learning" },
-                { icon: Target, title: "Policy Impact", description: "Shaping real-world governance outcomes" }
+                { icon: Globe, title: "Global Reach", description: "Active in 35+ countries across all continents", color: "text-blue-500 bg-blue-500/10" },
+                { icon: Users, title: "Youth-Led", description: "Centering young voices in AI governance", color: "text-orange-500 bg-orange-500/10" },
+                { icon: BookOpen, title: "Education First", description: "Building understanding through learning", color: "text-indigo-500 bg-indigo-500/10" },
+                { icon: Target, title: "Policy Impact", description: "Shaping real-world governance outcomes", color: "text-red-500 bg-red-500/10" }
               ].map((item, idx) => (
                 <RevealSection key={item.title} animation="right" delay={idx * 100}>
                   <div className="p-6 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors shadow-sm h-full">
-                    <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4 text-primary">
+                    <div className={cn("w-12 h-12 rounded-lg flex items-center justify-center mb-4", item.color)}>
                       <item.icon className="h-6 w-6" />
                     </div>
                     <h3 className="font-bold text-primary mb-2">{item.title}</h3>

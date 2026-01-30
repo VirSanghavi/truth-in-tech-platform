@@ -99,7 +99,7 @@ export default function FrameworkPage() {
             {/* Timeline Line */}
             <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 to-transparent md:-translate-x-1/2" />
 
-            <div className="space-y-16 md:space-y-24">
+            <div className="space-y-8 md:space-y-12">
               {frameworkSteps.map((step, index) => (
                 <RevealSection key={index} delay={index % 2 * 100} className={cn(
                   "flex flex-col md:flex-row gap-8 md:gap-16 items-start relative",
