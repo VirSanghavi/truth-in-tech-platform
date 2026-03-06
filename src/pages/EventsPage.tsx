@@ -122,15 +122,22 @@ export default function EventsPage() {
           <RevealSection delay={400} className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
             <div className="order-2 md:order-1">
               <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Digital Platform Launch</div>
-              <h2 className="text-3xl font-bold text-white mb-4">Geo EnviroCast Partnership</h2>
+              <h2 className="text-3xl font-bold text-white mb-4">EnviroCast GEO Conference</h2>
               <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
                 Collaborating on data visualization for environmental governance. A case study in how transparent data can drive policy action.
               </p>
-              <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
-                <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
-                  Visit Platform <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <div className="flex flex-wrap gap-4">
+                <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
+                  <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
+                    Visit Platform <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
+                  <a href="https://www.youtube.com/watch?v=zr6opJdX8Wk&t=507s" target="_blank" rel="noopener noreferrer">
+                    Watch Talk <Play className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
             </div>
             <div className="order-1 md:order-2 aspect-video bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center">
               <img src={geoImage} alt="Geo EnviroCast" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500" />
