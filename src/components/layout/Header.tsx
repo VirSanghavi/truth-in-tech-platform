@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Home", href: "/" },
+  { name: "Framework", href: "/framework" },
   { name: "Action", href: "/action" },
   { name: "Events", href: "/events" },
   { name: "About", href: "/about" },
