@@ -5,7 +5,8 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import {
   ArrowRight, Target, Activity, CheckCircle2, ChevronDown,
-  Search, GitMerge, ShieldAlert, MessageSquare, Lightbulb, Rocket
+  Search, GitMerge, ShieldAlert, MessageSquare, Lightbulb, Rocket,
+  Check, ChevronRight, Eye, FileText
 } from "lucide-react";
 
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
