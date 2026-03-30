@@ -5,85 +5,59 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.png";
 import { 
-  Download, 
-  Search, 
-  Target, 
-  MessageSquare, 
-  FileText, 
-  Users, 
-  Lightbulb, 
-  Rocket, 
-  ShieldCheck,
-  Building2,
-  GraduationCap,
-  HeartHandshake,
-  Briefcase,
-  Globe,
-  CheckCircle
+  Download, Search, Target, MessageSquare, FileText, 
+  Users, Lightbulb, ShieldCheck,
+  BookOpen, Briefcase, Globe, Landmark,
+  Activity, CheckCircle
 } from "lucide-react";
 
 const frameworkSteps = [
   {
     title: "Map Systems",
-    explanation: "Identify where algorithmic or automated systems are already influencing decisions in your environment.",
-    domains: "Focus on specific domains: education, hiring, public services, policing, healthcare access.",
-    example: "A student identifies an AI-based attendance or grading tool in their school.",
-    adaptation: "In some countries, this may be private-sector tools; in others, state-managed systems.",
+    explanation: "Identify where AI or automated decision-making systems are actively used in your environment. Focus on sectors like education, hiring, public services, or digital platforms.",
+    example: "A student identifies an algorithm used for course placement or attendance tracking.",
+    adaptation: "Systems may be government-run, school-based, or private depending on country.",
     icon: Search
   },
   {
-    title: "Define Impact",
-    explanation: "Analyze how the system affects individuals and communities in practice—not just in theory.",
-    domains: "Look at access, bias, clarity, and outcomes. Impact analysis should rely on observation, surveys, and lived experience, not assumptions.",
-    example: "Does an automated admissions or screening system disadvantage certain groups?",
+    title: "Evaluate Impact",
+    explanation: "Examine how these systems affect individuals and groups in practice. Consider fairness, accessibility, clarity, and outcomes. Use observation, peer input, or small surveys.",
+    example: "Identify whether certain students are disproportionately affected by automated decisions.",
     adaptation: null,
     icon: Target
   },
   {
-    title: "Translate Transparency",
-    explanation: "Break down how the system works into language that non-technical audiences can understand.",
-    domains: "This step is critical—transparency is meaningless without comprehension.",
-    example: "Create a one-page explainer or short presentation on how a tool makes decisions.",
-    adaptation: "Communication formats may vary (digital, in-person, translated materials).",
+    title: "Clarify Function",
+    explanation: "Translate how the system operates into clear, accessible language for non-technical audiences. Focus on inputs, outputs, and decision logic at a basic level.",
+    example: "Create a short explainer showing how an algorithm influences grading or recommendations.",
+    adaptation: "Format may vary—presentation, document, or discussion depending on context.",
     icon: MessageSquare
   },
   {
-    title: "Assess Governance",
-    explanation: "Determine what rules, policies, or oversight mechanisms already exist.",
-    domains: "This includes: School/district policies, local government guidelines, national regulations (if applicable).",
-    example: "In the U.S., review district policies; in other countries, assess ministry or institutional guidelines.",
-    adaptation: "Key point: This step ensures legal awareness without assuming uniform laws.",
+    title: "Review Oversight",
+    explanation: "Identify what policies, rules, or oversight mechanisms already apply to the system. This may include school policies, organizational guidelines, or national regulations.",
+    example: "Reviewing whether a school district has guidelines on automated tools.",
+    adaptation: "Key point: This step ensures alignment with existing legal and institutional structures.",
     icon: FileText
   },
   {
-    title: "Engage Institutions",
-    explanation: "Initiate structured dialogue with decision-makers responsible for the system.",
-    domains: "Stakeholders may include: School administrators, local officials, organizational leaders.",
-    example: "Request a formal meeting or submit questions regarding system use and oversight.",
-    adaptation: "Emphasize professionalism and clarity—not protest, but informed engagement.",
+    title: "Engage Decision-Makers",
+    explanation: "Initiate informed and structured conversations with those responsible for the system. Stakeholders may include administrators, local officials, or organizational leaders.",
+    example: "Requesting clarification on how a system is evaluated or monitored.",
+    adaptation: "Emphasize professionalism, clarity, and evidence-based dialogue.",
     icon: Users
   },
   {
-    title: "Develop Proposals",
-    explanation: "Create specific, realistic recommendations tailored to the institution and its constraints.",
-    domains: "Examples of proposals: Disclosure policies (“This system uses automated decision-making”), periodic audits or reviews, clear appeal processes.",
-    example: "Propose a disclosure policy: “This system uses automated decision-making.”",
-    adaptation: "Proposals must align with local authority structures and feasibility.",
+    title: "Propose Improvements",
+    explanation: "Develop targeted, realistic recommendations tailored to the specific system and context.",
+    example: "Examples: Clear disclosures when AI is used, defined review or appeal processes, periodic evaluation of outcomes.",
+    adaptation: "Recommendations must reflect local feasibility and authority structures.",
     icon: Lightbulb
   },
   {
-    title: "Pilot Action",
-    explanation: "Test one intervention at a small scale before broader advocacy.",
-    domains: "Purpose: Demonstrates feasibility and builds credibility.",
-    example: "Run a student-led forum or introduce a transparency disclosure in one classroom.",
-    adaptation: null,
-    icon: Rocket
-  },
-  {
-    title: "Institutionalize Change",
-    explanation: "Work toward embedding successful practices into ongoing systems.",
-    domains: "Emphasize sustainability and continuity beyond one initiative.",
-    example: "Formal adoption of transparency guidelines, creation of advisory groups, or policy integration.",
+    title: "Sustain Implementation",
+    explanation: "Work toward maintaining and expanding successful changes over time. Focus on continuity, not one-time action.",
+    example: "Examples: Establishing ongoing student/community advisory input, documenting outcomes and sharing results.",
     adaptation: null,
     icon: ShieldCheck
   }
@@ -91,24 +65,28 @@ const frameworkSteps = [
 
 const crossSector = [
   {
-    title: "Education Systems",
-    icon: GraduationCap,
-    desc: "Applying the framework to uncover algorithmic grading and surveillance in schools.",
+    title: "Education",
+    desc: "Evaluating school-based AI tools",
+    example: "Assess automated grading, plagiarism detectors, or attendance monitoring systems.",
+    icon: BookOpen
   },
   {
-    title: "Local Governments",
-    icon: Building2,
-    desc: "Evaluating public service and resource allocation algorithms for fairness.",
+    title: "Local Government",
+    desc: "Public service algorithms",
+    example: "Review how resources are allocated or how predictive models assist in civic planning.",
+    icon: Landmark
   },
   {
-    title: "Nonprofits / NGOs",
-    icon: HeartHandshake,
-    desc: "Enhancing oversight in community-driven programs and social aid.",
+    title: "Organizations/NGOs",
+    desc: "Program decision systems",
+    example: "Ensure algorithmic models determining social aid or support services remain transparent.",
+    icon: Globe
   },
   {
-    title: "Private-Sector Environment",
-    icon: Briefcase,
-    desc: "Pushing for consumer transparency and fair hiring technology in corporations.",
+    title: "Private Sector",
+    desc: "Hiring or platform moderation tools",
+    example: "Push for clear disclosures on AI-assisted resume screening or content moderation.",
+    icon: Briefcase
   }
 ];
 
@@ -138,179 +116,204 @@ export default function ActionPage() {
   };
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-background min-h-screen font-sans">
       {/* PRINT ONLY LAYOUT */}
-      <div className="hidden print:block bg-white text-black p-10 max-w-4xl mx-auto" style={{ fontFamily: "Arial, sans-serif" }}>
-        <div className="border-b-2 border-slate-900 pb-6 mb-8 flex justify-between items-end">
-          <img src={logo} alt="TruthInTech Logo" className="h-12 invert opacity-90" />
-          <div className="text-right text-sm text-slate-500 font-semibold tracking-wider">
-            POLICY TOOLKIT
+      <div className="hidden print:block bg-white text-black p-12 max-w-4xl mx-auto" style={{ fontFamily: "Arial, sans-serif" }}>
+        
+        {/* Header */}
+        <div className="border-b-2 border-slate-900 pb-6 mb-8 flex items-end justify-between">
+          <img src={logo} alt="TruthInTech" className="h-10 invert opacity-90" />
+          <div className="text-sm font-bold tracking-widest text-slate-500 uppercase">
+            Official Policy Framework
           </div>
         </div>
 
+        {/* Title & Intro */}
         <h1 className="text-4xl font-bold text-slate-900 mb-6 leading-tight">
-          The TruthInTech Implementation Framework: A Global Model for Youth-Led AI Transparency
+          The TruthInTech Implementation Framework: A Global Model for Youth-Led AI Accountability
         </h1>
 
-        <div className="text-lg text-slate-800 leading-relaxed mb-10 border-l-4 border-slate-900 pl-6 py-2">
-          <p className="mb-2">
-            AI governance varies significantly by country and legal system, creating a global gap between technological deployment and public accountability. Youth stand as critical intermediaries between these growing systems and their communities.
-          </p>
-          <p>
-            This framework is designed as a localized implementation model that provides a highly adaptable, real-world deployment strategy for youth to drive AI transparency within diverse legal environments.
-          </p>
+        <div className="text-lg text-slate-800 leading-relaxed mb-10 border-l-4 border-slate-900 pl-6 py-2 bg-slate-50">
+          <p className="mb-2">AI governance differs across countries and institutions, creating a gap between rapid AI adoption and public understanding or oversight. Youth are uniquely positioned as bridges between technical systems and the affected communities they live in.</p>
+          <p>This framework is designed specifically for localized, practical implementation, providing realistic tools to assess and improve automated systems.</p>
         </div>
 
-        <h2 className="text-2xl font-bold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-300 pb-2">
-          Core Framework Steps
+        {/* Core Framework */}
+        <h2 className="text-2xl font-bold text-slate-900 mb-6 tracking-wide uppercase border-b border-slate-200 pb-2">
+          Core Framework (7 Steps)
         </h2>
-
-        <div className="space-y-8">
+        <div className="space-y-6 mb-12">
           {frameworkSteps.map((step, index) => (
             <div key={index} className="print-break-inside-avoid">
-              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                <span className="bg-slate-900 text-white w-7 h-7 flex items-center justify-center rounded-full text-sm">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                <span className="bg-slate-900 text-white w-6 h-6 flex items-center justify-center rounded-full text-sm">
                   {index + 1}
                 </span>
                 {step.title}
               </h3>
               <p className="text-slate-700 font-medium mb-2 pl-9">{step.explanation}</p>
-              
-              <ul className="list-disc pl-14 text-sm text-slate-600 space-y-1 mb-2">
-                <li><strong>Context:</strong> {step.domains}</li>
+              <ul className="list-disc pl-14 text-sm text-slate-600 space-y-1">
                 <li><strong>Example:</strong> {step.example}</li>
-                {step.adaptation && <li><strong>Global Adaptation:</strong> {step.adaptation}</li>}
+                {step.adaptation && <li><strong>Adaptation:</strong> {step.adaptation}</li>}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="print-page-break mt-12">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-300 pb-2">
-            Implementation Pathway
-          </h2>
-          <div className="grid grid-cols-3 gap-6 mb-12">
-            <div className="p-4 border border-slate-300 bg-slate-50 rounded-md print-break-inside-avoid">
-              <h4 className="font-bold text-slate-900 mb-2 border-b border-slate-200 pb-2">30 Days</h4>
-              <p className="text-sm text-slate-700">Identify and analyze one specific AI system in your local environment.</p>
-            </div>
-            <div className="p-4 border border-slate-300 bg-slate-50 rounded-md print-break-inside-avoid">
-              <h4 className="font-bold text-slate-900 mb-2 border-b border-slate-200 pb-2">60 Days</h4>
-              <p className="text-sm text-slate-700">Engage institutional stakeholders and develop a custom policy proposal.</p>
-            </div>
-            <div className="p-4 border border-slate-300 bg-slate-50 rounded-md print-break-inside-avoid">
-              <h4 className="font-bold text-slate-900 mb-2 border-b border-slate-200 pb-2">90 Days</h4>
-              <p className="text-sm text-slate-700">Pilot the requested action at a small scale and document all results.</p>
-            </div>
+        <div className="print-page-break mt-12" />
+
+        <div className="grid grid-cols-2 gap-12 mb-12 mt-12">
+          {/* Why This Matters */}
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 mb-4 tracking-wide uppercase border-b border-slate-200 pb-2">
+              Why This Matters
+            </h2>
+            <ul className="list-disc pl-5 text-sm text-slate-700 space-y-3">
+              <li><strong>The growing role:</strong> AI is increasingly essential in decision-making across all life sectors.</li>
+              <li><strong>Informed oversight:</strong> Critical to prevent systemic biases and ensure fairness and transparency.</li>
+              <li><strong>Youth perspectives:</strong> Essential in shaping responsible, inclusive use of tomorrow's tech.</li>
+            </ul>
           </div>
-
-          <h2 className="text-2xl font-bold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-300 pb-2 mt-8">
-            Why This Framework Works
-          </h2>
-          <ul className="list-disc pl-6 text-slate-700 space-y-3 mb-10">
-            <li><strong>Local Adaptability:</strong> Designed to accommodate wildly different legal parameters and varying oversight bodies without losing momentum.</li>
-            <li><strong>Institutional Alignment:</strong> Focused squarely on institutional communication, structured engagement, and feasibility rather than disruption for its own sake.</li>
-            <li><strong>Scalability:</strong> Built for peer replication rather than centralized top-down management, scaling seamlessly across borders.</li>
-          </ul>
-
-          <h2 className="text-2xl font-bold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-300 pb-2 mt-8">
-            Immediate Action
-          </h2>
-          <div className="bg-slate-900 text-white p-6 rounded-md print-break-inside-avoid">
-            <ol className="list-decimal pl-5 space-y-2 font-medium">
-              <li>Identify one automated system you interact with weekly.</li>
-              <li>Explain how that system operates to one other person clearly.</li>
-              <li>Ask one local institution a specific question about oversight of that system.</li>
-            </ol>
+          {/* Cross-Sector */}
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 mb-4 tracking-wide uppercase border-b border-slate-200 pb-2">
+              Cross-Sector Application
+            </h2>
+            <ul className="list-disc pl-5 text-sm text-slate-700 space-y-2">
+              {crossSector.map((sector, i) => (
+                <li key={i}><strong>{sector.title}</strong>: {sector.desc}</li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        {/* Pathway & Start Here */}
+        <div className="grid grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 mb-4 tracking-wide uppercase border-b border-slate-200 pb-2">
+              Implementation Pathway
+            </h2>
+            <div className="space-y-4 text-sm">
+              <div className="border border-slate-300 p-3 rounded bg-slate-50">
+                <strong>30 Days:</strong> Identify and evaluate one system
+              </div>
+              <div className="border border-slate-300 p-3 rounded bg-slate-50">
+                <strong>60 Days:</strong> Engage stakeholders and develop recommendations
+              </div>
+              <div className="border border-slate-300 p-3 rounded bg-slate-50">
+                <strong>90 Days:</strong> Pilot and document an initial change
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 mb-4 tracking-wide uppercase border-b border-slate-200 pb-2">
+              Start Here
+            </h2>
+            <div className="bg-slate-900 text-white p-5 rounded-md">
+              <ol className="list-decimal pl-5 space-y-3 text-sm font-medium">
+                <li>Identify one system you regularly interact with</li>
+                <li>Explain how it works to another person</li>
+                <li>Ask one institution a specific, informed question</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       {/* WEB LAYOUT */}
       <div className="print-hide">
         <Layout>
           {/* Hero Section */}
-          <section className="pt-32 pb-20 relative overflow-hidden flex flex-col justify-center items-center min-h-[650px]">
-            <div className="absolute inset-0 bg-grid-white/5 bg-[size:30px_30px] opacity-20" />
-            <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[140px] pointer-events-none mix-blend-screen" />
+          <section className="pt-32 pb-20 relative overflow-hidden flex flex-col justify-center min-h-[50vh] border-b border-white/10">
+            <div className="absolute inset-0 bg-grid-white/5 bg-[size:40px_40px] opacity-10" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
             
-            <div className="section-container relative z-10 text-center max-w-5xl">
+            <div className="section-container relative z-10 max-w-5xl mx-auto">
               <RevealSection>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-primary mb-8 backdrop-blur-md">
-                  <Globe className="w-4 h-4" /> Global Policy Toolkit
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-emerald-400 mb-6 backdrop-blur-md uppercase tracking-widest">
+                  <Activity className="w-4 h-4" /> Official Implementation Model
                 </div>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white mb-6 leading-[1.1]">
-                  The TruthInTech <span className="text-gradient block mt-2">Implementation Framework</span>
+                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white mb-8 leading-[1.1]">
+                  The TruthInTech <span className="text-emerald-400 block mt-2">Implementation Framework</span>
                 </h1>
-                <p className="text-xl md:text-2xl text-muted-foreground font-light mb-12 max-w-3xl mx-auto">
-                  A Global Model for Youth-Led AI Transparency
+                <p className="text-2xl text-muted-foreground font-light mb-10 border-l-4 border-emerald-500 pl-6">
+                  A Global Model for Youth-Led AI Accountability
                 </p>
 
-                <div className="text-left bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl backdrop-blur-md max-w-4xl mx-auto shadow-2xl mb-12">
+                <div className="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-md shadow-2xl mb-10">
                   <p className="text-lg text-white/90 leading-relaxed mb-4">
-                    AI governance varies by country and legal system, creating a global gap between technological deployment and public accountability. Youth stand as critical intermediaries between institutions and communities.
+                    AI governance differs across countries and institutions, creating a gap between rapid AI adoption and public understanding or oversight. Youth stand as essential bridges between technical systems and affected communities.
                   </p>
-                  <p className="text-lg text-white/90 leading-relaxed text-primary">
-                    This framework is designed for localized implementation within diverse legal environments.
+                  <p className="text-lg text-primary font-medium">
+                    This framework is explicitly designed for localized, practical implementation.
                   </p>
                 </div>
 
                 <Button 
                   onClick={handlePrint}
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-lg group transition-all"
+                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold rounded-full px-8 py-6 text-lg group transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)]"
                 >
                   <Download className="w-5 h-5 mr-3 group-hover:-translate-y-1 transition-transform" />
-                  Download Framework
+                  Download as PDF
                 </Button>
               </RevealSection>
             </div>
           </section>
 
           {/* Core Framework Steps */}
-          <section className="py-24 relative overflow-hidden bg-secondary/30 border-y border-white/5">
-            <div className="section-container">
-              <RevealSection className="mb-16 text-center max-w-3xl mx-auto">
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Structured Transparency Action</h2>
-                <p className="text-muted-foreground text-lg">
-                  An 8-step methodology designed to bridge the gap between AI understanding and institutional accountability.
+          <section className="py-24 relative overflow-hidden bg-background">
+            <div className="absolute left-0 top-1/4 w-[300px] h-[300px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none" />
+            
+            <div className="section-container max-w-5xl mx-auto relative z-10">
+              <RevealSection className="mb-16">
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Core Framework</h2>
+                <p className="text-muted-foreground text-lg md:text-xl max-w-2xl border-l-2 border-emerald-500/50 pl-4">
+                  A 7-step actionable, adaptable process for youth to evaluate and advocate for responsible AI systems locally.
                 </p>
               </RevealSection>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+              <div className="space-y-6">
                 {frameworkSteps.map((step, index) => {
                   const Icon = step.icon;
                   return (
-                    <RevealSection key={index} delay={index * 100} className="h-full">
-                      <div className="bg-background/40 border border-white/5 hover:border-primary/50 transition-colors rounded-2xl p-6 h-full flex flex-col backdrop-blur-sm group hover:-translate-y-1 duration-300">
-                        <div className="flex items-center gap-4 mb-4">
-                          <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                            <Icon className="w-6 h-6" />
-                          </div>
-                          <div className="text-2xl font-bold text-white/20 font-mono">
-                            0{index + 1}
-                          </div>
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                        <p className="text-white/80 font-medium mb-4">{step.explanation}</p>
+                    <RevealSection key={index} delay={index * 50}>
+                      <div className="bg-secondary/40 border border-white/10 hover:border-emerald-500/30 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start backdrop-blur-sm group hover:bg-secondary/60 hover:-translate-y-1">
                         
-                        <div className="mt-auto space-y-3 pt-4 border-t border-white/10 text-sm">
-                          <div>
-                            <span className="text-primary font-semibold block mb-1">Focus</span>
-                            <span className="text-muted-foreground">{step.domains}</span>
-                          </div>
-                          <div>
-                            <span className="text-accent font-semibold block mb-1">Example</span>
-                            <span className="text-muted-foreground">{step.example}</span>
-                          </div>
-                          {step.adaptation && (
-                            <div>
-                              <span className="text-emerald-400 font-semibold block mb-1">Global Adaptation</span>
-                              <span className="text-muted-foreground">{step.adaptation}</span>
-                            </div>
-                          )}
+                        {/* Number & Icon */}
+                        <div className="flex flex-col items-center justify-center shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 text-emerald-400 group-hover:scale-110 transition-transform">
+                          <span className="text-xs font-bold opacity-70 mb-0.5">STEP</span>
+                          <span className="text-2xl font-black leading-none">{index + 1}</span>
                         </div>
+
+                        {/* Content */}
+                        <div className="flex-1 w-full">
+                          <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-3">
+                            {step.title}
+                          </h3>
+                          <p className="text-white/80 text-lg mb-6 leading-relaxed">
+                            {step.explanation}
+                          </p>
+                          
+                          <div className="grid md:grid-cols-2 gap-4 text-sm mt-auto">
+                            <div className="border border-white/5 rounded-xl p-4 bg-background/50">
+                              <span className="text-emerald-400 font-semibold flex items-center gap-2 mb-2">
+                                <Target className="w-4 h-4" /> Example
+                              </span>
+                              <span className="text-muted-foreground">{step.example}</span>
+                            </div>
+                            {step.adaptation && (
+                              <div className="border border-white/5 rounded-xl p-4 bg-background/50">
+                                <span className="text-blue-400 font-semibold flex items-center gap-2 mb-2">
+                                  <Globe className="w-4 h-4" /> Adaptation
+                                </span>
+                                <span className="text-muted-foreground">{step.adaptation}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
                       </div>
                     </RevealSection>
                   );
@@ -319,97 +322,127 @@ export default function ActionPage() {
             </div>
           </section>
 
-          {/* Additional Content - Dark Sections */}
-          <section className="py-24 relative">
-            <div className="section-container">
-              
-              <div className="grid lg:grid-cols-2 gap-16 mb-24">
+          {/* Context & Sectors */}
+          <section className="py-24 relative border-t border-white/10 bg-secondary/20">
+            <div className="section-container max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-16">
+                
+                {/* Why This Matters */}
                 <RevealSection>
-                  <h2 className="text-3xl font-bold text-white mb-8 border-l-4 border-primary pl-4">Why This Framework Works</h2>
-                  <div className="space-y-6">
-                    <div className="bg-white/5 p-6 rounded-xl border border-white/5">
-                      <h4 className="text-white font-bold text-lg mb-2">Local Adaptability</h4>
-                      <p className="text-muted-foreground">Framework mechanics flex cleanly to accommodate disparate legal parameters across varying international and local governance structures.</p>
-                    </div>
-                    <div className="bg-white/5 p-6 rounded-xl border border-white/5">
-                      <h4 className="text-white font-bold text-lg mb-2">Institutional Alignment</h4>
-                      <p className="text-muted-foreground">The strategy focuses resolutely on informed dialogue, specific proposals, and practical feasibility, distancing itself from disruption for its own sake.</p>
-                    </div>
-                    <div className="bg-white/5 p-6 rounded-xl border border-white/5">
-                      <h4 className="text-white font-bold text-lg mb-2">Scalable Replication</h4>
-                      <p className="text-muted-foreground">Adoption expands through dynamic, decentralized replication rather than slow, centralized management.</p>
-                    </div>
+                  <div className="h-full bg-background border border-white/10 p-8 md:p-12 text-left rounded-3xl flex flex-col relative overflow-hidden group shadow-xl">
+                     <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 border-l-4 border-emerald-500 pl-5">Why This Matters</h2>
+                     <ul className="space-y-8 flex-1">
+                       <li className="flex gap-5">
+                         <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                           <Activity className="w-6 h-6" />
+                         </div>
+                         <div>
+                           <strong className="block text-white text-lg mb-1">Growing Role of AI</strong>
+                           <span className="text-muted-foreground">Automated decision-making is rapidly expanding across all essential societal sectors.</span>
+                         </div>
+                       </li>
+                       <li className="flex gap-5">
+                         <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                           <ShieldCheck className="w-6 h-6" />
+                         </div>
+                         <div>
+                           <strong className="block text-white text-lg mb-1">Informed Oversight</strong>
+                           <span className="text-muted-foreground">Without structured evaluation, automated systems can perpetuate severe structural harms.</span>
+                         </div>
+                       </li>
+                       <li className="flex gap-5">
+                         <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                           <Users className="w-6 h-6" />
+                         </div>
+                         <div>
+                           <strong className="block text-white text-lg mb-1">Youth Leadership</strong>
+                           <span className="text-muted-foreground">Youth perspectives are fundamentally essential in shaping responsible, inclusive tech use.</span>
+                         </div>
+                       </li>
+                     </ul>
                   </div>
                 </RevealSection>
 
+                {/* Cross-Sector Application */}
                 <RevealSection delay={200}>
-                  <h2 className="text-3xl font-bold text-white mb-8 border-l-4 border-accent pl-4">Cross-Sector Application</h2>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 border-l-4 border-blue-500 pl-5">Cross-Sector Application</h2>
+                  <div className="grid sm:grid-cols-2 gap-4 h-full">
                     {crossSector.map((sector, i) => {
                       const Icon = sector.icon;
                       return (
-                        <div key={i} className="bg-white/5 p-6 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                          <Icon className="w-8 h-8 text-accent mb-4" />
-                          <h4 className="text-white font-bold mb-2">{sector.title}</h4>
-                          <p className="text-sm text-muted-foreground">{sector.desc}</p>
+                        <div key={i} className="bg-background border border-white/10 p-6 rounded-2xl hover:border-blue-500/50 transition-all hover:bg-white/5 flex flex-col group">
+                          <Icon className="w-8 h-8 text-blue-400 mb-5 group-hover:scale-110 transition-transform" />
+                          <h4 className="text-white text-lg font-bold mb-1">{sector.title}</h4>
+                          <p className="text-sm text-blue-200 mb-3 font-medium bg-blue-500/10 inline-block px-3 py-1 rounded-full self-start">{sector.desc}</p>
+                          <p className="text-sm text-muted-foreground mt-auto">{sector.example}</p>
                         </div>
                       )
                     })}
                   </div>
                 </RevealSection>
-              </div>
 
-              {/* Pathway & Immediate Action */}
+              </div>
+            </div>
+          </section>
+
+          {/* Pathway & Immediate Action */}
+          <section className="py-24 relative border-t border-white/10 bg-background">
+            <div className="section-container max-w-6xl mx-auto">
               <div className="grid lg:grid-cols-12 gap-8">
+                
+                {/* Pathway */}
                 <RevealSection className="lg:col-span-8">
-                  <div className="bg-gradient-to-br from-secondary/80 to-background border border-white/10 rounded-2xl p-8 md:p-12 h-full">
-                    <h2 className="text-3xl font-bold text-white mb-8">Implementation Pathway</h2>
-                    <div className="relative">
-                      {/* Timeline Line */}
-                      <div className="absolute left-[20px] top-[10px] bottom-10 w-px bg-gradient-to-b from-primary to-transparent" />
-                      
-                      <div className="space-y-8 pl-12">
-                        <div className="relative">
-                          <div className="absolute -left-[54px] w-4 h-4 rounded-full bg-primary shadow-[0_0_10px_#059669]" />
-                          <h4 className="text-white font-bold text-xl mb-1">30 Days</h4>
-                          <p className="text-muted-foreground">Identify and definitively analyze one specific automated system.</p>
-                        </div>
-                        <div className="relative">
-                          <div className="absolute -left-[54px] w-4 h-4 rounded-full bg-primary/60" />
-                          <h4 className="text-white font-bold text-xl mb-1">60 Days</h4>
-                          <p className="text-muted-foreground">Engage stakeholders formally and develop a tailored proposal.</p>
-                        </div>
-                        <div className="relative">
-                          <div className="absolute -left-[54px] w-4 h-4 rounded-full bg-primary/30" />
-                          <h4 className="text-white font-bold text-xl mb-1">90 Days</h4>
-                          <p className="text-muted-foreground">Pilot one actionable recommendation and document results.</p>
-                        </div>
+                  <div className="border border-white/10 rounded-3xl p-8 md:p-12 h-full bg-secondary/30 shadow-xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 relative z-10">Implementation Pathway</h2>
+                    <div className="grid md:grid-cols-3 gap-6 relative z-10">
+                      <div className="bg-background border border-white/10 rounded-2xl p-6 relative overflow-hidden group">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full z-0 transition-transform group-hover:scale-150" />
+                        <h4 className="text-5xl font-black text-white/5 mb-2 absolute -top-4 -right-2">30</h4>
+                        <h4 className="text-emerald-400 font-bold text-xl mb-3 relative z-10">30 Days</h4>
+                        <p className="text-white/80 text-sm relative z-10 leading-relaxed">Identify and evaluate one specific AI or automated system.</p>
+                      </div>
+                      <div className="bg-background border border-white/10 rounded-2xl p-6 relative overflow-hidden group">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-bl-full z-0 transition-transform group-hover:scale-150" />
+                        <h4 className="text-5xl font-black text-white/5 mb-2 absolute -top-4 -right-2">60</h4>
+                        <h4 className="text-blue-400 font-bold text-xl mb-3 relative z-10">60 Days</h4>
+                        <p className="text-white/80 text-sm relative z-10 leading-relaxed">Engage institutional stakeholders and develop recommendations.</p>
+                      </div>
+                      <div className="bg-background border border-white/10 rounded-2xl p-6 relative overflow-hidden group">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-bl-full z-0 transition-transform group-hover:scale-150" />
+                        <h4 className="text-5xl font-black text-white/5 mb-2 absolute -top-4 -right-2">90</h4>
+                        <h4 className="text-purple-400 font-bold text-xl mb-3 relative z-10">90 Days</h4>
+                        <p className="text-white/80 text-sm relative z-10 leading-relaxed">Pilot and thoroughly document an initial actionable change.</p>
                       </div>
                     </div>
                   </div>
                 </RevealSection>
 
+                {/* Start Here */}
                 <RevealSection delay={200} className="lg:col-span-4">
-                  <div className="bg-primary/10 border border-primary/20 rounded-2xl p-8 h-full flex flex-col justify-center">
-                    <h2 className="text-2xl font-bold text-white mb-6">Start Here (Immediate Action)</h2>
-                    <ul className="space-y-4">
-                      <li className="flex gap-3">
-                        <CheckCircle className="w-6 h-6 text-primary shrink-0" />
-                        <span className="text-white/90">Identify one system you interact with weekly</span>
+                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-3xl p-8 md:p-10 h-full flex flex-col justify-center shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-2">
+                       Start Here
+                    </h2>
+                    <ul className="space-y-6">
+                      <li className="flex gap-4 items-start">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500 text-black flex items-center justify-center shrink-0 mt-0.5 shadow-lg"><span className="text-base font-bold">1</span></div>
+                        <span className="text-white/90 font-medium text-lg leading-snug">Identify one system you regularly interact with</span>
                       </li>
-                      <li className="flex gap-3">
-                        <CheckCircle className="w-6 h-6 text-primary shrink-0" />
-                        <span className="text-white/90">Explain it to one other person clearly</span>
+                      <li className="flex gap-4 items-start">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500 text-black flex items-center justify-center shrink-0 mt-0.5 shadow-lg"><span className="text-base font-bold">2</span></div>
+                        <span className="text-white/90 font-medium text-lg leading-snug">Explain how it works to another person</span>
                       </li>
-                      <li className="flex gap-3">
-                        <CheckCircle className="w-6 h-6 text-primary shrink-0" />
-                        <span className="text-white/90">Ask one institution a specific question about it</span>
+                      <li className="flex gap-4 items-start">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500 text-black flex items-center justify-center shrink-0 mt-0.5 shadow-lg"><span className="text-base font-bold">3</span></div>
+                        <span className="text-white/90 font-medium text-lg leading-snug">Ask one institution a specific, informed question</span>
                       </li>
                     </ul>
                   </div>
                 </RevealSection>
-              </div>
 
+              </div>
             </div>
           </section>
 
