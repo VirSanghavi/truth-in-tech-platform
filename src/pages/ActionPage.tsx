@@ -15,11 +15,11 @@ const RevealSection = ({ children, className, delay = 0, direction = "up" }: { c
   
   const getTransform = () => {
     switch(direction) {
-      case "up": return "translate-y-16";
-      case "down": return "-translate-y-16";
-      case "left": return "translate-x-16";
-      case "right": return "-translate-x-16";
-      default: return "translate-y-16";
+      case "up": return "translate-y-8";
+      case "down": return "-translate-y-8";
+      case "left": return "translate-x-8";
+      case "right": return "-translate-x-8";
+      default: return "translate-y-8";
     }
   };
 
@@ -27,11 +27,11 @@ const RevealSection = ({ children, className, delay = 0, direction = "up" }: { c
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-1000 ease-out will-change-transform", 
+        "transition-all duration-500 ease-out will-change-transform", 
         isVisible ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0" : `opacity-0 ${getTransform()} scale-95 blur-sm`,
         className
       )}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${delay * 0.5}ms` }}
     >
       {children}
     </div>
