@@ -2,199 +2,193 @@ import React from "react";
 
 export default function ActionPdfLayout() {
   return (
-    <div className="hidden print:block bg-white text-black p-10 max-w-4xl mx-auto" style={{ fontFamily: "Arial, sans-serif" }}>
+    <div className="hidden print:block bg-white text-black p-10 max-w-4xl mx-auto" style={{ fontFamily: "Arial, sans-serif", color: "#1e293b" }}>
       
       {/* TITLE PAGE / HEADER */}
-      <div className="border-b-2 border-slate-900 pb-4 mb-6">
+      <div className="border-b-2 border-slate-800 pb-4 mb-8">
         <div className="text-3xl font-black tracking-tighter uppercase mb-1">TruthInTech Framework</div>
         <div className="text-sm font-bold tracking-widest text-slate-500 uppercase">
-          Official Implementation Guide
+          A Practical Guide to Algorithmic Accountability
         </div>
       </div>
 
       {/* EXECUTIVE SUMMARY */}
-      <h2 className="text-xl font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1">Executive Summary</h2>
-      <ul className="list-disc pl-6 mb-8 text-sm space-y-2 text-slate-800">
-        <li>Automated decision systems are rapidly deployed to gatekeep opportunities, yet traditional oversight mechanisms operate too slowly to prevent immediate technological harm.</li>
-        <li>Systemic risk scales continually because organizations recklessly procure opaque third-party algorithms without establishing internal auditing capacities or human bypasses.</li>
-        <li>Awaiting centralized global policy fails to protect active users; localized intervention is the only immediate method for identifying and resolving embedded algorithmic failures.</li>
-        <li>This framework formally transitions communities from symbolic observers into operational auditors by providing a dense methodology to force specific institutional transparency.</li>
+      <h2 className="text-xl font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1 text-slate-900">Executive Summary</h2>
+      <ul className="list-disc pl-6 mb-10 text-sm space-y-2 text-slate-800">
+        <li>Automated decision systems are increasingly used to shape access to opportunities, but traditional oversight processes often struggle to keep up with their rapid deployment.</li>
+        <li>As organizations continue to adopt algorithmic tools, it is helpful to establish local approaches for understanding and reviewing these systems in practice.</li>
+        <li>Relying solely on broad policy changes may not address immediate concerns; taking localized, thoughtful action is a practical way to encourage transparency today.</li>
+        <li>This framework is designed to help community members and students comfortably map, review, and discuss these systems, turning awareness into structured, informed engagement.</li>
       </ul>
 
       {/* CORE FRAMEWORK */}
-      <h2 className="text-xl font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1">Core Action Framework</h2>
+      <h2 className="text-xl font-bold mb-4 uppercase tracking-wide border-b border-slate-200 pb-1 text-slate-900">Core Action Framework</h2>
       
       {/* Step 1 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">1</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">1</span>
         System Mapping
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Locate a specific target to bound the scope of investigation.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Identify a specific automated system that produces repeated decisions affecting access to opportunities, services, or information, prioritizing visible user interactions.</li>
-        <li>Document the system’s exact functional role by defining what it does, where it appears in a process, and what types of rigid decisions it mechanically generates.</li>
-        <li>Determine which organization procures the system and locate the exact administrative personnel holding immediate operational authority.</li>
-        <li>Secure any existing user manuals, vendor deployment announcements, or public procurement contracts explicitly validating the system's operational parameters.</li>
-        <li>Observe and note whether any human review, override capability, or formal appeal mechanism visibly exists within the standard operational workflow.</li>
-        <li><em>Example: A user maps an automated academic proctoring tool, documenting its behavioral flagging parameters and confirming the university registrar as the primary administrator.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Begin by identifying an automated system in your environment that regularly influences outcomes, such as access to information, opportunities, or services, focusing on systems with clear user interaction.</li>
+        <li>Take time to define what the system does and where it appears within a larger process, noting how and when decisions become visible to users.</li>
+        <li>Consider which organization or institution is responsible for the system, including who manages or oversees its use.</li>
+        <li>Observe how people interact with the system in practice, paying attention to patterns in outputs such as recommendations, rankings, or filtering decisions.</li>
+        <li>Look for any indication of human involvement, such as review processes or opportunities to challenge decisions.</li>
+        <li><em>Example: A user examines a job application platform that screens candidates before review and notes how different inputs appear to shape outcomes.</em></li>
       </ul>
 
       {/* Step 2 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">2</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">2</span>
         Impact Assessment
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Systematically evaluate material disparities across populations.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Establish structured feedback mechanisms designed exclusively to extract quantifiable outcome disparities directly from impacted user pools.</li>
-        <li>Filter localized user experiences tightly against baseline operational logic, separating standard user errors from systemic algorithmic biases.</li>
-        <li>Isolate highly predictable failure patterns mapping disproportionately to marginalized or non-normative populations executing standard system inputs.</li>
-        <li>Compile matched datasets juxtaposing a standard user's outcome against an anomalous rejection instance to firmly prove structural irregularity over isolated glitches.</li>
-        <li><em>Example: Advocates document that neurodivergent job applicants inherently trigger an automated filter's "low engagement" rejection flag at triple the baseline rate.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Try gathering clear, structured feedback from different people who regularly interact with the system to see if their experiences vary meaningfully.</li>
+        <li>Aim to review these experiences by considering basic fairness, how easy the system is to navigate, whether it acts consistently, and if its results are easy to understand.</li>
+        <li>It is helpful to note any predictable patterns where certain groups or individuals appear to receive unexpected or disproportionate outcomes compared to the baseline.</li>
+        <li>Consider compiling a few documented examples that show a typical result alongside an unusual one, which can help illustrate where the system might be struggling.</li>
+        <li><em>Example: A group reviews a scheduling algorithm and notes it frequently drops shifts for employees indicating limited availability, creating an unintended disparity.</em></li>
       </ul>
 
       {/* Step 3 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">3</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">3</span>
         System Translation
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Deconstruct logic into universally understandable components.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Eradicate technical jargon by mapping explicitly what data parameters the system extracts from the user to function (Inputs).</li>
-        <li>Describe the rigid thresholds, comparative sets, or scoring matrices the software utilizes to evaluate user submissions (Processing Logic).</li>
-        <li>Detail the exact nature of the final notification, behavioral flag, or automated denial physically delivered back to the user (Outputs).</li>
-        <li>Publish a highly structured, single-page flow diagram linking these operations explicitly to prove the architecture lacks human nuance.</li>
-        <li><em>Example: A group flowcharts a surveillance camera system: Inputs are biometric scans; Processing evaluates facial metrics; Outputs automatically trigger localized security alerts.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Try breaking down the system into three basic parts: the information it takes in (Inputs), how it evaluates that data (Process), and the final result it produces (Outputs).</li>
+        <li>Focus on explaining the logic simply, describing what parameters the tool seems to prioritize without worrying about the overly technical code behind it.</li>
+        <li>Outline the exact nature of the final notification or decision given to the user, tracking how that output affects their next steps in the real world.</li>
+        <li>Consider sketching a basic flowchart to visually explain how data moves from user submission to the final automated conclusion.</li>
+        <li><em>Example: Students map a digital hall pass system, noting it takes location data (Input), compares it against set time limits (Process), and issues automatic detentions (Output).</em></li>
       </ul>
 
       {/* Step 4 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">4</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">4</span>
         Governance Analysis
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Anchor tech complaints to established policy infractions.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Audit the institution’s governing handbooks, data privacy mandates, and discrimination policies to extract clauses mandating equal process.</li>
-        <li>Map the previously tracked technical outputs strictly against these foundational rules, exposing where automation illegally overrides manual review.</li>
-        <li>Pinpoint instances where algorithmic operation explicitly bypasses guaranteed human dispute resolution structures mandated by regional law.</li>
-        <li>Document the specific bureaucratic committee whose manual oversight jurisdiction was functionally deleted by the software’s silent implementation.</li>
-        <li><em>Example: Researchers prove an automated housing screener auto-rejects files before a city-mandated caseworker review occurs, violating the local housing charter.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Review your institution’s existing handbooks, terms of service, or privacy guidelines to see what policies currently apply to fairness and due process.</li>
+        <li>Compare these existing rules against how the automated system actually functions, looking for places where the technology might unintentionally bypass guaranteed procedures.</li>
+        <li>See if you can identify which specific administrative office or committee is meant to oversee the process that the software is now handling.</li>
+        <li>It can be very effective to note exactly where a promised human review step appears to have been removed by the introduction of the digital tool.</li>
+        <li><em>Example: Researchers review an automated housing screener and realize it routinely rejects applications before a city-mandated human caseworker reviews them.</em></li>
       </ul>
 
       {/* Step 5 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">5</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">5</span>
         Stakeholder Engagement
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Force a structurally documented institutional response.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Generate a formal, strictly professional outreach memorandum integrating the mapped procedural failures alongside established institutional policy gaps.</li>
-        <li>Address all correspondence intentionally to executive legal signatories or high-level administrators rather than deflective IT troubleshooting staff.</li>
-        <li>Demand immediate operational clarity regarding vendor disparate impact assessments and the exact frequency of institutional fairness audits.</li>
-        <li>Preserve timestamped communication logs to systematically escalate ignored inquiries to superseding government boards or public oversight committees.</li>
-        <li><em>Example: A coalition bypasses school administration IT departments by delivering documented tracking anomalies directly to the district’s Chief Legal Officer.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Draft a professional, clear message summarizing the patterns and policy gaps you’ve observed, keeping the tone collaborative rather than adversarial.</li>
+        <li>Aim to direct your findings to the specific administrators or decision-makers who have the authority to review the system's impact.</li>
+        <li>Consider respectfully asking if there have been any internal audits regarding the tool's fairness or if there are established processes for users to appeal automated decisions.</li>
+        <li>It is helpful to keep a record of these communications, which can be useful if you need to follow up or present your findings to a larger committee later.</li>
+        <li><em>Example: A community group shares their timeline of observed chatbot errors directly with the city’s digital services director, asking for a constructive review meeting.</em></li>
       </ul>
 
       <div className="print-page-break mb-8" />
 
       {/* Step 6 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">6</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">6</span>
         Propose Improvements
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Formulate highly realistic, actionable procedural bounds.</p>
-      <ul className="list-disc pl-6 mb-5 text-sm space-y-1 text-slate-800">
-        <li>Draft highly restricted regulatory proposals explicitly targeting how the institution applies the software rather than attempting to rewrite vendor source code.</li>
-        <li>Mandate the implementation of conspicuous public disclosure notifications guaranteeing active user awareness regarding algorithmic evaluations.</li>
-        <li>Designate a standardized, unpenalized operational pathway allowing any user to seamlessly contest a system-generated anomaly with a human auditor.</li>
-        <li>Require the organization to insert hardcoded "human-in-the-loop" safeguards preventing the machine from executing irreversible final denials.</li>
-        <li><em>Example: Organizers demand university policy require a professor to manually authenticate any zero-grade automatically generated by the plagiarism software before it impacts GPA.</em></li>
+      <ul className="list-disc pl-6 mb-6 text-sm space-y-2 text-slate-800">
+        <li>Focus on suggesting practical, realistic adjustments to how the institution uses the tool, rather than asking them to completely rebuild the vendor’s software.</li>
+        <li>You might suggest adding a simple, public notification so users clearly understand when an automated system is evaluating them.</li>
+        <li>Consider proposing a standard, easy-to-find process where users can request a human to double-check a confusing or incorrect automated decision.</li>
+        <li>It is often very successful to recommend that the organization schedule periodic check-ins to review whether the system is functioning fairly for everyone.</li>
+        <li><em>Example: A student council suggests a helpful rule ensuring any zero-grade assigned by external plagiarism software must be manually confirmed by the professor before entering the gradebook.</em></li>
       </ul>
 
       {/* Step 7 */}
-      <h3 className="text-base font-bold text-slate-900 mt-5 mb-1 flex items-center gap-2">
-        <span className="bg-slate-900 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">7</span>
+      <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
+        <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">7</span>
         Sustain & Scale
       </h3>
-      <p className="text-xs font-semibold text-slate-500 mb-2 uppercase">Institutionalize community oversight indefinitely.</p>
-      <ul className="list-disc pl-6 mb-8 text-sm space-y-1 text-slate-800">
-        <li>Secure administrative commitments to establish recurring, transparent public progress metrics tracking the efficacy of the newly installed human safeguards.</li>
-        <li>Negotiate the formal integration of affected local stakeholders onto permanent institutional software procurement review boards.</li>
-        <li>Publish the completed campaign methodology and successful policy addendums physically transferring the operational blueprint to surrounding jurisdictions.</li>
-        <li>Transition focus toward targeting contiguous algorithms deployed within the infrastructure utilizing the identical analytical pressure framework.</li>
-        <li><em>Example: Following a system rollback, students petition to formally amend the student senate charter specifying continuous algorithmic monitoring powers.</em></li>
+      <ul className="list-disc pl-6 mb-10 text-sm space-y-2 text-slate-800">
+        <li>Once an improvement is agreed upon, consider asking the institution how they plan to measure and share the success of that change over time.</li>
+        <li>Explore whether students or community members can be included in ongoing advisory groups that review future technology purchases.</li>
+        <li>It is helpful to summarize the steps your group took and share them with others who might want to replicate your success in their own environments.</li>
+        <li>With the process established, aim to apply this same thoughtful approach to other automated systems operating in your community.</li>
+        <li><em>Example: Following a successful dialogue, advocates integrate a standing "Digital Tools Review" segment into the regular agenda of the local student senate.</em></li>
       </ul>
 
       {/* CASE SCENARIOS */}
-      <h2 className="text-lg font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1">Implementation Scenarios</h2>
+      <h2 className="text-xl font-bold mb-4 uppercase tracking-wide border-b border-slate-200 pb-1 text-slate-900">Implementation Scenarios</h2>
       
-      <div className="mb-4">
-        <h4 className="font-bold text-sm mb-1">Case A: Vendor-Supplied HR Filtering Mechanisms</h4>
-        <ul className="list-disc pl-6 text-sm space-y-1 text-slate-800">
-          <li><strong>Problem:</strong> A corporate HR algorithm disproportionately rejects entry-level job candidates requiring specialized scheduling or physical reporting accommodations.</li>
-          <li><strong>Action:</strong> Advocates map the integration, submit paired application profiles deliberately testing physical constraints, and route the mapped discrepancies directly to the conglomerate’s legal officers.</li>
-          <li><strong>Evidence:</strong> Time-stamped application datasets proving immediate, automated rejection pathways triggered solely by localized disability accommodation flags.</li>
-          <li><strong>Outcome:</strong> The conglomerate instantly suspends the automated screening module invoking massive undocumented liability, instituting an immediate reversion procedure prioritizing manual HR candidate processing.</li>
+      <div className="mb-6">
+        <h4 className="font-bold text-base mb-2 text-slate-800">Case A: Evaluating an HR Filtering Tool</h4>
+        <ul className="list-disc pl-6 text-sm space-y-2 text-slate-800">
+          <li><strong>The Issue:</strong> A corporate hiring platform appears to disproportionately filter out well-qualified applicants who list specific schedule accommodations.</li>
+          <li><strong>Application:</strong> Advocates take time to map the system, thoughtfully submitting varied application profiles to carefully document the difference in automated responses.</li>
+          <li><strong>Observation:</strong> They compile clear evidence showing applications with specific scheduling constraints are routinely rejected before human review.</li>
+          <li><strong>Result:</strong> Approaching the HR director collaboratively, they successfully encourage the company to pause the automated filter and revisit its sorting logic to ensure fairness.</li>
         </ul>
       </div>
 
-      <div className="mb-8">
-        <h4 className="font-bold text-sm mb-1">Case B: Municipal Algorithmic Infrastructure</h4>
-        <ul className="list-disc pl-6 text-sm space-y-1 text-slate-800">
-          <li><strong>Problem:</strong> A municipal housing-assistance AI chatbot algorithm systematically drops connection instances for residents utilizing colloquial slang or non-native phrasing.</li>
-          <li><strong>Action:</strong> Community delegates force a public mapping demonstration isolating grammar thresholds, cross-referencing the technical failure explicitly against guaranteed civic accessibility rules.</li>
-          <li><strong>Evidence:</strong> Aggregated digital transcript logs demonstrating the natural language processor structurally evaluates rigid grammatical compliance rather than contextual necessity causing endless failure loops.</li>
-          <li><strong>Outcome:</strong> The city hardcodes a bypassing software trigger instantly routing municipal applicants to specialized human translators following two consecutive conversational bot failures.</li>
+      <div className="mb-10">
+        <h4 className="font-bold text-base mb-2 text-slate-800">Case B: Municipal Algorithmic Infrastructure</h4>
+        <ul className="list-disc pl-6 text-sm space-y-2 text-slate-800">
+          <li><strong>The Issue:</strong> A city's housing-assistance chatbot frequently misunderstands phrases utilized by non-native speakers, resulting in dropped sessions.</li>
+          <li><strong>Application:</strong> Community delegates record several interactions with the bot, mapping exactly where the natural language processing breaks down.</li>
+          <li><strong>Observation:</strong> They politely document the conversational failure loops and cross-reference them with the city’s established commitment to accessible public services.</li>
+          <li><strong>Result:</strong> After sharing these findings, the city implements a helpful bypass that automatically routes users to a human assistant after two failed bot interactions.</li>
         </ul>
       </div>
 
-      <div className="grid grid-cols-2 gap-8 mb-8">
+      <div className="grid grid-cols-2 gap-10 mb-8">
         {/* IMPLEMENTATION TIMELINE */}
         <div>
-          <h2 className="text-lg font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1">Timeline</h2>
+          <h2 className="text-xl font-bold mb-4 uppercase tracking-wide border-b border-slate-200 pb-1 text-slate-900">Timeline</h2>
           
-          <h4 className="font-bold text-sm mb-1 text-slate-700">30 Days: System Isolation</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Finalize exact system parameters and secure target vendor specifications.</li>
-            <li>Compile anomalous disparate user datasets into the authoritative System Brief.</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">30 Days</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Focus on identifying the specific automated system and gathering foundational information about how it operates and who oversees it.</li>
+            <li>Aim to collect and organize preliminary user experiences to see if any clear outcome patterns emerge.</li>
           </ul>
 
-          <h4 className="font-bold text-sm mb-1 text-slate-700">60 Days: Structural Escalation</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Execute the regulatory cross-reference auditing establishing policy violations.</li>
-            <li>Deploy targeted executive outreach demanding structured administrative responses.</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">60 Days</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Review institutional policies to understand where the system might be conflicting with established rules or guidelines.</li>
+            <li>Draft and send a structured, professional communication to the appropriate administrators outlining your observations.</li>
           </ul>
 
-          <h4 className="font-bold text-sm mb-1 text-slate-700">90 Days: Entrenchment</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Force scheduled engagement meetings demanding immediate localized overrides.</li>
-            <li>Formalize agreed-upon procedural safeguards directly into permanent organizational policy.</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">90 Days</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Prepare to discuss your findings in meetings, prioritizing clear, realistic suggestions for improving the system’s use.</li>
+            <li>Follow up to encourage the organization to formalize these improvements into their standard operating procedures.</li>
           </ul>
         </div>
 
         {/* TOOLS & TEMPLATES */}
         <div>
-          <h2 className="text-lg font-bold mb-3 uppercase tracking-wide border-b border-slate-200 pb-1">Execution Tools</h2>
+          <h2 className="text-xl font-bold mb-4 uppercase tracking-wide border-b border-slate-200 pb-1 text-slate-900">Execution Tools</h2>
           
-          <h4 className="font-bold text-sm mb-1 text-slate-700">Executive Outreach Structure</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Specify the deployed algorithmic mechanism generating the mapped outcome anomalies.</li>
-            <li>Link discrepancies explicitly to violations of established institutional regulations.</li>
-            <li>Demand formal disclosure of vendor reliability audits and immediately available manual bypass pathways.</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">Outreach Structure</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Clearly state which automated system you are inquiring about and mention the specific impact patterns you’ve observed.</li>
+            <li>Note any existing institutional policies that aim to ensure fairness or transparency in these processes.</li>
+            <li>Respectfully request a brief meeting or ask for more information regarding how the organization reviews the system's accuracy.</li>
           </ul>
 
-          <h4 className="font-bold text-sm mb-1 text-slate-700">Technical Diagnostic Bounds</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Input Analysis: Exactly what behavioral data is scraped?</li>
-            <li>Process Logic: How is data rigidly evaluated against benchmarks?</li>
-            <li>Output Execution: Does a human or machine trigger final approval?</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">Evaluation Criteria</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Identify the data inputs: What information does the system ask the user for?</li>
+            <li>Consider the processing logic: How does the system seem to weigh or evaluate that information?</li>
+            <li>Note the output: What is the final decision or notification sent to the user?</li>
+            <li>Assess clarity: Is it easy for the user to understand why they received that specific outcome?</li>
           </ul>
 
-          <h4 className="font-bold text-sm mb-1 text-slate-700">Proposal Requirements</h4>
-          <ul className="list-disc pl-4 mb-3 text-xs space-y-1 text-slate-800 ml-2">
-            <li>Require permanent human-in-the-loop validation triggers.</li>
-            <li>Enforce conspicuous public disclosure of active algorithmic tracking.</li>
-            <li>Establish unpenalized digital dispute channels.</li>
+          <h4 className="font-bold text-sm mb-2 text-slate-800">Proposal Guidelines</h4>
+          <ul className="list-disc pl-4 mb-4 text-sm space-y-2 text-slate-700 ml-2">
+            <li>Recommend adding clear human review steps for any major automated decisions.</li>
+            <li>Suggest ensuring all users receive a notification when their data is being processed automatically.</li>
+            <li>Propose easy-to-use channels where users can ask questions or appeal confusing system outputs.</li>
           </ul>
         </div>
       </div>
