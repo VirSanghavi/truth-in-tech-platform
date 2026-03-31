@@ -10,7 +10,7 @@ import {
   Check, ChevronRight, Eye, FileText, Download, Target as TargetIcon
 } from "lucide-react";
 
-const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "down" | "left" | "right" }) => {
+const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "down" | "left" | "right", key?: React.Key }) => {
   const { ref, isVisible } = useScrollReveal(0.1);
   
   const getTransform = () => {
@@ -28,10 +28,10 @@ const RevealSection = ({ children, className, delay = 0, direction = "up" }: { c
       ref={ref}
       className={cn(
         "transition-all duration-1000 ease-out will-change-transform", 
-        isVisible ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0" : \`opacity-0 \${getTransform()} scale-95 blur-sm\`,
+        isVisible ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0" : `opacity-0 ${getTransform()} scale-95 blur-sm`,
         className
       )}
-      style={{ transitionDelay: \`\${delay}ms\` }}
+      style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
@@ -50,7 +50,7 @@ export default function ActionPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const stepElements = [1, 2, 3, 4, 5, 6, 7].map(i => document.getElementById(\`step-\${i}\`));
+      const stepElements = [1, 2, 3, 4, 5, 6, 7].map(i => document.getElementById(`step-${i}`));
       const scrollPosition = window.scrollY + window.innerHeight / 3;
       for (let i = stepElements.length - 1; i >= 0; i--) {
         const el = stepElements[i];
@@ -64,7 +64,7 @@ export default function ActionPage() {
   }, []);
 
   const scrollToStep = (step: number) => {
-    const el = document.getElementById(\`step-\${step}\`);
+    const el = document.getElementById(`step-${step}`);
     if (el) window.scrollTo({ top: el.offsetTop - 100, behavior: 'smooth' });
   };
 
@@ -220,7 +220,7 @@ export default function ActionPage() {
                   <h3 className="text-xl font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-4">Assessment Matrix</h3>
                   <div className="space-y-3">
                     {Object.entries({ fairness: "Fairness: Are outcomes equitable?", accessibility: "Accessibility: Can all users navigate it?", consistency: "Consistency: Does it perform reliably?", clarity: "Clarity: Are results explainable?" }).map(([key, label], i) => (
-                      <div key={key} onClick={() => setStep2Checks(prev => ({ ...prev, [key as keyof typeof step2Checks]: !prev[key as keyof typeof step2Checks] }))} className={cn("flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer transform duration-300 hover:scale-[1.02]", step2Checks[key as keyof typeof step2Checks] ? "bg-purple-500/10 border-purple-500/50 text-white shadow-[0_0_15px_rgba(168,85,247,0.15)]" : "bg-black/50 border-white/10 text-slate-400 hover:bg-white/5" )} style={{ transitionDelay: \`\${i * 50}ms\` }}>
+                      <div key={key} onClick={() => setStep2Checks(prev => ({ ...prev, [key as keyof typeof step2Checks]: !prev[key as keyof typeof step2Checks] }))} className={cn("flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer transform duration-300 hover:scale-[1.02]", step2Checks[key as keyof typeof step2Checks] ? "bg-purple-500/10 border-purple-500/50 text-white shadow-[0_0_15px_rgba(168,85,247,0.15)]" : "bg-black/50 border-white/10 text-slate-400 hover:bg-white/5" )} style={{ transitionDelay: `${i * 50}ms` }}>
                         <div className={cn("w-6 h-6 rounded flex items-center justify-center transition-colors border duration-300", step2Checks[key as keyof typeof step2Checks] ? "bg-purple-500 border-purple-500 text-white" : "border-slate-600 bg-transparent" )}>
                           {step2Checks[key as keyof typeof step2Checks] && <Check className="w-4 h-4 animate-in zoom-in duration-300" />}
                         </div>
@@ -540,10 +540,10 @@ export default function ActionPage() {
           </section>
 
           {/* Global Animations via style */}
-          <style dangerouslySetInnerHTML={{__html: \`
+          <style dangerouslySetInnerHTML={{__html: `
             @keyframes slideDown { 0% { background-position: 0 0; } 100% { background-position: 0 500px; } }
             .perspective-1000 { perspective: 1000px; }
-          \`}} />
+          `}} />
         </Layout>
       </div>
     </div>
