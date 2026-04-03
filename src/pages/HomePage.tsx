@@ -242,7 +242,7 @@ export default function HomePage() {
               <div className="w-full max-w-[75%] md:max-w-3xl overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] border border-white/5 transition-transform duration-700 hover:scale-[1.02] bg-black/40 relative z-20">
                 <div className="aspect-video relative w-full pointer-events-auto">
                   <iframe 
-                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview?autoplay=1&mute=1" 
+                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview" 
                     className="absolute inset-0 w-full h-full border-0"
                     allow="autoplay"
                     title="Inside TruthInTech Video"

@@ -194,16 +194,16 @@ export default function EventsPage() {
                   A historic intervention at the United Nations General Assembly. TruthInTech participated in key dialogues bridging youth advocacy, AI governance, and global sustainability.
                 </p>
                 
-                <div className="grid grid-cols-2 gap-3 mb-8">
+                <div className="grid grid-cols-2 gap-4 mb-8">
                   {ungaImages.slice(0, 4).map((img, index) => (
                     <Dialog key={index}>
                       <DialogTrigger asChild>
-                        <div className="relative aspect-square overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50">
                           <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/20 transition-colors z-10" />
                           <img
                             src={img}
                             alt={`UNGA 80 Gallery ${index + 1}`}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                         </div>
                       </DialogTrigger>
