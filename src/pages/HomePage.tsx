@@ -238,6 +238,22 @@ export default function HomePage() {
               </div>
             </RevealSection>
 
+            <RevealSection delay={550} className="w-full flex flex-col items-center mt-12 group px-4">
+              <div className="w-full max-w-[75%] md:max-w-3xl overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] border border-white/5 transition-transform duration-700 hover:scale-[1.02] bg-black/40 relative z-20">
+                <div className="aspect-video relative w-full pointer-events-auto">
+                  <iframe 
+                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview?autoplay=1&mute=1" 
+                    className="absolute inset-0 w-full h-full border-0"
+                    allow="autoplay"
+                    title="Inside TruthInTech Video"
+                  ></iframe>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mt-5 font-light tracking-wide">
+                Inside TruthInTech: Youth, Policy, and AI Accountability
+              </p>
+            </RevealSection>
+
             <RevealSection delay={600} className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-10">
               <Button size="xl" className="h-14 px-10 rounded-full text-base font-bold bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all hover:scale-105" asChild>
                 <Link to="/framework">

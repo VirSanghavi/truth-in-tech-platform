@@ -1,6 +1,6 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Play } from "lucide-react";
+import { ArrowLeft, ExternalLink, Play, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -20,16 +20,120 @@ import ungaPerson from "@/assets/unga-person.png";
 import ungaPanel from "@/assets/unga-panel.jpg";
 
 // Reusable animated section component
-const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
+const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "left" | "right" }) => {
   const { ref, isVisible } = useScrollReveal(0.1);
+  const hiddenClass = direction === "left" ? "reveal-hidden-left" : direction === "right" ? "reveal-hidden-right" : "reveal-hidden";
+  const visibleClass = direction === "left" ? "reveal-visible-left" : direction === "right" ? "reveal-visible-right" : "reveal-visible";
+  
   return (
     <div
       ref={ref}
-      className={cn("reveal-hidden", isVisible && "reveal-visible", className)}
+      className={cn(hiddenClass, isVisible && visibleClass, className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
+  );
+};
+
+const ungaConferences = [
+  {
+    title: "UN SDSN / Columbia",
+    subtitle: "Education for Peace & Planet",
+    takeaways: [
+      "Education is increasingly positioned as a foundation for global stability and cooperation",
+      "Systems thinking and emotional well-being are becoming central to future learning models",
+      "Youth are being recognized as contributors to policy and educational design, not just participants",
+      "Cross-sector collaboration is essential for scaling sustainable and peace-focused initiatives"
+    ]
+  },
+  {
+    title: "Columbia x WHO",
+    subtitle: "Global Mental Health",
+    takeaways: [
+      "Mental health is closely linked with broader public health challenges, especially for young populations",
+      "Early intervention and preventative frameworks are gaining global attention",
+      "Effective solutions require coordination between healthcare systems, education, and policy"
+    ]
+  },
+  {
+    title: "Deloitte Climate Week",
+    subtitle: "Corporate Sustainability & Tech",
+    takeaways: [
+      "Climate progress is increasingly tied to financial systems and investment strategies",
+      "Technology plays a key role in scaling sustainability, but requires oversight",
+      "Collaboration across industries is necessary to turn innovation into measurable outcomes"
+    ]
+  },
+  {
+    title: "Foreign Policy",
+    subtitle: "Future of AI & Tech",
+    takeaways: [
+      "Global AI development is becoming more fragmented due to geopolitical competition",
+      "Lack of shared standards risks limiting cooperation and widening global disparities",
+      "AI governance is increasingly tied to economic security and international stability"
+    ]
+  },
+  {
+    title: "Cornell Climate Week",
+    subtitle: "Interdisciplinary Climate Action",
+    takeaways: [
+      "Climate challenges are being addressed through interdisciplinary approaches across sectors",
+      "“One Health” frameworks connect environmental and human well-being",
+      "Research is increasingly being translated into practical, scalable solutions"
+    ]
+  },
+  {
+    title: "UNESCO",
+    subtitle: "Learning Planet",
+    takeaways: [
+      "Education models are shifting toward adaptability and lifelong learning",
+      "Youth-led innovation is becoming central to global education reform",
+      "Digital tools are being redesigned to improve access and inclusivity"
+    ]
+  }
+];
+
+const ConferenceCard: React.FC<{ title: string, subtitle: string, takeaways: string[], delay: number, index: number }> = ({ title, subtitle, takeaways, delay, index }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const direction = index % 2 === 0 ? "left" : "right";
+  return (
+    <RevealSection delay={delay} direction={direction} className="w-full">
+      <div className="border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm rounded-2xl overflow-hidden hover:border-blue-500/30 transition-colors duration-300">
+        <button 
+          onClick={() => setIsOpen(!isOpen)} 
+          className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none group"
+        >
+          <div>
+            <h3 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors">{title}</h3>
+            <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>
+          </div>
+          <div className={cn("p-2 rounded-full bg-white/5 transition-transform duration-300", isOpen && "rotate-180 bg-blue-500/20")}>
+            <ChevronDown className={cn("w-5 h-5 transition-colors", isOpen ? "text-blue-400" : "text-muted-foreground group-hover:text-white")} />
+          </div>
+        </button>
+        <div 
+          className={cn(
+            "grid transition-all duration-500 ease-in-out",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div className="overflow-hidden">
+            <div className="px-6 pb-6 pt-2 border-t border-white/5 mt-2">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">Key Takeaways</p>
+              <ul className="space-y-3">
+                {takeaways.map((item, idx) => (
+                  <li key={idx} className="text-sm text-muted-foreground leading-relaxed flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500/50 mt-1.5 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </RevealSection>
   );
 };
 
@@ -79,42 +183,55 @@ export default function EventsPage() {
           </RevealSection>
 
           {/* UNGA 80 */}
-          <RevealSection delay={200} className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-black/40 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm">
+          <RevealSection delay={200} className="border border-white/10 bg-black/40 rounded-3xl p-8 lg:p-12 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm">
             <ParticleBackground className="absolute inset-0 pointer-events-none opacity-40 z-0" />
 
-            <div className="order-2 md:order-1 relative z-10">
-              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">New York, USA • Sep 2025</div>
-              <h2 className="text-3xl font-bold text-white mb-4">UNGA80 Assembly Week and Conferences</h2>
-              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                A historic intervention at the United Nations General Assembly. TruthInTech will present our <span className="text-primary">TRANSPARENT Framework</span> to global policymakers, advocating for binding digital rights treaties.
-              </p>
-              <Button variant="outline" className="rounded-full border-white/20 text-white" disabled>
-                Event Completed
-              </Button>
-            </div>
+            <div className="relative z-10 grid lg:grid-cols-5 gap-12 items-start">
+              <div className="lg:col-span-2 lg:sticky lg:top-24">
+                <div className="text-blue-400 font-mono text-sm tracking-widest uppercase mb-4">New York, USA • Sep 2025</div>
+                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">UNGA80 Assembly Week & Conferences</h2>
+                <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                  A historic intervention at the United Nations General Assembly. TruthInTech participated in key dialogues bridging youth advocacy, AI governance, and global sustainability.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-3 mb-8">
+                  {ungaImages.slice(0, 4).map((img, index) => (
+                    <Dialog key={index}>
+                      <DialogTrigger asChild>
+                        <div className="relative aspect-square overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50">
+                          <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/20 transition-colors z-10" />
+                          <img
+                            src={img}
+                            alt={`UNGA 80 Gallery ${index + 1}`}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                          />
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-5xl w-full p-1 bg-black/90 border-white/20 backdrop-blur-xl">
+                        <img
+                          src={img}
+                          alt={`UNGA 80 Full ${index + 1}`}
+                          className="w-full h-auto max-h-[85vh] object-contain rounded-sm"
+                        />
+                      </DialogContent>
+                    </Dialog>
+                  ))}
+                </div>
+              </div>
 
-            <div className="order-1 md:order-2 grid grid-cols-2 gap-3 relative z-10">
-              {ungaImages.map((img, index) => (
-                <Dialog key={index}>
-                  <DialogTrigger asChild>
-                    <div className="relative aspect-square overflow-hidden rounded-lg cursor-pointer group border border-white/10 bg-black/50">
-                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors z-10" />
-                      <img
-                        src={img}
-                        alt={`UNGA 80 Gallery ${index + 1}`}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                    </div>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-5xl w-full p-1 bg-black/90 border-white/20 backdrop-blur-xl">
-                    <img
-                      src={img}
-                      alt={`UNGA 80 Full ${index + 1}`}
-                      className="w-full h-auto max-h-[85vh] object-contain rounded-sm"
-                    />
-                  </DialogContent>
-                </Dialog>
-              ))}
+              <div className="lg:col-span-3 space-y-4">
+                <h3 className="text-xl font-bold text-white mb-6">Key Interventions & Takeaways</h3>
+                {ungaConferences.map((conf, idx) => (
+                  <ConferenceCard
+                    key={idx}
+                    index={idx}
+                    title={conf.title}
+                    subtitle={conf.subtitle}
+                    takeaways={conf.takeaways}
+                    delay={300 + idx * 100}
+                  />
+                ))}
+              </div>
             </div>
           </RevealSection>
 
