@@ -90,8 +90,6 @@ export default function ActionPdfLayout() {
         <li><em>Example: A community group shares their timeline of observed chatbot errors directly with the city’s digital services director, asking for a constructive review meeting.</em></li>
       </ul>
 
-      <div className="print-page-break mb-8" />
-
       {/* Step 6 */}
       <h3 className="text-base font-bold text-slate-900 mt-6 mb-1 flex items-center gap-2">
         <span className="bg-slate-800 text-white w-5 h-5 flex items-center justify-center rounded-sm text-xs">6</span>
