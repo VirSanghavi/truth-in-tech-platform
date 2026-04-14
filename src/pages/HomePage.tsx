@@ -236,13 +236,13 @@ export default function HomePage() {
                   <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
 
                   {/* Marquee Track */}
-                  <div className="flex min-w-[200%] w-max animate-marquee">
+                  <div className="flex min-w-[200%] w-max animate-marquee hover:[animation-play-state:paused]">
                     {[1, 2].map((group) => (
                       <div key={group} className="flex gap-16 md:gap-24 px-8 md:px-12 items-center justify-around flex-1">
                         <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
-                        <img src="/envirocast-logo.png" alt="EnviroCast" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
-                        <img src="/off-grid-logo.png" alt="OFF-GRID" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
-                        <img src="/learning-planet-logo.png" alt="Learning Planet Festival" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
                       </div>
                     ))}
                   </div>
