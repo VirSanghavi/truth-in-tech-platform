@@ -227,14 +227,26 @@ export default function HomePage() {
               </p>
             </RevealSection>
 
-            <RevealSection delay={500}>
-              <div className="flex flex-col items-center gap-4 mt-6 opacity-70 hover:opacity-100 transition-opacity duration-500 group">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-primary transition-colors">Strategic Network Member</p>
-                <img
-                  src={sdsnLogo}
-                  alt="UN SDSN"
-                  className="h-16 md:h-20 w-auto filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
-                />
+            <RevealSection delay={500} className="w-full mt-10">
+              <div className="flex flex-col items-center gap-6 opacity-80 hover:opacity-100 transition-opacity duration-500">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground transition-colors text-center w-full">Global Partners</p>
+                <div className="w-full max-w-4xl mx-auto overflow-hidden relative flex">
+                  {/* Left/Right fading gradients for smooth transition */}
+                  <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
+                  <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
+
+                  {/* Marquee Track */}
+                  <div className="flex min-w-[200%] w-max animate-marquee">
+                    {[1, 2].map((group) => (
+                      <div key={group} className="flex gap-16 md:gap-24 px-8 md:px-12 items-center justify-around flex-1">
+                        <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/envirocast-logo.png" alt="EnviroCast" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/off-grid-logo.png" alt="OFF-GRID" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                        <img src="/learning-planet-logo.png" alt="Learning Planet Festival" className="h-14 md:h-16 w-auto filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 object-contain" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </RevealSection>
 
