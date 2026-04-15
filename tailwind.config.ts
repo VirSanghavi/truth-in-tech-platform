@@ -104,7 +104,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
         "fade-in-up": "fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
-        "marquee": "marquee 25s linear infinite",
+        "marquee": "marquee 15s linear infinite",
       },
     },
   },

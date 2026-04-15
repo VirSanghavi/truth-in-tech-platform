@@ -10,7 +10,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { ParallaxSection } from "@/components/ui/ParallaxSection";
 import ungaImage from "@/assets/unga-summit.jpg";
 import lpWhiteFlyer from "@/assets/lp-white.png";
-import founderProfile from "@/assets/founder-new.png";
+import founderProfile from "@/assets/founder-headshot.png";
 import sdsnLogo from "@/assets/sdsn-logo.png";
 
 // Reusable animated section component
@@ -243,6 +243,7 @@ export default function HomePage() {
                         <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
                         <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
                         <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
+                        <img src="/logo-4.png" alt="Aethereal" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
                       </div>
                     ))}
                   </div>
@@ -372,7 +373,7 @@ export default function HomePage() {
                     <img
                       src={founderProfile}
                       alt="Long Nguyen"
-                      className="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-700"
+                      className="w-full h-full object-cover rounded-full transition-all duration-700"
                     />
                   </div>
 
