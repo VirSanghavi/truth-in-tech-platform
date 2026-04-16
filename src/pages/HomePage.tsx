@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, Play, X, ChevronRight, Activity, ShieldCheck } from "lucide-react";
+import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, ChevronRight, Activity, ShieldCheck } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
@@ -157,7 +157,7 @@ const StatTabs = () => {
 export default function HomePage() {
   return (
     <Layout>
-      <FloatingVideoWidget />
+      
 
       {/* Hero Section */}
       <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-background">
