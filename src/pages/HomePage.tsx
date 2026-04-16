@@ -153,40 +153,6 @@ const StatTabs = () => {
   );
 };
 
-const FloatingVideoWidget = () => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  if (!isVisible) return null;
-
-  return (
-    <div className="fixed bottom-6 right-6 z-50 animate-fade-in hidden md:block">
-      <div className="relative group">
-        <button
-          onClick={() => setIsVisible(false)}
-          className="absolute -top-3 -right-3 bg-black/60 backdrop-blur-md text-white/70 hover:text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-all duration-300 border border-white/10 z-10"
-        >
-          <X className="w-3 h-3" />
-        </button>
-        <GlassCard className="!rounded-full pr-6 pl-2 py-2 hover:bg-white/10 transition-all hover:scale-105 cursor-pointer group">
-          <a
-            href="https://drive.google.com/file/d/1tQAIGxJ6KrVE7EoQLaVZ43Bfo6ccaj9_/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4"
-          >
-            <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 border border-primary/20 group-hover:border-primary/50 transition-colors">
-              <Play className="w-4 h-4 text-primary fill-primary/20 ml-0.5" />
-            </div>
-            <div className="text-left">
-              <p className="text-[10px] text-primary font-bold tracking-widest uppercase mb-0.5">Latest Coverage</p>
-              <p className="text-sm font-bold text-white leading-none">UNESCO Summit Recap</p>
-            </div>
-          </a>
-        </GlassCard>
-      </div>
-    </div>
-  );
-};
 
 export default function HomePage() {
   return (
@@ -236,14 +202,14 @@ export default function HomePage() {
                   <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
 
                   {/* Marquee Track */}
-                  <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+                  <div className="flex w-max animate-marquee">
                     {[1, 2].map((group) => (
                       <div key={group} className="flex gap-16 md:gap-20 items-center shrink-0 pr-16 md:pr-20">
-                        <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
-                        <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
-                        <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
-                        <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
-                        <img src="/logo-4.png" alt="Aethereal" className="h-14 md:h-16 w-auto opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" />
+                        <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
+                        <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
+                        <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
+                        <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
+                        <img src="/logo-4.png" alt="Aethereal" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
                       </div>
                     ))}
                   </div>
@@ -253,13 +219,18 @@ export default function HomePage() {
 
             <RevealSection delay={550} className="w-full flex flex-col items-center mt-12 group px-4">
               <div className="w-full max-w-[75%] md:max-w-3xl overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] border border-white/5 transition-transform duration-700 hover:scale-[1.02] bg-black/40 relative z-20">
-                <div className="aspect-video relative w-full pointer-events-auto">
-                  <iframe 
-                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview" 
-                    className="absolute inset-0 w-full h-full border-0"
-                    allow="autoplay"
-                    title="Inside TruthInTech Video"
-                  ></iframe>
+                <div className="aspect-video relative w-full">
+                  <video
+                    className="absolute inset-0 w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    poster=""
+                  >
+                    <source src="https://drive.google.com/uc?export=download&id=1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2" type="video/mp4" />
+                  </video>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mt-5 font-light tracking-wide">
