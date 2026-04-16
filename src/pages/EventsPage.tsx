@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Play, ChevronDown } from "lucide-react";
+import { ArrowLeft, ExternalLink, Play, ChevronDown, Users, Award, Globe, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -18,6 +18,10 @@ import geoImage from "@/assets/geo-envirocast.png";
 import ungaGroup from "@/assets/unga-group.png";
 import ungaPerson from "@/assets/unga-person.png";
 import ungaPanel from "@/assets/unga-panel.jpg";
+import kietInauguration from "@/assets/kiet-inauguration.png";
+import kietVeritas from "@/assets/kiet-veritas.png";
+import kietVirtual from "@/assets/kiet-virtual.png";
+import kietAudience from "@/assets/kiet-audience.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "left" | "right" }) => {
@@ -79,7 +83,7 @@ const ungaConferences = [
     subtitle: "Interdisciplinary Climate Action",
     takeaways: [
       "Climate challenges are being addressed through interdisciplinary approaches across sectors",
-      "“One Health” frameworks connect environmental and human well-being",
+      "\u201COne Health\u201D frameworks connect environmental and human well-being",
       "Research is increasingly being translated into practical, scalable solutions"
     ]
   },
@@ -137,6 +141,15 @@ const ConferenceCard: React.FC<{ title: string, subtitle: string, takeaways: str
   );
 };
 
+const kietImages = [kietInauguration, kietVeritas, kietVirtual, kietAudience];
+
+const kietHighlights = [
+  { icon: Users, text: "Engaged with 2,000+ university students across multiple disciplines" },
+  { icon: Award, text: "Delivered mentorship and technical workshops focused on responsible technology development" },
+  { icon: Lightbulb, text: "Supported participants in evaluating real-world implications of their projects beyond functionality" },
+  { icon: Globe, text: "Marked one of TruthInTech\u2019s first institutional partnerships in India, expanding global outreach" },
+];
+
 export default function EventsPage() {
   const ungaImages = [ungaImage, ungaGroup, ungaPerson, ungaPanel];
 
@@ -154,6 +167,76 @@ export default function EventsPage() {
         </RevealSection>
 
         <div className="space-y-12">
+
+          {/* Off-Grid Hackathon — KIET */}
+          <RevealSection className="border border-white/10 bg-gradient-to-br from-emerald-500/5 via-black/40 to-transparent rounded-3xl p-8 lg:p-12 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm hover:border-emerald-500/30">
+            <div className="relative z-10">
+              <div className="flex flex-col lg:flex-row lg:items-start gap-10">
+                {/* Left: Info */}
+                <div className="lg:w-1/2">
+                  <div className="text-emerald-400 font-mono text-sm tracking-widest uppercase mb-4">India • April 2026</div>
+                  <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">Off-Grid Hackathon — KIET Deemed To Be University</h2>
+                  <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                    TruthInTech participated in the Off-Grid Hackathon hosted by KIET Deemed To Be University, engaging with a large cohort of university students across technical and interdisciplinary tracks. The event focused on innovation, problem-solving, and the development of scalable solutions in real-world contexts.
+                  </p>
+
+                  {/* Impact Section */}
+                  <div className="mb-8">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 mb-5 flex items-center gap-2">
+                      <span className="w-8 h-px bg-emerald-400/50" />
+                      Key Impact
+                    </h3>
+                    <div className="grid gap-4">
+                      {kietHighlights.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-emerald-500/20 transition-colors">
+                          <div className="p-2 rounded-lg bg-emerald-500/10 shrink-0">
+                            <item.icon className="w-5 h-5 text-emerald-400" />
+                          </div>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Role */}
+                  <div className="p-4 rounded-xl bg-white/5 border border-white/5">
+                    <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-2">Our Role</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      TruthInTech contributed through mentorship, interactive workshops, and direct engagement with hackathon teams, helping participants think critically about system design, user impact, and accountability.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right: Images */}
+                <div className="lg:w-1/2">
+                  <div className="grid grid-cols-2 gap-4">
+                    {kietImages.map((img, index) => (
+                      <Dialog key={index}>
+                        <DialogTrigger asChild>
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50">
+                            <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/20 transition-colors z-10" />
+                            <img
+                              src={img}
+                              alt={`Off-Grid Hackathon ${index + 1}`}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            />
+                          </div>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-5xl w-full p-1 bg-black/90 border-white/20 backdrop-blur-xl">
+                          <img
+                            src={img}
+                            alt={`Off-Grid Hackathon Full ${index + 1}`}
+                            className="w-full h-auto max-h-[85vh] object-contain rounded-sm"
+                          />
+                        </DialogContent>
+                      </Dialog>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+
           {/* Learning Planet - Use Color Banner */}
           <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
             <div className="order-2 md:order-1">
@@ -177,7 +260,6 @@ export default function EventsPage() {
               </div>
             </div>
             <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10">
-              {/* Horizontal Banner visible fully */}
               <img src={lpColorBanner} alt="Learning Planet Festival Banner" className="w-full h-full object-contain bg-[#1a1a2e]" />
             </div>
           </RevealSection>

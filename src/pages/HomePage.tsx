@@ -220,17 +220,13 @@ export default function HomePage() {
             <RevealSection delay={550} className="w-full flex flex-col items-center mt-12 group px-4">
               <div className="w-full max-w-[75%] md:max-w-3xl overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] border border-white/5 transition-transform duration-700 hover:scale-[1.02] bg-black/40 relative z-20">
                 <div className="aspect-video relative w-full">
-                  <video
-                    className="absolute inset-0 w-full h-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    poster=""
-                  >
-                    <source src="https://drive.google.com/uc?export=download&id=1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2" type="video/mp4" />
-                  </video>
+                  <iframe
+                    className="absolute inset-0 w-full h-full"
+                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview"
+                    allow="autoplay"
+                    allowFullScreen
+                    title="TruthInTech Overview"
+                  />
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mt-5 font-light tracking-wide">
