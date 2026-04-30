@@ -186,24 +186,16 @@ export default function EventsPage() {
                       <span className="w-8 h-px bg-emerald-400/50" />
                       Key Impact
                     </h3>
-                    <div className="grid gap-4">
+                    <div className="grid grid-cols-2 gap-3">
                       {kietHighlights.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-emerald-500/20 transition-colors">
-                          <div className="p-2 rounded-lg bg-emerald-500/10 shrink-0">
-                            <item.icon className="w-5 h-5 text-emerald-400" />
+                        <div key={idx} className="flex flex-col gap-2 p-3 rounded-lg bg-white/5 border border-white/5 hover:border-emerald-500/20 transition-colors">
+                          <div className="p-1.5 rounded-md bg-emerald-500/10 w-fit">
+                            <item.icon className="w-4 h-4 text-emerald-400" />
                           </div>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">{item.text}</p>
                         </div>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Role */}
-                  <div className="p-4 rounded-xl bg-white/5 border border-white/5">
-                    <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-2">Our Role</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      TruthInTech contributed through mentorship, interactive workshops, and direct engagement with hackathon teams, helping participants think critically about system design, user impact, and accountability.
-                    </p>
                   </div>
                 </div>
 
