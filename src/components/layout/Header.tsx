@@ -26,7 +26,7 @@ export function Header() {
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
+      "fixed top-9 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
       scrolled ? "bg-background/80 backdrop-blur-lg border-white/10 py-3 md:py-4" : "bg-transparent py-4 md:py-6"
     )}>
       <nav className="section-container flex items-center gap-5 md:gap-8 overflow-hidden" aria-label="Global">
