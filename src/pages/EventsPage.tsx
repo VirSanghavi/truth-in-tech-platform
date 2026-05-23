@@ -260,11 +260,11 @@ export default function EventsPage() {
                   Active participation in the United Nations Science, Technology & Innovation (STI) Forum. We engaged in high-level multilateral discussions surrounding AI governance, digital infrastructure, e-governance, water security, sustainability, international cooperation, and advancing the SDGs.
                 </p>
                 
-                <div className="grid grid-cols-5 gap-2 mb-6">
+                <div className="grid grid-cols-3 gap-3 mb-6">
                   {unStiImages.map((img, index) => (
                     <Dialog key={index}>
                       <DialogTrigger asChild>
-                        <div className="relative aspect-square overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)]">
                           <div className="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/10 transition-colors z-10" />
                           <img
                             src={img}
