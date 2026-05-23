@@ -256,23 +256,20 @@ export default function EventsPage() {
                 <div className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-4">New York, USA • May 2026</div>
                 <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">UN STI Forum 2026</h2>
                 
-                <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
                   Active participation in the United Nations Science, Technology & Innovation (STI) Forum. We engaged in high-level multilateral discussions surrounding AI governance, digital infrastructure, e-governance, water security, sustainability, international cooperation, and advancing the SDGs.
                 </p>
                 
-                <div className="grid grid-cols-2 gap-3 mb-8">
+                <div className="grid grid-cols-5 gap-2 mb-6">
                   {unStiImages.map((img, index) => (
                     <Dialog key={index}>
                       <DialogTrigger asChild>
-                        <div className={cn(
-                          "relative aspect-[4/3] overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)]",
-                          index === 0 && "col-span-2 aspect-[16/9]"
-                        )}>
+                        <div className="relative aspect-square overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)]">
                           <div className="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/10 transition-colors z-10" />
                           <img
                             src={img}
                             alt={`UN STI Forum Gallery ${index + 1}`}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                         </div>
                       </DialogTrigger>
@@ -293,8 +290,8 @@ export default function EventsPage() {
                   <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-cyan-500/5 blur-3xl" />
                   <div className="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-blue-500/5 blur-3xl" />
                   
-                  <h3 className="text-xl font-bold text-white mb-4">Science, Technology & Innovation Showcase</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                  <h3 className="text-2xl font-bold text-white mb-4">Science, Technology & Innovation Showcase</h3>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-6">
                     Our participation in the United Nations Science, Technology & Innovation (STI) Forum represents a critical milestone in TruthInTech’s mission to foster responsible technology governance. By contributing to global dialogues at the UN, we aim to bridge the gap between youth leadership, academic research, and policy framework implementation, ensuring public trust, transparency, and accountability are central to emerging tech.
                   </p>
                   
