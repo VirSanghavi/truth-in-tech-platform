@@ -23,6 +23,12 @@ import kietVeritas from "@/assets/kiet-veritas.png";
 import kietVirtual from "@/assets/kiet-virtual.png";
 import kietAudience from "@/assets/kiet-audience.png";
 
+import unStiGroup from "@/assets/un_sti_group.png";
+import unStiPortrait from "@/assets/un_sti_portrait.png";
+import unStiHall from "@/assets/un_sti_hall.jpg";
+import unStiBannerPose from "@/assets/un_sti_banner_pose.png";
+import unStiMeeting from "@/assets/un_sti_meeting.png";
+
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "left" | "right" }) => {
   const { ref, isVisible } = useScrollReveal(0.1);
@@ -98,6 +104,36 @@ const ungaConferences = [
   }
 ];
 
+const unStiConferences = [
+  {
+    title: "AI Governance & Institutional Trust",
+    subtitle: "Public Trust, Transparency & Digital Accountability",
+    takeaways: [
+      "Discussions on AI governance repeatedly emphasized that public trust, transparency, and accountability are becoming just as important as innovation itself.",
+      "The founder learned how countries such as Singapore and Finland are building trusted digital governance systems through strong institutional accountability and citizen-centered implementation.",
+      "The founder learned that successful technology governance depends heavily on accessibility, interoperability, and clear communication with the public."
+    ]
+  },
+  {
+    title: "Global Capacity & Climate Resilience",
+    subtitle: "Emerging Economies, Sustainability & Water Security",
+    takeaways: [
+      "Multiple UN agencies highlighted the growing need for AI capacity-building, digital literacy, and infrastructure development across emerging economies.",
+      "Sessions on sustainability demonstrated how AI, clean energy, water security, and resilient infrastructure are becoming increasingly interconnected globally.",
+      "Water security panels reinforced how science and innovation are becoming critical tools for climate resilience, agriculture, and sustainable development planning."
+    ]
+  },
+  {
+    title: "Inclusive Policy & Multilateral Cooperation",
+    subtitle: "Cross-Sector Collaboration, Civic Action & Youth Leadership",
+    takeaways: [
+      "International discussions emphasized the importance of collaboration between governments, researchers, civil society organizations, and youth leaders in shaping future governance systems.",
+      "A recurring theme throughout the forum was that innovation must remain practical, inclusive, and focused on solving real societal challenges.",
+      "The founder learned that youth participation is increasingly viewed as essential in discussions surrounding AI governance and sustainable development."
+    ]
+  }
+];
+
 const ConferenceCard: React.FC<{ title: string, subtitle: string, takeaways: string[], delay: number, index: number }> = ({ title, subtitle, takeaways, delay, index }) => {
   const [isOpen, setIsOpen] = useState(false);
   const direction = index % 2 === 0 ? "left" : "right";
@@ -147,11 +183,55 @@ const kietHighlights = [
   { icon: Users, text: "Engaged with 2,000+ university students across multiple disciplines" },
   { icon: Award, text: "Delivered mentorship and technical workshops focused on responsible technology development" },
   { icon: Lightbulb, text: "Supported participants in evaluating real-world implications of their projects beyond functionality" },
-  { icon: Globe, text: "Marked one of TruthInTech\u2019s first institutional partnerships in India, expanding global outreach" },
+  { icon: Globe, text: "Marked one of TruthInTech’s first institutional partnerships in India, expanding global outreach" },
 ];
+
+const StiConferenceCard: React.FC<{ title: string, subtitle: string, takeaways: string[], delay: number, index: number }> = ({ title, subtitle, takeaways, delay, index }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const direction = index % 2 === 0 ? "left" : "right";
+  return (
+    <RevealSection delay={delay} direction={direction} className="w-full">
+      <div className="border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm rounded-2xl overflow-hidden hover:border-cyan-500/30 transition-colors duration-300">
+        <button 
+          onClick={() => setIsOpen(!isOpen)} 
+          className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none group"
+        >
+          <div>
+            <h3 className="font-bold text-lg text-white group-hover:text-cyan-400 transition-colors">{title}</h3>
+            <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>
+          </div>
+          <div className={cn("p-2 rounded-full bg-white/5 transition-transform duration-300", isOpen && "rotate-180 bg-cyan-500/20")}>
+            <ChevronDown className={cn("w-5 h-5 transition-colors", isOpen ? "text-cyan-400" : "text-muted-foreground group-hover:text-white")} />
+          </div>
+        </button>
+        <div 
+          className={cn(
+            "grid transition-all duration-500 ease-in-out",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div className="overflow-hidden">
+            <div className="px-6 pb-6 pt-2 border-t border-white/5 mt-2">
+              <p className="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-4">Key Takeaways</p>
+              <ul className="space-y-3">
+                {takeaways.map((item, idx) => (
+                  <li key={idx} className="text-sm text-muted-foreground leading-relaxed flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/50 mt-1.5 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </RevealSection>
+  );
+};
 
 export default function EventsPage() {
   const ungaImages = [ungaImage, ungaGroup, ungaPerson, ungaPanel];
+  const unStiImages = [unStiGroup, unStiPortrait, unStiHall, unStiBannerPose, unStiMeeting];
 
   return (
     <Layout>
@@ -167,6 +247,74 @@ export default function EventsPage() {
         </RevealSection>
 
         <div className="space-y-12">
+          {/* UN STI Forum 2026 */}
+          <RevealSection delay={100} className="border border-white/10 bg-black/40 rounded-3xl p-8 lg:p-12 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm">
+            <ParticleBackground className="absolute inset-0 pointer-events-none opacity-40 z-0" />
+
+            <div className="relative z-10 grid lg:grid-cols-5 gap-12 items-start">
+              <div className="lg:col-span-2 lg:sticky lg:top-24">
+                <div className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-4">New York, USA • May 2026</div>
+                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">UN STI Forum 2026</h2>
+                
+                <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                  Active participation in the United Nations Science, Technology & Innovation (STI) Forum. We engaged in high-level multilateral discussions surrounding AI governance, digital infrastructure, e-governance, water security, sustainability, international cooperation, and advancing the SDGs.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-3 mb-8">
+                  {unStiImages.map((img, index) => (
+                    <Dialog key={index}>
+                      <DialogTrigger asChild>
+                        <div className={cn(
+                          "relative aspect-[4/3] overflow-hidden rounded-xl cursor-pointer group border border-white/10 bg-black/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)]",
+                          index === 0 && "col-span-2 aspect-[16/9]"
+                        )}>
+                          <div className="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/10 transition-colors z-10" />
+                          <img
+                            src={img}
+                            alt={`UN STI Forum Gallery ${index + 1}`}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-5xl w-full p-1 bg-black/90 border-white/20 backdrop-blur-xl">
+                        <img
+                          src={img}
+                          alt={`UN STI Forum Full ${index + 1}`}
+                          className="w-full h-auto max-h-[85vh] object-contain rounded-sm"
+                        />
+                      </DialogContent>
+                    </Dialog>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-3 space-y-6">
+                <div className="border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-md rounded-3xl p-6 lg:p-8 relative overflow-hidden">
+                  <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-cyan-500/5 blur-3xl" />
+                  <div className="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-blue-500/5 blur-3xl" />
+                  
+                  <h3 className="text-xl font-bold text-white mb-4">Science, Technology & Innovation Showcase</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    Our participation in the United Nations Science, Technology & Innovation (STI) Forum represents a critical milestone in TruthInTech’s mission to foster responsible technology governance. By contributing to global dialogues at the UN, we aim to bridge the gap between youth leadership, academic research, and policy framework implementation, ensuring public trust, transparency, and accountability are central to emerging tech.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Key Takeaways</h4>
+                    {unStiConferences.map((conf, idx) => (
+                      <StiConferenceCard
+                        key={idx}
+                        index={idx}
+                        title={conf.title}
+                        subtitle={conf.subtitle}
+                        takeaways={conf.takeaways}
+                        delay={200 + idx * 100}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </RevealSection>
 
           {/* Off-Grid Hackathon — KIET */}
           <RevealSection className="border border-white/10 bg-gradient-to-br from-emerald-500/5 via-black/40 to-transparent rounded-3xl p-8 lg:p-12 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm hover:border-emerald-500/30">
