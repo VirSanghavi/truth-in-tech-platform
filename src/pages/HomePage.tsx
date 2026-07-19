@@ -189,7 +189,7 @@ export default function HomePage() {
 
             <RevealSection delay={400}>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
-                Advocating for <span className="text-primary font-medium">integrity in AI systems</span> through youth-led policy frameworks, global education, and evidence-based governance.
+                TruthInTech is a youth-led 501(c)(3) nonprofit educating communities, developing practical AI policy frameworks, and advancing evidence-based solutions for more <span className="text-primary font-medium">transparent, accountable, and trustworthy technology</span>.
               </p>
             </RevealSection>
 

@@ -251,10 +251,10 @@ export default function EventsPage() {
           {/* PM4TheWorld International Webinar */}
           <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
             <div className="order-2 md:order-1">
-              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Europe (Virtual) • July 2026</div>
+              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Europe • July 2026</div>
               <h2 className="text-3xl font-bold text-white mb-4">PM4TheWorld International Webinar</h2>
               <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                It was our first international partnership with leaders in business and project management throughout Europe, with PM4TheWorld.
+                Active collaboration in our first international partnership with prominent business and project management leaders throughout Europe, in alliance with PM4TheWorld. This landmark webinar focused on the imperative of youth leadership in AI, strategies for engineering transparent and accountable systems, and the shared responsibility of building technology that global societies can trust.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
