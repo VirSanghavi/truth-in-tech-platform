@@ -28,6 +28,7 @@ import unStiPortrait from "@/assets/un_sti_portrait.png";
 import unStiHall from "@/assets/un_sti_hall.jpg";
 import unStiBannerPose from "@/assets/un_sti_banner_pose.png";
 import unStiMeeting from "@/assets/un_sti_meeting.png";
+import pm4theworldLogo from "@/assets/pm4theworld-logo.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "left" | "right" }) => {
@@ -247,6 +248,32 @@ export default function EventsPage() {
         </RevealSection>
 
         <div className="space-y-12">
+          {/* PM4TheWorld International Webinar */}
+          <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
+            <div className="order-2 md:order-1">
+              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Europe (Virtual) • July 2026</div>
+              <h2 className="text-3xl font-bold text-white mb-4">PM4TheWorld International Webinar</h2>
+              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
+                It was our first international partnership with leaders in business and project management throughout Europe, with PM4TheWorld.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
+                  <a href="https://www.pm4the.world/post/youth-ai-and-the-responsibility-to-build-technology-we-can-trust?utm_source=linkedin&utm_medium=blog.post-promoter&utm_campaign=837cd39f-d653-4675-891a-cbd8d5c0b5c5" target="_blank" rel="noopener noreferrer">
+                    Read Article <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
+                  <a href="https://www.pm4the.world/previousevents?utm_source=linkedin&utm_medium=blog.post-promoter&utm_campaign=837cd39f-d653-4675-891a-cbd8d5c0b5c5" target="_blank" rel="noopener noreferrer">
+                    Watch Recording <Play className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center p-4">
+              <img src={pm4theworldLogo} alt="PM4TheWorld Logo" className="w-full h-full object-contain bg-white rounded-lg p-2" />
+            </div>
+          </RevealSection>
+
           {/* UN STI Forum 2026 */}
           <RevealSection delay={100} className="border border-white/10 bg-black/40 rounded-3xl p-8 lg:p-12 transition-colors duration-500 relative overflow-hidden backdrop-blur-sm">
             <ParticleBackground className="absolute inset-0 pointer-events-none opacity-40 z-0" />
