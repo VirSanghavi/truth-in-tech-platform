@@ -429,20 +429,20 @@ export default function AboutPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground section-padding relative overflow-hidden">
+      <section className="bg-primary text-primary-foreground py-12 md:py-16 relative overflow-hidden">
         {/* Abstract pattern */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] border border-white/5 rounded-full translate-x-1/3 -translate-y-1/3" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] border border-white/5 rounded-full translate-x-1/3 -translate-y-1/3" />
 
         <div className="section-container relative z-10">
           <RevealSection className="max-w-3xl">
-            <p className="text-white/90 font-bold tracking-widest uppercase text-xs mb-6">
+            <p className="text-white/90 font-bold tracking-widest uppercase text-[10px] mb-3">
               About TruthInTech
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight leading-tight">
               Building a Future Where <br /> Technology Serves Democracy
             </h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/90 leading-relaxed font-light">
+            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed font-light">
               We are a youth-led, globally oriented initiative working at the
               intersection of AI ethics, public policy, and education to ensure
               that technology advances democratic values.
