@@ -7,56 +7,95 @@ import founderImage from "@/assets/founder-headshot.png";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 
-const mapLocations = [
-  {
-    id: "us-east",
-    name: "United States (East Coast Hub)",
-    coords: { x: 190, y: 140 },
+const countryNames: Record<string, string> = {
+  af: "Afghanistan", ax: "Aland Islands", al: "Albania", dz: "Algeria", as: "American Samoa",
+  ad: "Andorra", ao: "Angola", ai: "Anguilla", aq: "Antarctica", ag: "Antigua and Barbuda",
+  ar: "Argentina", am: "Armenia", aw: "Aruba", au: "Australia", at: "Austria", az: "Azerbaijan",
+  bs: "Bahamas", bh: "Bahrain", bd: "Bangladesh", bb: "Barbados", by: "Belarus", be: "Belgium",
+  bz: "Belize", bj: "Benin", bm: "Bermuda", bt: "Bhutan", bo: "Bolivia", ba: "Bosnia and Herzegovina",
+  bw: "Botswana", bv: "Bouvet Island", br: "Brazil", io: "British Indian Ocean Territory",
+  bn: "Brunei Darussalam", bg: "Bulgaria", bf: "Burkina Faso", bi: "Burundi", kh: "Cambodia",
+  cm: "Cameroon", ca: "Canada", cv: "Cape Verde", ky: "Cayman Islands", cf: "Central African Republic",
+  td: "Chad", cl: "Chile", cn: "China", cx: "Christmas Island", cc: "Cocos (Keeling) Islands",
+  co: "Colombia", km: "Comoros", cg: "Congo", cd: "Congo, Democratic Republic", ck: "Cook Islands",
+  cr: "Costa Rica", ci: "Cote D'Ivoire", hr: "Croatia", cu: "Cuba", cy: "Cyprus", cz: "Czech Republic",
+  dk: "Denmark", dj: "Djibouti", dm: "Dominica", do: "Dominican Republic", ec: "Ecuador", eg: "Egypt",
+  sv: "El Salvador", gq: "Equatorial Guinea", er: "Eritrea", ee: "Estonia", et: "Ethiopia",
+  fk: "Falkland Islands", fo: "Faroe Islands", fj: "Fiji", fi: "Finland", fr: "France",
+  gf: "French Guiana", pf: "French Polynesia", tf: "French Southern Territories", ga: "Gabon",
+  gm: "Gambia", ge: "Georgia", de: "Germany", gh: "Ghana", gi: "Gibraltar", gr: "Greece",
+  gl: "Greenland", gd: "Grenada", gp: "Guadeloupe", gu: "Guam", gt: "Guatemala", gg: "Guernsey",
+  gn: "Guinea", gw: "Guinea-Bissau", gy: "Guyana", ht: "Haiti", hm: "Heard Island and Mcdonald Islands",
+  va: "Holy See (Vatican State)", hn: "Honduras", hk: "Hong Kong", hu: "Hungary",
+  is: "Iceland", in: "India", id: "Indonesia", ir: "Iran", iq: "Iraq", ie: "Ireland",
+  im: "Isle of Man", il: "Israel", it: "Italy", jm: "Jamaica", jp: "Japan", je: "Jersey",
+  jo: "Jordan", kz: "Kazakhstan", ke: "Kenya", ki: "Kiribati", kp: "North Korea", kr: "South Korea",
+  kw: "Kuwait", kg: "Kyrgyzstan", la: "Laos", lv: "Latvia", lb: "Lebanon", ls: "Lesotho",
+  lr: "Liberia", ly: "Libya", li: "Liechtenstein", lt: "Lithuania", lu: "Luxembourg",
+  mo: "Macao", mk: "Macedonia", mg: "Madagascar", mw: "Malawi", my: "Malaysia", mv: "Maldives",
+  ml: "Mali", mt: "Malta", mh: "Marshall Islands", mq: "Martinique", mr: "Mauritania",
+  mu: "Mauritius", yt: "Mayotte", mx: "Mexico", fm: "Micronesia", md: "Moldova", mc: "Monaco",
+  mn: "Mongolia", me: "Montenegro", ms: "Montserrat", ma: "Morocco", mz: "Mozambique",
+  mm: "Myanmar", na: "Namibia", nr: "Nauru", np: "Nepal", nl: "Netherlands", an: "Netherlands Antilles",
+  nc: "New Caledonia", nz: "New Zealand", ni: "Nicaragua", ne: "Niger", ng: "Nigeria",
+  nu: "Niue", nf: "Norfolk Island", mp: "Northern Mariana Islands", no: "Norway", om: "Oman",
+  pk: "Pakistan", pw: "Palau", ps: "Palestine", pa: "Panama", pg: "Papua New Guinea",
+  py: "Paraguay", pe: "Peru", ph: "Philippines", pn: "Pitcairn", pl: "Poland", pt: "Portugal",
+  pr: "Puerto Rico", qa: "Qatar", re: "Reunion", ro: "Romania", ru: "Russian Federation",
+  rw: "Rwanda", sh: "Saint Helena", kn: "Saint Kitts and Nevis", lc: "Saint Lucia",
+  pm: "Saint Pierre and Miquelon", vc: "Saint Vincent", ws: "Samoa",
+  sm: "San Marino", st: "Sao Tome and Principe", sa: "Saudi Arabia", sn: "Senegal",
+  rs: "Serbia", sc: "Seychelles", sl: "Sierra Leone", sg: "Singapore", sk: "Slovakia",
+  si: "Slovenia", sb: "Solomon Islands", so: "Somalia", za: "South Africa", gs: "South Georgia",
+  es: "Spain", lk: "Sri Lanka", sd: "Sudan", sr: "Suriname", sj: "Svalbard",
+  sz: "Swaziland", se: "Sweden", ch: "Switzerland", sy: "Syria", tw: "Taiwan",
+  tj: "Tajikistan", tz: "Tanzania", th: "Thailand", tl: "Timor-Leste", tg: "Togo",
+  tk: "Tokelau", to: "Tonga", tt: "Trinidad and Tobago", tn: "Tunisia", tr: "Turkey",
+  tm: "Turkmenistan", tc: "Turks and Caicos Islands", tv: "Tuvalu", ug: "Uganda",
+  ua: "Ukraine", ae: "United Arab Emirates", gb: "United Kingdom", us: "United States",
+  um: "US Minor Outlying Islands", uy: "Uruguay", uz: "Uzbekistan", vu: "Vanuatu",
+  ve: "Venezuela", vn: "Viet Nam", vg: "British Virgin Islands", vi: "US Virgin Islands",
+  wf: "Wallis and Futuna", eh: "Western Sahara", ye: "Yemen", zm: "Zambia", zw: "Zimbabwe"
+};
+
+const activeLocations: Record<string, { type: string; typeName: string; details: string; colorClass: string }> = {
+  us: {
     type: "chapter",
-    typeName: "Active Chapter & Policy Advocacy",
-    details: "TruthInTech Headquarters. Coordinates youth-led chapters, leads national policy advocacy, and organizes school education programs."
+    typeName: "Active Chapters & Policy Hubs",
+    colorClass: "text-blue-400",
+    details: "TruthInTech Hub. Directing national policy frameworks, coordinating local school/university chapters, and organizing AI literacy workshops."
   },
-  {
-    id: "us-west",
-    name: "United States (West Coast Hub)",
-    coords: { x: 110, y: 150 },
-    type: "policy",
-    typeName: "Tech Policy & Academic Partnerships",
-    details: "Focuses on tech governance, partnerships with Silicon Valley youth advocacy groups, and AI ethics workshops."
-  },
-  {
-    id: "europe",
-    name: "Europe Hub (Paris & Brussels)",
-    coords: { x: 430, y: 120 },
-    type: "policy",
-    typeName: "International Partnerships & Governance",
-    details: "Partnership with PM4TheWorld, participation in UNESCO Learning Planet, and engagement with EU AI policy discussions."
-  },
-  {
-    id: "india",
-    name: "India Hub (Delhi & Bangalore)",
-    coords: { x: 580, y: 200 },
+  in: {
     type: "education",
-    typeName: "University Programs & Workshops",
-    details: "Partnered with KIET University. Delivered technical and AI auditing workshops, mentoring 2,000+ students."
+    typeName: "University Chapters & Technical Workshops",
+    colorClass: "text-emerald-400",
+    details: "Mentored 2,000+ students in collaboration with KIET University. Developing hands-on AI auditing seminars and community labs."
   },
-  {
-    id: "kenya",
-    name: "Kenya Hub (Nairobi)",
-    coords: { x: 480, y: 260 },
+  fr: {
+    type: "policy",
+    typeName: "International Partnerships & Policy Forums",
+    colorClass: "text-amber-400",
+    details: "UNESCO Learning Planet summit presenter. Advancing youth advocacy in international AI governance and civic trust dialogues."
+  },
+  be: {
+    type: "policy",
+    typeName: "European Policy Dialogues",
+    colorClass: "text-amber-400",
+    details: "Partnership with Europe-based PM4TheWorld network and participation in EU AI Act multi-stakeholder consultations."
+  },
+  ke: {
     type: "education",
-    typeName: "Educational Outreach & Programs",
-    details: "Local seminars, high school AI literacy programs, and community workshops advancing civic tech engagement."
+    typeName: "Educational Programs & Chapter Development",
+    colorClass: "text-purple-400",
+    details: "Educational seminars, digital literacy workshops, and chapters expanding across Nairobi high schools and communities."
   },
-  {
-    id: "zimbabwe",
-    name: "Zimbabwe Hub (Harare)",
-    coords: { x: 475, y: 310 },
+  zw: {
     type: "chapter",
-    typeName: "Youth Chapter & Community Initiatives",
-    details: "Youth-led chapters focused on local digital equity, evidence-based AI audits, and technology access."
+    typeName: "Youth Chapters & Tech Audits",
+    colorClass: "text-pink-400",
+    details: "Local youth-led chapters performing algorithmic auditing workshops and advocating for digital access and transparency."
   }
-];
+};
 
 const AnimatedCounter = ({ value, duration = 1500 }: { value: number; duration?: number }) => {
   const [count, setCount] = useState(0);
@@ -89,185 +128,187 @@ const AnimatedCounter = ({ value, duration = 1500 }: { value: number; duration?:
 };
 
 const InteractiveMap = () => {
-  const [hoveredLoc, setHoveredLoc] = useState<typeof mapLocations[0] | null>(null);
+  const [mapSvg, setMapSvg] = useState<string>("");
+  const [hoveredCountry, setHoveredCountry] = useState<{
+    code: string;
+    name: string;
+    activeLoc?: typeof activeLocations[string];
+  } | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case "chapter":
-        return {
-          fill: "fill-emerald-400",
-          stroke: "stroke-emerald-400",
-          glow: "bg-emerald-400/20",
-          border: "border-emerald-400/30",
-          text: "text-emerald-400"
-        };
-      case "education":
-        return {
-          fill: "fill-blue-400",
-          stroke: "stroke-blue-400",
-          glow: "bg-blue-400/20",
-          border: "border-blue-400/30",
-          text: "text-blue-400"
-        };
-      case "policy":
-        return {
-          fill: "fill-amber-400",
-          stroke: "stroke-amber-400",
-          glow: "bg-amber-400/20",
-          border: "border-amber-400/30",
-          text: "text-amber-400"
-        };
-      default:
-        return {
-          fill: "fill-primary",
-          stroke: "stroke-primary",
-          glow: "bg-primary/20",
-          border: "border-primary/30",
-          text: "text-primary"
-        };
-    }
+  useEffect(() => {
+    fetch("/world-map.svg")
+      .then((res) => res.text())
+      .then((data) => {
+        let cleanSvg = data;
+        const svgStart = data.indexOf("<svg");
+        if (svgStart !== -1) {
+          cleanSvg = data.slice(svgStart);
+        }
+        // Force width and height to be responsive
+        cleanSvg = cleanSvg.replace(/width="[^"]+"/, 'width="100%"');
+        cleanSvg = cleanSvg.replace(/height="[^"]+"/, 'height="100%"');
+        setMapSvg(cleanSvg);
+      });
+  }, []);
+
+  const handleMouseOver = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as SVGElement;
+    if (!target) return;
+
+    const elementWithId = target.closest("path[id], g[id]");
+    if (!elementWithId) return;
+
+    const countryId = elementWithId.getAttribute("id");
+    if (!countryId) return;
+
+    const code = countryId.toLowerCase();
+    
+    if (code === "world-map" || code.startsWith("layer") || code === "grid") return;
+
+    const name = countryNames[code] || code.toUpperCase();
+    const activeLoc = activeLocations[code];
+
+    setHoveredCountry({
+      code,
+      name,
+      activeLoc
+    });
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    setTooltipPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setTooltipPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
+  const handleMouseOut = () => {
+    setHoveredCountry(null);
   };
 
   return (
-    <div className="relative w-full aspect-[2/1] select-none bg-black/30 rounded-2xl overflow-hidden p-2 md:p-4 border border-white/5">
+    <div className="relative w-full bg-black/30 rounded-2xl overflow-hidden p-2 md:p-4 border border-white/5 flex flex-col items-center">
       <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
       <style dangerouslySetInnerHTML={{__html: `
-        @keyframes mapDash {
-          to {
-            stroke-dashoffset: -40;
-          }
+        #world-map {
+          width: 100% !important;
+          height: auto !important;
+          max-height: 480px !important;
         }
-        .map-connection-flow {
-          stroke-dasharray: 6 12;
-          animation: mapDash 4s linear infinite;
+        #world-map path, #world-map g {
+          fill: rgba(255, 255, 255, 0.03);
+          stroke: rgba(255, 255, 255, 0.12);
+          stroke-width: 0.8px;
+          transition: fill 0.2s, stroke 0.2s, filter 0.2s;
         }
-        .map-node-pulse {
-          animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        #world-map path:hover, #world-map g:hover {
+          fill: rgba(255, 255, 255, 0.15) !important;
+          stroke: rgba(255, 255, 255, 0.4) !important;
+          cursor: pointer;
+        }
+
+        /* Highlight Active Countries */
+        #world-map #us, #world-map #us path {
+          fill: rgba(59, 130, 246, 0.2) !important;
+          stroke: rgba(59, 130, 246, 0.6) !important;
+        }
+        #world-map #in, #world-map #in path {
+          fill: rgba(16, 185, 129, 0.2) !important;
+          stroke: rgba(16, 185, 129, 0.6) !important;
+        }
+        #world-map #fr, #world-map #fr path,
+        #world-map #be, #world-map #be path {
+          fill: rgba(245, 158, 11, 0.2) !important;
+          stroke: rgba(245, 158, 11, 0.6) !important;
+        }
+        #world-map #ke, #world-map #ke path {
+          fill: rgba(139, 92, 246, 0.2) !important;
+          stroke: rgba(139, 92, 246, 0.6) !important;
+        }
+        #world-map #zw, #world-map #zw path {
+          fill: rgba(236, 72, 153, 0.2) !important;
+          stroke: rgba(236, 72, 153, 0.6) !important;
+        }
+
+        /* Active hover effects */
+        #world-map #us:hover, #world-map #us path:hover {
+          fill: rgba(59, 130, 246, 0.45) !important;
+          filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+        }
+        #world-map #in:hover, #world-map #in path:hover {
+          fill: rgba(16, 185, 129, 0.45) !important;
+          filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4));
+        }
+        #world-map #fr:hover, #world-map #fr path:hover,
+        #world-map #be:hover, #world-map #be path:hover {
+          fill: rgba(245, 158, 11, 0.45) !important;
+          filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.4));
+        }
+        #world-map #ke:hover, #world-map #ke path:hover {
+          fill: rgba(139, 92, 246, 0.45) !important;
+          filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.4));
+        }
+        #world-map #zw:hover, #world-map #zw path:hover {
+          fill: rgba(236, 72, 153, 0.45) !important;
+          filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.4));
         }
       `}} />
 
-      <svg
-        viewBox="0 0 800 400"
-        className="w-full h-full object-contain"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="#10b981" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.3" />
-          </linearGradient>
-          <pattern id="map-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)" />
-          </pattern>
-        </defs>
+      {mapSvg ? (
+        <div
+          dangerouslySetInnerHTML={{ __html: mapSvg }}
+          onMouseOver={handleMouseOver}
+          onMouseMove={handleMouseMove}
+          onMouseOut={handleMouseOut}
+          className="w-full flex items-center justify-center"
+        />
+      ) : (
+        <div className="w-full aspect-[2/1] flex items-center justify-center text-muted-foreground font-mono text-xs uppercase tracking-wider animate-pulse py-12">
+          Loading Global Visualization...
+        </div>
+      )}
 
-        <line x1="0" y1="200" x2="800" y2="200" stroke="rgba(255, 255, 255, 0.03)" strokeWidth="1" strokeDasharray="3 6" />
-        <line x1="400" y1="0" x2="400" y2="400" stroke="rgba(255, 255, 255, 0.03)" strokeWidth="1" strokeDasharray="3 6" />
+      {hoveredCountry && (
+        <div
+          style={{
+            position: "absolute",
+            left: `${tooltipPos.x}px`,
+            top: `${tooltipPos.y - 12}px`,
+            transform: "translate(-50%, -100%)",
+            pointerEvents: "none"
+          }}
+          className="z-50 w-64 md:w-72 bg-[#09090b]/95 border border-white/10 backdrop-blur-xl rounded-xl p-4 shadow-[0_10px_35px_rgba(0,0,0,0.9)] text-left transition-all duration-75"
+        >
+          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-white/10" />
+          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-[5px] w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-[#09090b]" />
 
-        <g fill="rgba(255, 255, 255, 0.015)" stroke="rgba(255, 255, 255, 0.06)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" className="transition-colors duration-500 hover:stroke-white/10">
-          <path d="M 60,70 L 100,50 L 170,40 L 250,55 L 280,90 L 240,110 L 250,140 L 210,170 L 190,165 L 180,210 L 160,210 L 150,180 L 100,160 L 80,110 Z" />
-          <path d="M 180,210 L 210,210 L 230,225 L 260,270 L 280,310 L 250,370 L 220,380 L 200,340 L 190,290 L 175,250 Z" />
-          <path d="M 380,90 L 420,70 L 450,70 L 470,100 L 465,130 L 410,150 L 375,130 Z" />
-          <path d="M 375,150 L 420,150 L 470,160 L 500,210 L 485,260 L 470,300 L 450,330 L 430,340 L 420,310 L 390,250 L 370,190 Z" />
-          <path d="M 470,100 L 520,80 L 600,60 L 680,65 L 750,85 L 760,130 L 730,190 L 680,210 L 640,240 L 580,240 L 565,210 L 520,170 L 470,145 Z" />
-          <path d="M 565,210 L 580,210 L 585,230 L 575,240 L 565,225 Z" />
-          <path d="M 660,290 L 710,285 L 740,310 L 720,350 L 670,345 L 655,310 Z" />
-        </g>
-
-        <g fill="url(#map-dots)" className="pointer-events-none opacity-40">
-          <path d="M 60,70 L 100,50 L 170,40 L 250,55 L 280,90 L 240,110 L 250,140 L 210,170 L 190,165 L 180,210 L 160,210 L 150,180 L 100,160 L 80,110 Z" />
-          <path d="M 180,210 L 210,210 L 230,225 L 260,270 L 280,310 L 250,370 L 220,380 L 200,340 L 190,290 L 175,250 Z" />
-          <path d="M 380,90 L 420,70 L 450,70 L 470,100 L 465,130 L 410,150 L 375,130 Z" />
-          <path d="M 375,150 L 420,150 L 470,160 L 500,210 L 485,260 L 470,300 L 450,330 L 430,340 L 420,310 L 390,250 L 370,190 Z" />
-          <path d="M 470,100 L 520,80 L 600,60 L 680,65 L 750,85 L 760,130 L 730,190 L 680,210 L 640,240 L 580,240 L 565,210 L 520,170 L 470,145 Z" />
-          <path d="M 565,210 L 580,210 L 585,230 L 575,240 L 565,225 Z" />
-          <path d="M 660,290 L 710,285 L 740,310 L 720,350 L 670,345 L 655,310 Z" />
-        </g>
-
-        <g fill="none" strokeWidth="1">
-          <path d="M 190,140 Q 310,90 430,120" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-          <path d="M 190,140 Q 150,125 110,150" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-          <path d="M 430,120 Q 505,140 580,200" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-          <path d="M 430,120 Q 420,190 480,260" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-          <path d="M 480,260 Q 460,285 475,310" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-
-          <path d="M 190,140 Q 310,90 430,120" stroke="url(#arc-grad)" strokeWidth="1.5" className="map-connection-flow" />
-          <path d="M 190,140 Q 150,125 110,150" stroke="url(#arc-grad)" strokeWidth="1.5" className="map-connection-flow" />
-          <path d="M 430,120 Q 505,140 580,200" stroke="url(#arc-grad)" strokeWidth="1.5" className="map-connection-flow" />
-          <path d="M 430,120 Q 420,190 480,260" stroke="url(#arc-grad)" strokeWidth="1.5" className="map-connection-flow" />
-          <path d="M 480,260 Q 460,285 475,310" stroke="url(#arc-grad)" strokeWidth="1.5" className="map-connection-flow" />
-        </g>
-
-        <g>
-          {mapLocations.map((loc) => {
-            const colors = getTypeColor(loc.type);
-            const isHovered = hoveredLoc?.id === loc.id;
-            return (
-              <g
-                key={loc.id}
-                onMouseEnter={() => setHoveredLoc(loc)}
-                onMouseLeave={() => setHoveredLoc(null)}
-                className="cursor-pointer"
-              >
-                <circle
-                  cx={loc.coords.x}
-                  cy={loc.coords.y}
-                  r={isHovered ? 16 : 10}
-                  className={cn("map-node-pulse opacity-30 transition-all duration-300", colors.fill)}
-                />
-
-                <circle
-                  cx={loc.coords.x}
-                  cy={loc.coords.y}
-                  r={isHovered ? 6 : 4}
-                  className={cn("transition-all duration-300 border border-black/40", colors.fill)}
-                />
-
-                <circle
-                  cx={loc.coords.x}
-                  cy={loc.coords.y}
-                  r="24"
-                  fill="transparent"
-                />
-              </g>
-            );
-          })}
-        </g>
-      </svg>
-
-      {hoveredLoc && (() => {
-        const colors = getTypeColor(hoveredLoc.type);
-        const xPos = (hoveredLoc.coords.x / 800) * 100;
-        const yPos = (hoveredLoc.coords.y / 400) * 100;
-        return (
-          <div
-            style={{
-              left: `${xPos}%`,
-              top: `${yPos - 4}%`,
-            }}
-            className="absolute transform -translate-x-1/2 -translate-y-full mb-2 w-64 md:w-72 bg-[#09090b]/95 border border-white/10 backdrop-blur-xl rounded-xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.8)] text-left pointer-events-none transition-all duration-300 z-30"
-          >
-            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-white/10" />
-            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-[5px] w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-[#09090b]" />
-
-            <div className="flex flex-col gap-1.5">
-              <span className={cn("text-[9px] uppercase tracking-[0.2em] font-extrabold font-mono", colors.text)}>
-                {hoveredLoc.typeName}
-              </span>
-              <h4 className="text-sm font-bold text-white leading-tight">
-                {hoveredLoc.name}
-              </h4>
-              <p className="text-xs text-muted-foreground leading-relaxed font-light font-sans">
-                {hoveredLoc.details}
-              </p>
-            </div>
+          <div className="flex flex-col gap-1.5">
+            <span className={cn(
+              "text-[9px] uppercase tracking-[0.2em] font-extrabold font-mono",
+              hoveredCountry.activeLoc ? hoveredCountry.activeLoc.colorClass : "text-muted-foreground"
+            )}>
+              {hoveredCountry.activeLoc ? hoveredCountry.activeLoc.typeName : "International Network"}
+            </span>
+            <h4 className="text-sm font-bold text-white leading-tight">
+              {hoveredCountry.name}
+            </h4>
+            <p className="text-xs text-muted-foreground leading-relaxed font-light font-sans">
+              {hoveredCountry.activeLoc ? hoveredCountry.activeLoc.details : "Part of TruthInTech's global network and outreach channels."}
+            </p>
           </div>
-        );
-      })()}
+        </div>
+      )}
 
-      <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 flex flex-wrap gap-x-4 gap-y-1.5 p-2 md:p-2.5 rounded-lg border border-white/5 bg-black/40 backdrop-blur-md text-[8px] md:text-[10px] font-mono tracking-wider uppercase text-muted-foreground">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 p-2 md:p-2.5 rounded-lg border border-white/5 bg-black/40 backdrop-blur-md text-[8px] md:text-[10px] font-mono tracking-wider uppercase text-muted-foreground w-fit mx-auto md:mx-0">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span>Active Chapters</span>
@@ -347,56 +388,55 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission Section */}
+      {/* Mission & Global Impact Section */}
       <section className="section-padding bg-background">
         <div className="section-container">
-          <div className="grid lg:grid-cols-12 gap-16 lg:gap-20 items-start">
-            <RevealSection animation="left" className="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-primary tracking-tight">
-                Our Mission
-              </h2>
-              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                <p>
-                  We believe that artificial intelligence should be developed and governed
-                  in ways that respect human rights, promote transparency, and strengthen
-                  democratic institutions.
-                </p>
-                <p>
-                  Our mission is to bridge the gap between rapid technological advancement
-                  and the governance frameworks needed to ensure AI serves the public good.
-                  Through education, dialogue, and policy engagement, we empower communities
-                  worldwide to participate meaningfully in decisions about the technologies
-                  that shape their lives.
-                </p>
+          <div className="space-y-12">
+            
+            {/* 1. Global Impact Heading */}
+            <RevealSection animation="up" className="text-center md:text-left">
+              <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold">
+                GLOBAL IMPACT
               </div>
             </RevealSection>
 
-            {/* Global Impact Visualization Section */}
-            <div className="lg:col-span-8 space-y-8">
-              <RevealSection animation="right" className="space-y-4">
-                <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold">
-                  GLOBAL IMPACT
+            {/* 2. Expanded World Map Card */}
+            <RevealSection animation="up" delay={100} className="w-full">
+              <div className="relative border border-white/10 bg-black/40 rounded-3xl p-3 md:p-6 overflow-hidden backdrop-blur-sm group hover:border-primary/20 transition-all duration-500 shadow-2xl">
+                {/* Subtle background glow */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] opacity-60 pointer-events-none" />
+                
+                <InteractiveMap />
+              </div>
+            </RevealSection>
+
+            {/* 3. Our Mission & Stats Grid (Below the map) */}
+            <div className="grid lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+              
+              {/* Our Mission (Spans 4 columns) */}
+              <RevealSection animation="left" className="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
+                <h2 className="text-2xl md:text-3xl font-bold text-primary tracking-tight">
+                  Our Mission
+                </h2>
+                <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+                  <p>
+                    We believe that artificial intelligence should be developed and governed
+                    through inclusive, youth-led AI governance frameworks that respect human
+                    rights, promote transparency, and protect democratic institutions.
+                  </p>
+                  <p>
+                    Our mission is to bridge the gap between rapid technological acceleration
+                    and responsible public oversight. Through education, civic dialogue, and
+                    multilateral policy engagement, we empower the next generation to audit
+                    AI systems and shape the decisions governing emerging technology.
+                  </p>
                 </div>
-                {/* Desktop description */}
-                <p className="text-muted-foreground text-base leading-relaxed max-w-3xl font-light hidden lg:block">
-                  “From local classrooms to international policy forums, TruthInTech connects young people and institutions across borders to shape a more accountable future for artificial intelligence.”
-                </p>
               </RevealSection>
 
-              {/* World Map Card */}
-              <RevealSection animation="right" delay={150}>
-                <div className="relative border border-white/10 bg-black/40 rounded-3xl p-3 md:p-6 overflow-hidden backdrop-blur-sm group hover:border-primary/20 transition-all duration-500 shadow-2xl">
-                  {/* Subtle background glow */}
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-primary/5 rounded-full blur-[80px] opacity-60 pointer-events-none" />
-                  
-                  <InteractiveMap />
-                </div>
-              </RevealSection>
-
-              {/* Statistics Grid */}
-              <div className="grid md:grid-cols-3 gap-6">
+              {/* Statistics Grid (Spans 8 columns) */}
+              <div className="lg:col-span-8 grid md:grid-cols-3 gap-6 h-full">
                 {/* Stat 1: Students Reached */}
-                <RevealSection animation="right" delay={200} className="h-full">
+                <RevealSection animation="right" delay={150} className="h-full">
                   <div className="border border-white/5 bg-white/5 backdrop-blur-sm rounded-2xl p-6 hover:border-emerald-500/20 transition-colors h-full flex flex-col justify-between">
                     <div>
                       <div className="text-4xl font-extrabold text-white mb-2 font-mono flex items-baseline gap-0.5">
@@ -411,7 +451,7 @@ export default function AboutPage() {
                 </RevealSection>
 
                 {/* Stat 2: Policy Engagement */}
-                <RevealSection animation="right" delay={300} className="h-full">
+                <RevealSection animation="right" delay={200} className="h-full">
                   <div className="border border-white/5 bg-white/5 backdrop-blur-sm rounded-2xl p-6 hover:border-blue-500/20 transition-colors h-full flex flex-col justify-between">
                     <div>
                       <div className="text-4xl font-extrabold text-white mb-2 font-mono">
@@ -426,7 +466,7 @@ export default function AboutPage() {
                 </RevealSection>
 
                 {/* Stat 3: Chapters & Network */}
-                <RevealSection animation="right" delay={400} className="h-full">
+                <RevealSection animation="right" delay={250} className="h-full">
                   <div className="border border-white/5 bg-white/5 backdrop-blur-sm rounded-2xl p-6 hover:border-amber-500/20 transition-colors h-full flex flex-col justify-between">
                     <div>
                       <div className="text-4xl font-extrabold text-white mb-2 font-mono">
@@ -441,12 +481,6 @@ export default function AboutPage() {
                 </RevealSection>
               </div>
 
-              {/* Mobile Description */}
-              <RevealSection animation="right" delay={450} className="block lg:hidden">
-                <p className="text-muted-foreground text-sm leading-relaxed font-light mt-4">
-                  “From local classrooms to international policy forums, TruthInTech connects young people and institutions across borders to shape a more accountable future for artificial intelligence.”
-                </p>
-              </RevealSection>
             </div>
           </div>
         </div>
