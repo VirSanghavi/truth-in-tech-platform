@@ -18,7 +18,7 @@ export function Footer() {
               <a href="https://www.linkedin.com/in/long-nguyen4/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#0077b5] hover:text-white transition-colors">
                 <Linkedin className="h-4 w-4" />
               </a>
-              <a href="mailto:blnguyen2918@gmail.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-emerald-500 hover:text-black transition-colors">
+              <a href="mailto:truthintech.1@gmail.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-emerald-500 hover:text-black transition-colors">
                 <Mail className="h-4 w-4" />
               </a>
             </div>
@@ -38,7 +38,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-emerald-400" />
-                <a href="mailto:blnguyen2918@gmail.com" className="hover:text-white transition-colors">blnguyen2918@gmail.com</a>
+                <a href="mailto:truthintech.1@gmail.com" className="hover:text-white transition-colors">truthintech.1@gmail.com</a>
               </li>
               <li className="flex items-center gap-2">
                 <Linkedin className="h-4 w-4 text-blue-400" />

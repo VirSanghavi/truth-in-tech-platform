@@ -12,6 +12,7 @@ import ungaImage from "@/assets/unga-summit.jpg";
 import lpWhiteFlyer from "@/assets/lp-white.png";
 import founderProfile from "@/assets/founder-headshot.png";
 import sdsnLogo from "@/assets/sdsn-logo.png";
+import nextGenLogo from "@/assets/nextgen-zimbabwe-logo.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
@@ -206,6 +207,7 @@ export default function HomePage() {
                     {[1, 2].map((group) => (
                       <div key={group} className="flex gap-16 md:gap-20 items-center shrink-0 pr-16 md:pr-20">
                         <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
+                        <img src={nextGenLogo} alt="NextGen Zimbabwe" className="h-14 md:h-16 w-auto brightness-110 object-contain hover:scale-105 transition-transform" />
                         <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
                         <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
                         <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
@@ -318,7 +320,7 @@ export default function HomePage() {
 
                 <div className="flex gap-4">
                   <Button variant="outline" className="h-12 border-white/20 text-white hover:bg-white hover:text-black rounded-lg px-8 transition-colors" asChild>
-                    <a href="mailto:blnguyen2918@gmail.com">Contact Long</a>
+                    <a href="mailto:truthintech.1@gmail.com">Contact Founder</a>
                   </Button>
                   <Button variant="ghost" className="h-12 text-muted-foreground hover:text-white rounded-lg px-8" asChild>
                     <a href="https://www.linkedin.com/in/long-nguyen4/" target="_blank" rel="noopener noreferrer">
@@ -462,7 +464,7 @@ export default function HomePage() {
               Join the movement for transparent, ethical, and human-centric technology governance.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <a href="mailto:blnguyen2918@gmail.com" className="inline-flex items-center justify-center h-16 px-12 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+              <a href="mailto:truthintech.1@gmail.com" className="inline-flex items-center justify-center h-16 px-12 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.3)]">
                 Get in Touch
               </a>
             </div>
