@@ -91,9 +91,15 @@ const activeLocations: Record<string, { type: string; typeName: string; details:
   },
   zw: {
     type: "chapter",
-    typeName: "Youth Chapters & Tech Audits",
+    typeName: "Youth Chapters & Robotics Partnerships",
     colorClass: "text-pink-400",
-    details: "Local youth-led chapters performing algorithmic auditing workshops and advocating for digital access and transparency."
+    details: "Collaborating with NextGen Labs and their robotics tech camp in Zimbabwe to advance digital literacy and youth tech participation."
+  },
+  jm: {
+    type: "education",
+    typeName: "EthicaAI Fellowship & Caribbean Outreach",
+    colorClass: "text-purple-400",
+    details: "Partnering with the EthicaAI fellowship to bring AI ethics education and tech governance to Jamaica and the Caribbean."
   }
 };
 
@@ -166,8 +172,26 @@ const InteractiveMap = () => {
     
     if (code === "world-map" || code.startsWith("layer") || code === "grid") return;
 
-    const name = countryNames[code] || code.toUpperCase();
-    const activeLoc = activeLocations[code];
+    let name = countryNames[code] || code.toUpperCase();
+    let activeLoc = activeLocations[code] || (
+      ["gb", "de", "nl", "it", "es", "ch", "at", "se", "no", "dk", "ie", "pt", "pl"].includes(code)
+        ? {
+            type: "policy",
+            typeName: "International Partnerships & Policy Forums",
+            colorClass: "text-amber-400",
+            details: "Europe Hub & PM4TheWorld network partnership. Advancing youth-led AI governance and presenting at international forums like the UNESCO Learning Planet summit."
+          }
+        : undefined
+    );
+
+    // France specific check: only show active details for the mainland path, not the colonies/islands
+    if (code === "fr") {
+      const isMainland = target.classList.contains("mainland") || target.getAttribute("class") === "mainland";
+      if (!isMainland) {
+        activeLoc = undefined;
+        name = "French Territory";
+      }
+    }
 
     setHoveredCountry({
       code,
@@ -195,7 +219,7 @@ const InteractiveMap = () => {
   };
 
   return (
-    <div className="relative w-full bg-black/30 rounded-2xl overflow-hidden p-2 md:p-4 border border-white/5 flex flex-col items-center">
+    <div className="relative w-full bg-slate-900/40 rounded-2xl overflow-hidden p-2 md:p-4 border border-white/10 flex flex-col items-center">
       <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
       <style dangerouslySetInnerHTML={{__html: `
@@ -205,61 +229,100 @@ const InteractiveMap = () => {
           max-height: 480px !important;
         }
         #world-map path, #world-map g {
-          fill: rgba(255, 255, 255, 0.03);
-          stroke: rgba(255, 255, 255, 0.12);
+          fill: rgba(255, 255, 255, 0.1);
+          stroke: rgba(96, 165, 250, 0.35);
           stroke-width: 0.8px;
           transition: fill 0.2s, stroke 0.2s, filter 0.2s;
         }
         #world-map path:hover, #world-map g:hover {
-          fill: rgba(255, 255, 255, 0.15) !important;
-          stroke: rgba(255, 255, 255, 0.4) !important;
+          fill: rgba(96, 165, 250, 0.2) !important;
+          stroke: rgba(96, 165, 250, 0.6) !important;
           cursor: pointer;
         }
 
-        /* Highlight Active Countries */
+        /* Highlight Active Countries with Glows */
         #world-map #us, #world-map #us path {
-          fill: rgba(59, 130, 246, 0.2) !important;
-          stroke: rgba(59, 130, 246, 0.6) !important;
+          fill: rgba(59, 130, 246, 0.25) !important;
+          stroke: rgba(59, 130, 246, 0.8) !important;
         }
         #world-map #in, #world-map #in path {
-          fill: rgba(16, 185, 129, 0.2) !important;
-          stroke: rgba(16, 185, 129, 0.6) !important;
+          fill: rgba(16, 185, 129, 0.25) !important;
+          stroke: rgba(16, 185, 129, 0.8) !important;
         }
-        #world-map #fr, #world-map #fr path,
-        #world-map #be, #world-map #be path {
-          fill: rgba(245, 158, 11, 0.2) !important;
-          stroke: rgba(245, 158, 11, 0.6) !important;
+        
+        /* Highlight Europe (Mainland France, Belgium, Germany, UK, etc.) */
+        #world-map #fr .mainland,
+        #world-map #be,
+        #world-map #de,
+        #world-map #gb, #world-map #gb path,
+        #world-map #it,
+        #world-map #es,
+        #world-map #nl,
+        #world-map #ch,
+        #world-map #at,
+        #world-map #se, #world-map #se path,
+        #world-map #no, #world-map #no path,
+        #world-map #dk,
+        #world-map #ie,
+        #world-map #pt,
+        #world-map #pl {
+          fill: rgba(245, 158, 11, 0.25) !important;
+          stroke: rgba(245, 158, 11, 0.8) !important;
         }
+        
         #world-map #ke, #world-map #ke path {
-          fill: rgba(139, 92, 246, 0.2) !important;
-          stroke: rgba(139, 92, 246, 0.6) !important;
+          fill: rgba(139, 92, 246, 0.25) !important;
+          stroke: rgba(139, 92, 246, 0.8) !important;
         }
         #world-map #zw, #world-map #zw path {
-          fill: rgba(236, 72, 153, 0.2) !important;
-          stroke: rgba(236, 72, 153, 0.6) !important;
+          fill: rgba(236, 72, 153, 0.25) !important;
+          stroke: rgba(236, 72, 153, 0.8) !important;
+        }
+        #world-map #jm, #world-map #jm path {
+          fill: rgba(139, 92, 246, 0.25) !important;
+          stroke: rgba(139, 92, 246, 0.8) !important;
         }
 
         /* Active hover effects */
         #world-map #us:hover, #world-map #us path:hover {
-          fill: rgba(59, 130, 246, 0.45) !important;
-          filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+          fill: rgba(59, 130, 246, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.5));
         }
         #world-map #in:hover, #world-map #in path:hover {
-          fill: rgba(16, 185, 129, 0.45) !important;
-          filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4));
+          fill: rgba(16, 185, 129, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5));
         }
-        #world-map #fr:hover, #world-map #fr path:hover,
-        #world-map #be:hover, #world-map #be path:hover {
-          fill: rgba(245, 158, 11, 0.45) !important;
-          filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.4));
+        
+        #world-map #fr .mainland:hover,
+        #world-map #be:hover,
+        #world-map #de:hover,
+        #world-map #gb:hover, #world-map #gb path:hover,
+        #world-map #it:hover,
+        #world-map #es:hover,
+        #world-map #nl:hover,
+        #world-map #ch:hover,
+        #world-map #at:hover,
+        #world-map #se:hover, #world-map #se path:hover,
+        #world-map #no:hover, #world-map #no path:hover,
+        #world-map #dk:hover,
+        #world-map #ie:hover,
+        #world-map #pt:hover,
+        #world-map #pl:hover {
+          fill: rgba(245, 158, 11, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
         }
+        
         #world-map #ke:hover, #world-map #ke path:hover {
-          fill: rgba(139, 92, 246, 0.45) !important;
-          filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.4));
+          fill: rgba(139, 92, 246, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.5));
         }
         #world-map #zw:hover, #world-map #zw path:hover {
-          fill: rgba(236, 72, 153, 0.45) !important;
-          filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.4));
+          fill: rgba(236, 72, 153, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.5));
+        }
+        #world-map #jm:hover, #world-map #jm path:hover {
+          fill: rgba(139, 92, 246, 0.5) !important;
+          filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.5));
         }
       `}} />
 
@@ -469,13 +532,13 @@ export default function AboutPage() {
                 <RevealSection animation="right" delay={250} className="h-full">
                   <div className="border border-white/5 bg-white/5 backdrop-blur-sm rounded-2xl p-6 hover:border-amber-500/20 transition-colors h-full flex flex-col justify-between">
                     <div>
-                      <div className="text-4xl font-extrabold text-white mb-2 font-mono">
-                        GROWING
+                      <div className="text-4xl font-extrabold text-white mb-2 font-mono flex items-baseline gap-0.5">
+                        <AnimatedCounter value={20} />+
                       </div>
-                      <div className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-3">INTERNATIONAL NETWORK</div>
+                      <div className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-3">COUNTRIES ESTABLISHED</div>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed font-light mt-auto">
-                      Youth-led chapters and initiatives developing across the United States, India, Europe, Kenya, and Zimbabwe.
+                      Youth-led chapters, fellowship cohorts, and educational initiatives spanning 20+ countries including the United States, India, Europe, Kenya, Zimbabwe, and Jamaica.
                     </p>
                   </div>
                 </RevealSection>
