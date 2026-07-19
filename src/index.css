@@ -18,8 +18,8 @@
     --popover: 222 47% 6%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 160 80% 16%;
-    /* Darker luxury emerald for optimal contrast and readability */
+    --primary: 160 84% 30%;
+    /* #059669 - Emerald 600 (Darker for better contrast/professionalism) */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217 33% 17%;
