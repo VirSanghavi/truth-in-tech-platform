@@ -10,6 +10,7 @@ const navigation = [
   { name: "Action", href: "/action" },
   { name: "Events", href: "/events" },
   { name: "About", href: "/about" },
+  { name: "Curriculum Dev", href: "/curriculum" },
 ];
 
 export function Header() {
