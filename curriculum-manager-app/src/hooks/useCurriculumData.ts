@@ -18,14 +18,48 @@ export function useCurriculumData() {
       const storedPrograms = localStorage.getItem(STORAGE_KEY_PROGRAMS);
 
       if (storedCurricula) {
-        setCurricula(JSON.parse(storedCurricula));
+        try {
+          const parsed = JSON.parse(storedCurricula);
+          // If stored curriculum is empty, or is an old version, or is demo content, reset to the new official version
+          const needsReset = Array.isArray(parsed) && 
+            (parsed.length === 0 || 
+             !parsed[0].version || 
+             parsed[0].version !== DEMO_CURRICULA[0].version ||
+             parsed[0].version.includes('demo'));
+          
+          if (needsReset) {
+            setCurricula(DEMO_CURRICULA);
+            localStorage.setItem(STORAGE_KEY_CURRICULA, JSON.stringify(DEMO_CURRICULA));
+          } else {
+            setCurricula(parsed);
+          }
+        } catch {
+          setCurricula(DEMO_CURRICULA);
+          localStorage.setItem(STORAGE_KEY_CURRICULA, JSON.stringify(DEMO_CURRICULA));
+        }
       } else {
         setCurricula(DEMO_CURRICULA);
         localStorage.setItem(STORAGE_KEY_CURRICULA, JSON.stringify(DEMO_CURRICULA));
       }
 
       if (storedPrograms) {
-        setPrograms(JSON.parse(storedPrograms));
+        try {
+          const parsed = JSON.parse(storedPrograms);
+          const needsReset = Array.isArray(parsed) && 
+            (parsed.length === 0 || 
+             parsed[0].name.includes('DEMO') || 
+             !parsed.some(p => p.id === DEMO_PROGRAMS[0].id));
+          
+          if (needsReset) {
+            setPrograms(DEMO_PROGRAMS);
+            localStorage.setItem(STORAGE_KEY_PROGRAMS, JSON.stringify(DEMO_PROGRAMS));
+          } else {
+            setPrograms(parsed);
+          }
+        } catch {
+          setPrograms(DEMO_PROGRAMS);
+          localStorage.setItem(STORAGE_KEY_PROGRAMS, JSON.stringify(DEMO_PROGRAMS));
+        }
       } else {
         setPrograms(DEMO_PROGRAMS);
         localStorage.setItem(STORAGE_KEY_PROGRAMS, JSON.stringify(DEMO_PROGRAMS));

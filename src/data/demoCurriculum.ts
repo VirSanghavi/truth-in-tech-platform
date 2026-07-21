@@ -12,275 +12,274 @@ export const DEMO_CURRICULA: Curriculum[] = [
   {
     id: 'c-1',
     programId: 'p-1',
-    name: 'AI Ethics, Safety, and Democratic Governance (DEMO)',
-    description: 'A comprehensive curriculum designed to educate students and future facilitators on the mechanics of artificial intelligence, algorithmic bias, generative misinformation, privacy, and systemic policy solutions.',
+    name: 'TruthInTech: Artificial Intelligence, Society, and Democratic Governance',
+    description: 'A comprehensive curriculum preparing students to understand the underlying mechanics of artificial intelligence, evaluate algorithmic systems, analyze societal impacts, and participate actively in democratic technology governance.',
     targetAudience: 'High school',
-    version: '2.0.0-demo',
+    version: '1.0.0-official',
     status: 'approved',
-    tags: ['AI Ethics', 'AI Governance', 'Policy', 'Digital Literacy', 'Public Interest Tech'],
-    internalNotes: 'This is demonstration content structured around our rigorous curriculum mapping system. TruthInTech administrators can replace or modify this content as needed before exporting.',
+    tags: ['AI Literacy', 'AI Governance', 'Ethics', 'Civic Action', 'TRANSPARENT Framework'],
+    internalNotes: 'Official flagship curriculum for TruthInTech international chapters. Built for global adaptability with local policy alignment. Quietly structured on the TRANSPARENT Framework and TruthInTech AI Action Plan.',
     units: [
       {
         id: 'u-1',
         curriculumId: 'c-1',
-        title: 'Unit 1: Foundations of Artificial Intelligence',
-        description: 'Demystifying what artificial intelligence actually is, how it has evolved, and the basic principles of how machines learn from data.',
+        title: 'Unit 1: Foundational AI Literacy',
+        description: 'Demystifying artificial intelligence, tracing the historical transition from rule-based symbolic logic to modern statistical machine learning, and understanding the core mechanics of data-driven systems. Culminates in a Fact-Check Investigation & Technical Briefing (Action Plan Steps 1-7) where students research, verify, and write a technical report debunking commercial AI claims.',
         order: 1,
         lessons: [
           {
             id: 'l-1',
             unitId: 'u-1',
-            title: 'What Artificial Intelligence Is',
+            title: 'Demystifying Artificial Intelligence',
             order: 1,
             version: '1.0.0',
             status: 'approved',
-            tags: ['Foundations', 'History', 'ML vs AI'],
+            internalNotes: 'Introduces the core distinction between Narrow AI and General AI, and rules-based vs statistical AI. Crucial for establishing a vocabulary of realism.',
+            revisionHistory: [
+              {
+                id: 'rev-l1-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Foundations', 'History', 'Narrow vs AGI', 'Turing Test'],
+            competencies: ['Understanding AI systems', 'Communicating about technology responsibly'],
+            learningObjectives: {
+              knowledge: [
+                'Understand the difference between Artificial Narrow Intelligence (ANI) and Artificial General Intelligence (AGI).',
+                'Explain the historical shift from rule-based symbolic AI (GOFAI) to modern statistical machine learning.'
+              ],
+              skills: [
+                'Deconstruct marketing claims about "sentient" AI by identifying underlying technical components.',
+                'Categorize active technologies as rules-based, narrow machine learning, or fiction.'
+              ],
+              judgment: [
+                'Evaluate whether passing the Turing Test represents true semantic comprehension or syntactic pattern matching.',
+                'Assess how naming statistical engines "intelligence" impacts human agency and public perception.'
+              ],
+              application: [
+                'Examine a standard smartphone autocomplete interface and write a short explanation of how narrow statistical correlations predict the next word.'
+              ],
+              reflection: [
+                'Reflect on how your own interactions with algorithms change when you view them as mathematical engines rather than conscious entities.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Beginner',
             format: 'Lecture',
             estimatedDuration: '60 minutes',
-            requiredPriorKnowledge: 'Basic literacy and comfort using web browsers and computational tools. No programming background required.',
-            
-            // Program mapping
-            competencies: [
-              'Understanding AI systems',
-              'Communicating about technology responsibly'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Understand the definition of Artificial Narrow Intelligence (ANI) vs. AGI.',
-                'Understand the shift from symbolic rules (GOFAI) to statistical learning.'
-              ],
-              skills: [
-                'Classify modern applications as narrow AI, rule-based systems, or science fiction.',
-                'Identify AI components in daily software products.'
-              ],
-              judgment: [
-                "Deconstruct marketing claims about 'sentient' or 'conscious' AI systems.",
-                'Evaluate whether passing the Turing Test implies true comprehension.'
-              ],
-              application: [
-                'Examine a standard smartphone autocomplete utility and explain how its narrow statistical correlations generate predictions.'
-              ],
-              reflection: [
-                "Consider how human agency is affected when we refer to statistical pattern matching as 'machine intelligence'."
-              ]
-            },
-
-            keyConcepts: [
-              'Artificial Narrow Intelligence (ANI)',
-              'Artificial General Intelligence (AGI)',
-              'Heuristics vs. Machine Learning',
-              'The Turing Test'
-            ],
+            requiredPriorKnowledge: 'Basic digital literacy. No computer science or programming background required.',
+            keyConcepts: ['Artificial Narrow Intelligence', 'Artificial General Intelligence', 'Symbolic AI vs. Machine Learning', 'The Turing Test'],
             essentialQuestions: [
               'What does it mean for a machine to be "intelligent"?',
-              'Why is it important to distinguish between marketing hype and actual AI technical capabilities?'
+              'Why is it critical to distinguish between marketing claims and actual technical capabilities in artificial intelligence?'
             ],
             vocabulary: [
-              { word: 'Artificial Intelligence', definition: 'The simulation of human intelligence processes by machines, especially computer systems.' },
-              { word: 'Narrow AI', definition: 'AI systems designed and trained for a particular task, such as translation or playing chess, without general cognitive abilities.' },
-              { word: 'Symbolic AI', definition: 'An early approach to AI based on high-level human-readable representations of problems, logic, and search (rule-based).' }
+              { word: 'Artificial Intelligence', definition: 'The simulation of human intelligence processes by computer systems.' },
+              { word: 'Narrow AI', definition: 'AI systems built and trained to perform a single, specific task (e.g., language translation, playing chess).' },
+              { word: 'AGI', definition: 'A hypothetical AI system capable of performing any intellectual task a human can, possessing self-awareness and general adaptability (does not exist today).' },
+              { word: 'Symbolic AI', definition: 'An early rules-based approach to AI using logical statements and human-defined IF-THEN instructions.' }
             ],
-            instructionalExplanation: `### Introduction to AI Core Concepts\n\nArtificial Intelligence (AI) is often spoken of as a single, uniform technology, but it is actually an umbrella term for a diverse suite of methods and technologies. At its core, AI refers to machines performing tasks that would historically require human cognitive capabilities, such as recognizing speech, identifying objects, or making complex predictions.\n\n#### The Two Main Categories of AI\n1. **Artificial Narrow Intelligence (ANI)**: These are systems built to perform specific, well-defined tasks. A modern grammar checker, self-driving lane-assist, or facial recognition system is narrow. It cannot write a physics paper if it was trained on face images.\n2. **Artificial General Intelligence (AGI)**: This represents a theoretical system that can perform any intellectual task a human can, possessing self-awareness, common sense, and general adaptability. **AGI does not exist today**, despite promotional claims by technology companies.\n\n#### Symbolic AI vs. Machine Learning\nIn the 20th century, AI was dominated by **Symbolic AI** (also called Good Old-Fashioned AI or GOFAI). Engineers wrote explicit "if-then" rules to instruct systems. If a user inputs "hello," then output "hi." Today, AI has shifted to **Machine Learning**, where we feed algorithms large datasets, and the machine identifies statistical patterns rather than following hardcoded rules.`,
+            instructionalExplanation: `### Introduction to AI Core Concepts
+
+Artificial Intelligence (AI) is often spoken of as a single, uniform technology, but it is actually a diverse suite of computational methods. To evaluate AI's impact on society, we must understand how it actually works, stripping away marketing hype and media dramatization.
+
+#### The Two Core Categories of AI
+
+1. **Artificial Narrow Intelligence (ANI)**: Every AI system in operation today is Narrow. These are mathematical models trained to do one specific task. A facial recognition system cannot write a recipe; a chess computer cannot drive a vehicle.
+2. **Artificial General Intelligence (AGI)**: This refers to a theoretical machine with human-like general intelligence, self-awareness, and the capacity to adapt across fields. **AGI does not exist today**, despite tech industry marketing.
+
+#### Symbolic AI vs. Machine Learning
+
+In the early decades of AI (the 20th century), the dominant model was **Symbolic AI** (or "Good Old-Fashioned AI"). Human engineers wrote explicit "IF-THEN" rules for the machine. In contrast, modern AI relies on **Machine Learning**, where we feed a mathematical algorithm huge volumes of data, and the machine identifies statistical correlations on its own to predict outputs.`,
             discussionQuestions: [
-              'If a chatbot passes the Turing Test by convincing you it is human, does it actually understand what it is saying?',
-              'Why do media outlets and marketing campaigns often frame Narrow AI as if it were AGI?'
+              'If a chatbot convinces you that it is human during a conversation, does that mean it has feelings or understands what it is saying?',
+              'Why do tech firms and news outlets frequently describe Narrow AI using words associated with human consciousness (e.g., "thinking", "deciding", "feeling")?'
             ],
             interactiveActivities: [
               {
                 title: 'The AI Myth-Busters Sorting Game',
-                instructions: 'Divide the class into small groups. Present them with cards representing different technologies (e.g., self-driving cars, sentient robots from movies, chess computers, automatic spam filters). Have them classify each card as "Narrow AI," "Symbolic AI," or "AGI/Sci-Fi Fiction" and defend their decisions.',
-                duration: '15 minutes'
+                instructions: 'Divide students into small groups. Distribute technology cards representing different tools (e.g., self-driving lane assistance, Siri, sentient robots from sci-fi, email spam filters, deep blue). Students must classify each card as "Narrow AI", "Symbolic AI", or "AGI/Sci-Fi Fiction" and present their reasoning to the class.',
+                duration: '20 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'Deep Blue vs. Garry Kasparov (1997)',
-                description: 'In 1997, IBM\'s Deep Blue defeated world chess champion Garry Kasparov. Deep Blue did not "think" or understand chess; it used massive computing power to evaluate up to 200 million positions per second using heuristic rules written by human grandmasters.',
-                discussionPrompt: 'Does Deep Blue\'s victory demonstrate machine intelligence, or is it merely a triumph of human engineering and brute-force computation?'
+                description: 'In 1997, IBM\'s supercomputer Deep Blue defeated world chess champion Garry Kasparov. Deep Blue did not "think" or understand chess. It was a symbolic and brute-force computational machine running human-written evaluation heuristics, processing up to 200 million chess board states per second.',
+                discussionPrompt: 'Does Deep Blue\'s victory demonstrate machine intelligence, or is it a triumph of human engineering and brute-force computation?'
               }
             ],
             realWorldExamples: [
-              'Smartphone autocomplete suggestions predicting your next word based on previous typing behavior.',
-              'Streaming recommendation algorithms suggesting music based on listening patterns of similar users.'
+              'Smartphone keyboard predictive text calculating the mathematical probability of your next word based on previous letters.',
+              'Streaming services recommending videos based on the statistical overlap between your history and other users\' logs.'
             ],
             debatePrompts: [
-              'Should we restrict technology companies from advertising their software as "intelligent" if the software is strictly statistical machine learning?'
+              'Should technology companies be legally restricted from advertising statistical machine learning products as "intelligent" or "conscious"?'
             ],
             reflectionQuestions: [
-              'What AI system do you interact with most frequently in your daily life, and how would it change if it suddenly stopped working?'
+              'Identify the AI system you interact with most frequently in your daily life. How would your day-to-day routine change if that algorithm suddenly stopped working?'
             ],
             assessmentQuestions: [
               {
                 question: 'Which of the following is the best definition of Artificial Narrow Intelligence (ANI)?',
                 answers: [
-                  'A machine that has self-awareness and human-like emotions.',
                   'An AI system built and trained to perform a single, specific task.',
-                  'A computer program that operates entirely on human-defined if-then rules.',
-                  'A robot capable of physically navigating any human environment.'
+                  'A machine that possesses self-awareness, emotions, and general common sense.',
+                  'A computer program that runs strictly on hardcoded IF-THEN instructions.',
+                  'A robotic device designed to physically interact with human environments.'
                 ],
                 correctAnswer: 'An AI system built and trained to perform a single, specific task.',
-                rubric: 'Multiple choice question testing definition retention.'
+                rubric: 'Multiple choice question verifying target understanding of Narrow AI vs AGI.'
               }
             ],
-            instructorGuidance: 'Emphasize to students that contemporary AI does not possess feelings, consciousness, or true comprehension. Use terms like "statistical pattern matching" instead of "thinking" to anchor their understanding in realistic terms.',
+            instructorGuidance: 'Emphasize that contemporary AI systems have zero semantic understanding. They are probability engines that process syntactic structures. Use terms like "statistical pattern matching" instead of "thinking" to anchor student understanding in concrete reality.',
             commonMisconceptions: [
-              'Myth: AI systems understand the meaning of the content they produce. Fact: AI matches statistical correlations; it has no semantic understanding of words or images.'
+              'Myth: AI systems understand the meanings of the words they write. Fact: AI matches statistical correlations between word vectors; it has no concept of semantic meaning.'
             ],
-            accessibilityConsiderations: 'Provide alt-text descriptions for any diagrams. Allow oral representation for students with writing difficulties during the myth-busters activity.',
+            accessibilityConsiderations: 'Provide alt-text descriptions for technology cards. Allow oral representation for students with physical writing challenges during the sorting activity.',
             extensionActivities: [
-              'Have students research the history of the "AI Winter"—periods when AI research funding dried up due to overpromising and underdelivering—and write a short paragraph comparing those periods to today\'s AI boom.'
+              'Research the history of the "AI Winter"—periods when funding collapsed due to overhyped claims—and write a paragraph comparing past hype cycles to today\'s market.'
             ],
             materialsRequired: [
-              'Printed classification cards for the sorting activity',
-              'Projector for displaying slides',
-              'Whiteboard and markers'
+              'Technology cards for sorting game',
+              'Whiteboard markers',
+              'Projector (optional)'
             ],
             supportingResources: [
-              'TruthInTech Foundations Slide Deck (Deck-01)',
-              'Turing Test Demonstration Video link (video-turing)'
-            ],
-            internalNotes: 'Initial draft approved. This lesson sets up the distinction between symbolic rules and data-driven learning, which is critical for Lesson 2.',
-            revisionHistory: [
-              {
-                id: 'rev-1',
-                timestamp: '2026-07-10T10:00:00Z',
-                author: 'Jane Doe (Curriculum Director)',
-                changeDescription: 'Initial creation of Lesson 1 under the refactored structured objectives architecture.',
-                version: '1.0.0'
-              }
+              'TruthInTech Foundations Slide Deck (Deck-1)',
+              'Alan Turing\'s 1950 paper "Computing Machinery and Intelligence"'
             ]
           },
           {
             id: 'l-2',
             unitId: 'u-1',
-            title: 'How AI Systems Learn from Data',
+            title: 'How Algorithmic Systems Learn',
             order: 2,
             version: '1.0.0',
             status: 'approved',
-            tags: ['Foundations', 'Machine Learning', 'Data Science'],
+            internalNotes: 'Explains machine learning paradigms: supervised, unsupervised, and reinforcement learning, and neural network node logic. High substance, no math prereqs.',
+            revisionHistory: [
+              {
+                id: 'rev-l2-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Machine Learning', 'Data', 'Supervised Learning', 'Neural Networks'],
+            competencies: ['Understanding AI systems', 'Understanding privacy and data'],
+            learningObjectives: {
+              knowledge: [
+                'Explain the role of training data in machine learning systems.',
+                'Distinguish between supervised, unsupervised, and reinforcement learning paradigms.',
+                'Understand the conceptual structure of artificial neural networks (inputs, weights, thresholds, outputs).'
+              ],
+              skills: [
+                'Map a conceptual layout of an artificial neural network and label its layers.',
+                'Identify where poor dataset representation leads to systematic model errors.'
+              ],
+              judgment: [
+                'Evaluate the ethics of harvesting public internet content without consent to train commercial models.',
+                'Assess whether the quality of training data is more critical than the mathematical structure of the algorithm.'
+              ],
+              application: [
+                'Analyze a simple training set for a classification algorithm and identify missing categories that could cause bias.'
+              ],
+              reflection: [
+                'Consider how your personal online contributions (photos, posts, searches) serve as the underlying materials that train commercial AI models.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Intermediate',
             format: 'Workshop',
             estimatedDuration: '75 minutes',
-            requiredPriorKnowledge: 'Lesson 1 (What Artificial Intelligence Is) or equivalent basic knowledge of narrow AI.',
-            
-            // Program mapping
-            competencies: [
-              'Understanding AI systems',
-              'Understanding privacy and data'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Explain the role of data in training machine learning models.',
-                'Compare supervised, unsupervised, and reinforcement learning.'
-              ],
-              skills: [
-                'Build a visual flow diagram of neural network layers (inputs, weights, node computations, outputs).',
-                'Differentiate between labeled and unlabeled datasets.'
-              ],
-              judgment: [
-                'Analyze the limitations of training data and identify where poor data representation results in model failure.'
-              ],
-              application: [
-                'Simulate the training loops of a simple classifier using manual node calculations (weight adjustments).'
-              ],
-              reflection: [
-                'Reflect on the ownership of public media and creative works when collected without explicit consent for AI model training.'
-              ]
-            },
-
-            keyConcepts: [
-              'Training Data',
-              'Supervised Learning',
-              'Unsupervised Learning',
-              'Neural Networks',
-              'Feature Extraction'
-            ],
+            requiredPriorKnowledge: 'Lesson 1 (Demystifying AI) or equivalent foundation.',
+            keyConcepts: ['Training Data', 'Supervised Learning', 'Unsupervised Learning', 'Neural Networks', 'Backpropagation'],
             essentialQuestions: [
-              'How does an algorithm learn from examples rather than instructions?',
-              'What happens to an AI system if the training data is low-quality or incomplete?'
+              'How does an algorithm learn from examples rather than human instructions?',
+              'What happens to a machine learning model when the data it is trained on is biased, incomplete, or inaccurate?'
             ],
             vocabulary: [
-              { word: 'Training Data', definition: 'The initial dataset used to train a machine learning algorithm, allowing it to learn patterns and make predictions.' },
-              { word: 'Supervised Learning', definition: 'A type of machine learning where the model is trained on labeled data (input-output pairs).' },
-              { word: 'Unsupervised Learning', definition: 'A type of machine learning where the algorithm searches for patterns in data that does not have pre-existing labels.' },
-              { word: 'Neural Network', definition: 'A computational model inspired by the structure of biological brains, consisting of interconnected nodes (neurons) in layers.' }
+              { word: 'Training Data', definition: 'The dataset used to train a machine learning model, helping it identify patterns and formulate rules.' },
+              { word: 'Supervised Learning', definition: 'A machine learning paradigm where the algorithm is trained on labeled input-output pairs.' },
+              { word: 'Unsupervised Learning', definition: 'A paradigm where the algorithm finds patterns and groupings in unlabeled data on its own.' },
+              { word: 'Neural Network', definition: 'A mathematical model inspired by the brain\'s network of neurons, using interconnected nodes to process information.' }
             ],
-            instructionalExplanation: `### The Mechanics of Data-Driven Learning\n\nIn classical computer science, programs take in input data and rules, producing output. In **Machine Learning (ML)**, we feed input data and desired outputs (labels) into the machine, which then outputs the *rules* or patterns that map one to the other.\n\n#### The Three Primary Paradigms of Machine Learning\n\n1. **Supervised Learning**: The algorithm is given "labeled" training data. For example, to train a spam filter, we give it 10,000 emails labeled "Spam" and 10,000 emails labeled "Not Spam." The model learns which keywords and patterns correlate with spam.\n2. **Unsupervised Learning**: The algorithm is given unlabeled data and tasked with finding structures on its own. For example, clustering customers into market segments based on purchasing history without predefined category labels.\n3. **Reinforcement Learning**: An agent learns by interacting with an environment, receiving "rewards" for correct actions and "penalties" for mistakes (e.g., teaching an AI to play a video game through trial and error).\n\n#### What is a Neural Network?\nDeep learning uses artificial neural networks. When an image of a cat is inputted, it is converted into pixel values (numbers). These numbers pass through layers of virtual neurons. Each neuron performs a mathematical operation, passing its result to the next layer. The final layer outputs a probability (e.g., "95% probability this is a cat"). If the network is wrong, it adjusts the mathematical weights of its connections via backpropagation until it improves.`,
+            instructionalExplanation: `### The Mechanics of Data-Driven Learning
+
+In traditional programming, humans provide inputs and rules, and the computer computes the output. In **Machine Learning (ML)**, we feed the computer input data and desired outputs (labels). The computer identifies statistical patterns and outputs the *rules* (a mathematical model) that map inputs to outputs.
+
+#### The Three Core ML Paradigms
+
+1. **Supervised Learning**: The algorithm learns from labeled examples. If training a model to detect spam, we feed it 10,000 emails labeled "spam" and 10,000 labeled "not spam." The model adjusts weights based on word correlations to predict label probabilities.
+2. **Unsupervised Learning**: The algorithm processes unlabeled data to discover hidden clusters or patterns. For example, grouping retail shoppers by purchasing history without predefined demographic categories.
+3. **Reinforcement Learning**: An agent interacts with an environment, learning to make decisions through a system of mathematical "rewards" for success and "penalties" for failures (e.g., self-correcting chess bots).
+
+#### Neural Networks & Optimization
+
+Deep learning utilizes layered artificial neural networks. When an input (like an image) is fed in, it is converted into numerical values. These values pass through interconnected nodes (neurons) in layers. Each connection has a mathematical weight. The final layer outputs a prediction (e.g., "Cat: 92%"). If the prediction is wrong, the algorithm adjusts the weights backward through the network—a process called **backpropagation**—until accuracy improves.`,
             discussionQuestions: [
-              'If you train an AI model to detect skin cancer using images that only include light-skinned patients, how will it perform on dark-skinned patients?',
-              'Is a machine learning model capable of generating original thought, or is it always limited by its training data?'
+              'If a medical diagnostic AI is trained only on clinical data from hospital patients in wealthy cities, how might it perform when used in rural clinics?',
+              'Do machine learning systems create "new" knowledge, or are they mathematically bounded by the parameters of their training sets?'
             ],
             interactiveActivities: [
               {
-                title: 'Paper Neuron Simulation',
-                instructions: 'Assign students to represent individual neurons in a simple 3-layer neural network. Hand inputs (slips of paper with numbers) to the input layer. Have them perform a basic addition/multiplication rule and pass the output to the next layer. The final layer checks the output against a target answer and tells the network to "adjust weights" (rules) up or down.',
-                duration: '25 minutes'
+                title: 'The Paper Neuron Simulation',
+                instructions: 'Assign students to act as nodes in a 3-layer neural network. Hand input numbers (slips of paper) to the input layer. Students perform basic arithmetic (e.g., multiplying input by their node\'s "weight" card) and pass the result. Compare the final output to a target number and have the class "backpropagate" by adjusting their weight cards up or down to correct the network\'s error.',
+                duration: '30 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'Google Quick, Draw!',
-                description: 'Google developed an online game where players are prompted to draw an object (e.g., a bicycle) and an AI tries to guess the drawing in under 20 seconds. The model is trained on millions of drawings contributed by users globally, learning the common shapes that represent a bicycle.',
-                discussionPrompt: 'How does cultural background affect how people draw objects, and how might that influence what the AI recognizes?'
+                description: 'Google developed an online game where players draw an object and an AI attempts to recognize it in under 20 seconds. The model is trained on over 50 million drawings contributed by global users, learning the common shapes that correlate with concepts like "bicycle" or "cloud."',
+                discussionPrompt: 'How might cultural differences in how people draw objects affect what shapes the AI learns to recognize?'
               }
             ],
             realWorldExamples: [
-              'Medical AI models trained on chest X-rays to detect pneumonia.',
-              'Credit card fraud detection systems identifying unusual transaction patterns.'
+              'An agricultural AI model trained on thousands of crop images to recognize leaf blight vs healthy leaves.',
+              'Credit card fraud engines analyzing transaction history to flag purchases that deviate from a user\'s normal pattern.'
             ],
             debatePrompts: [
-              'Should tech platforms be legally required to compensate creators when they use public art, writings, or social media posts as training data?'
+              'Should AI developers be legally required to compensate creators when they scrape public art or writings to train commercial models?'
             ],
             reflectionQuestions: [
-              'Think about a skill you learned recently. Did you learn it through supervised guidance (like a teacher), unsupervised discovery (figuring it out), or reinforcement (trial and error)? How does that compare to AI training?'
+              'Think about a physical skill you learned recently. Did you learn it through supervised guidance, unsupervised trial and error, or reinforcement feedback? How does that compare to machine learning?'
             ],
             assessmentQuestions: [
               {
-                question: 'What is the main difference between Supervised and Unsupervised Learning?',
+                question: 'What is the primary difference between Supervised and Unsupervised learning?',
                 answers: [
-                  'Supervised learning requires human oversight during execution; unsupervised does not.',
-                  'Supervised learning uses labeled training data; unsupervised learning finds patterns in unlabeled data.',
-                  'Supervised learning is only used for robotics; unsupervised is used for text prediction.',
-                  'Supervised learning is rule-based; unsupervised learning is statistical.'
+                  'Supervised learning uses labeled training datasets; unsupervised learning finds patterns in unlabeled data.',
+                  'Supervised learning requires constant human intervention during execution; unsupervised does not.',
+                  'Supervised learning is rule-based symbolic AI; unsupervised is statistical machine learning.',
+                  'Supervised learning is only used for images; unsupervised is only used for text.'
                 ],
-                correctAnswer: 'Supervised learning uses labeled training data; unsupervised learning finds patterns in unlabeled data.',
-                rubric: 'Ensures understanding of the core distinction between the two primary learning paradigms.'
+                correctAnswer: 'Supervised learning uses labeled training datasets; unsupervised learning finds patterns in unlabeled data.',
+                rubric: 'Multiple choice testing comprehension of ML paradigms.'
               }
             ],
-            instructorGuidance: 'Avoid getting bogged down in complex mathematics. Focus on the concept that data acts as the "textbook" for the machine, and the model is only as good as the textbook it is given.',
+            instructorGuidance: 'Keep mathematics conceptual. Focus on the core concept: data acts as the "textbook" for the machine, and a model is fundamentally restricted by what is present in its data source.',
             commonMisconceptions: [
-              'Myth: Neural networks work exactly like the human brain. Fact: Neural networks are simplified mathematical approximations; they lack biological complexity, biological feedback loops, and organic understanding.'
+              'Myth: Artificial neural networks work exactly like the biological human brain. Fact: Neural networks are simplified mathematical approximations; they lack organic feedback loops, biological complexity, and actual conscious comprehension.'
             ],
-            accessibilityConsiderations: 'For the paper neuron simulation, ensure math equations are simple (single-digit addition) and provide physical print-outs in large font sizes.',
+            accessibilityConsiderations: 'Keep node calculations to single-digit additions for the Paper Neuron simulation. Provide printed worksheets in large font.',
             extensionActivities: [
-              'Students can play with Google\'s Teachable Machine (a free online tool) to train their own image classifier using their webcam, observing how changing the training data changes the model\'s predictions.'
+              'Students use Google\'s Teachable Machine (a free browser utility) to train a custom image classifier using their webcam, observing how changing data examples alters classification results.'
             ],
             materialsRequired: [
-              'Pre-written math instruction cards for the "Paper Neuron" activity',
-              'Webcam-enabled computer (optional, for Teachable Machine demo)'
+              'Laminated weight and math cards for Paper Neuron activity',
+              'Webcam-enabled device (optional, for Teachable Machine demonstration)'
             ],
             supportingResources: [
-              'Paper Neuron math worksheets (Printout-ML1)',
-              'Google Teachable Machine online app guide (Web-Teachable)'
-            ],
-            internalNotes: 'High-quality foundation. Feeds directly into Unit 2 on Algorithmic Bias.',
-            revisionHistory: [
-              {
-                id: 'rev-2',
-                timestamp: '2026-07-11T14:30:00Z',
-                author: 'Jane Doe (Curriculum Director)',
-                changeDescription: 'Added Quick Draw case study and Teachable Machine extension activity.',
-                version: '1.0.0'
-              }
+              'Paper Neuron Instruction Sheet (PDF)',
+              'Google Teachable Machine online portal link'
             ]
           }
         ]
@@ -288,264 +287,269 @@ export const DEMO_CURRICULA: Curriculum[] = [
       {
         id: 'u-2',
         curriculumId: 'c-1',
-        title: 'Unit 2: Algorithmic Ethics and Social Impact',
-        description: 'Examining the ethical dimensions of AI systems, how human biases slip into algorithms, and the societal consequences of automated decisions.',
+        title: 'Unit 2: Understanding Algorithmic Systems',
+        description: 'Examining how human values and historical inequalities are codified into algorithms, and understanding the structural challenges of transparency and accountability in automated decision systems. Culminates in a School AI Audit & Algorithmic Impact Assessment (Action Plan Steps 1-7) where students evaluate local software systems for proxy indicators and bias risks.',
         order: 2,
         lessons: [
           {
             id: 'l-3',
             unitId: 'u-2',
-            title: 'Bias and Fairness',
+            title: 'Algorithmic Bias, Harms, and Fairness',
             order: 1,
             version: '1.0.0',
-            status: 'under review',
-            tags: ['Ethics', 'Bias', 'Social Justice'],
+            status: 'approved',
+            internalNotes: 'Addresses historical, representation, and measurement biases. Distinguishes allocative and representational harms.',
+            revisionHistory: [
+              {
+                id: 'rev-l3-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Ethics', 'Algorithmic Bias', 'Social Justice', 'Fairness'],
+            competencies: ['Recognizing bias and limitations', 'Reasoning about ethical tradeoffs'],
+            learningObjectives: {
+              knowledge: [
+                'Define algorithmic bias and outline its three primary sources: historical, representation, and measurement bias.',
+                'Distinguish between allocative harms (unequal resource distribution) and representational harms (stereotypes and erasure).'
+              ],
+              skills: [
+                'Audit a decision-making rubric to locate hidden proxies (e.g., zip codes, vocabulary styles) that replicate demographic bias.',
+                'Compare different mathematical and societal definitions of fairness.'
+              ],
+              judgment: [
+                'Critique the argument that mathematical algorithms are objective or value-neutral.',
+                'Evaluate the trade-offs of deploying a statistically accurate model that disproportionately harms a marginalized community.'
+              ],
+              application: [
+                'Examine resume screening criteria, locate biased proxy elements, and rewrite them to focus on objective capabilities.'
+              ],
+              reflection: [
+                'Reflect on how systemic historical inequalities are scaled and reinforced when algorithms automate historical datasets.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Intermediate',
             format: 'Discussion',
             estimatedDuration: '90 minutes',
-            requiredPriorKnowledge: 'Lesson 2 (How AI Systems Learn from Data) is strongly recommended to understand training datasets.',
-            
-            // Program mapping
-            competencies: [
-              'Recognizing bias and limitations',
-              'Reasoning about ethical tradeoffs'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Define algorithmic bias and identify its major sources (historical, representation, measurement).',
-                'Understand the difference between allocative and representational harms.'
-              ],
-              skills: [
-                'Audit a simple decision rubric to locate systemic proxies (e.g. zip codes, gendered language) that reproduce bias.',
-                'Compare different mathematical and societal definitions of fairness.'
-              ],
-              judgment: [
-                "Evaluate the claim that algorithms are 'neutral' because they run on mathematical formulas.",
-                'Formulate arguments regarding whether a statistically accurate model is fair if it harms marginalized groups.'
-              ],
-              application: [
-                'Perform a simulated review of a resume filtering algorithm and modify its proxy criteria to reduce demographic bias.'
-              ],
-              reflection: [
-                'Reflect on how historical social inequalities are scaled and reinforced when algorithms automate past decisions.'
-              ]
-            },
-
-            keyConcepts: [
-              'Algorithmic Bias',
-              'Historical Bias',
-              'Representation Bias',
-              'Feedback Loops',
-              'Allocative vs. Representational Harm'
-            ],
+            requiredPriorKnowledge: 'Lesson 2 (How Algorithmic Systems Learn) is recommended to understand training data.',
+            keyConcepts: ['Algorithmic Bias', 'Historical Bias', 'Representation Bias', 'Measurement Bias', 'Allocative vs. Representational Harm', 'Proxy Variables'],
             essentialQuestions: [
-              'Can an algorithm be completely objective and value-free?',
-              'Who is responsible when an automated system makes a biased or discriminatory decision?'
+              'Can an algorithm ever be completely objective and value-free?',
+              'Who should be held accountable when an automated system makes a discriminatory decision?'
             ],
             vocabulary: [
-              { word: 'Algorithmic Bias', definition: 'Systematic and repeatable errors in a computer system that create unfair outcomes, such as privileging one group over another.' },
-              { word: 'Representation Bias', definition: 'Bias that occurs when the training population does not accurately represent the population that will interact with the deployed model.' },
-              { word: 'Feedback Loop', definition: 'A situation where the outputs of an algorithm feed back into the system as new inputs, reinforcing and exaggerating initial biases.' }
+              { word: 'Algorithmic Bias', definition: 'Systematic and repeatable errors in a computer system that create unfair outcomes, privileging one group over another.' },
+              { word: 'Allocative Harm', definition: 'Harm that occurs when an AI system distributes opportunities, resources, or benefits unequally (e.g., financial loans, employment, housing).' },
+              { word: 'Representational Harm', definition: 'Harm that occurs when an AI system reinforces cultural stereotypes, demeans, or diminishes specific groups (e.g., biased image searches).' },
+              { word: 'Proxy Variable', definition: 'An indirect measurement used to represent a hidden variable (e.g., using zip codes as a proxy for race or income).' }
             ],
-            instructionalExplanation: `### Understanding Algorithmic Bias\n\nA common myth is that because computers run on math, they are inherently objective and free from prejudice. However, because machine learning models are trained on historical data created by humans, they inevitably inherit and scale human biases.\n\n#### Sources of Algorithmic Bias\n1. **Historical Bias**: The training data reflects existing historical injustices. For example, if a company trains a hiring tool on its past 10 years of successful hiring decisions, and the company historically hired mostly men, the model will learn that masculine terms on resumes are indicators of success.\n2. **Representation Bias**: The dataset lacks representation of specific subgroups. Facial recognition models trained on 80% light-skinned male faces will perform significantly worse on dark-skinned female faces.\n3. **Measurement Bias**: When the features selected for measurement do not accurately represent the concept. For instance, using "arrest rates" as a proxy for "crime rates" in predictive policing models, when arrest rates reflect policing practices rather than actual criminal activity.\n\n#### Allocative vs. Representational Harm\n- **Allocative Harm**: The system distributes resources or opportunities unequally (e.g., denying credit, housing, or jobs).\n- **Representational Harm**: The system reinforces stereotypes or diminishes groups (e.g., search engines showing only white male faces when searching "doctor" or labeling Black faces as apes).`,
+            instructionalExplanation: `### Code as Culture: Understanding Algorithmic Bias
+
+A common myth is that computers are objective because they operate on mathematical formulas. However, because machine learning models are trained on historical data created by humans, they inevitably inherit, encode, and scale human prejudices and structural inequalities.
+
+#### The Three Core Sources of Bias
+
+1. **Historical Bias**: The training data reflects pre-existing systemic inequalities in society. If a bank trains a credit scoring engine on past loans, and banks historically denied loans to women, the AI will learn to view gender as an indicator of financial risk.
+2. **Representation Bias**: The dataset lacks sufficient examples of specific subgroups. Facial analysis models trained on 80% light-skinned male faces exhibit massive error rates when encountering dark-skinned female faces.
+3. **Measurement Bias**: When the features selected for measurement do not accurately represent the target concept. For example, using "arrest rates" as a proxy for "crime rates" in predictive policing models; arrest rates reflect policing patterns rather than actual criminal activity.
+
+#### Allocative vs. Representational Harms
+
+- **Allocative Harms** affect material resources. If an AI denies you a mortgage, a job interview, or medical triage, it is an allocative harm.
+- **Representational Harms** affect social standing and dignity. If an image generator defaults to only white males when prompted for "CEO," or mislabels images of Black people as animals, it is a representational harm.`,
             discussionQuestions: [
-              'If a predictive model is mathematically accurate according to the historical data, is it still "unfair" if it has a disproportionate impact on a marginalized community?',
-              'How can a diverse product development team prevent algorithmic bias?'
+              'If removing explicit demographic identifiers (like race or gender) from a dataset does not stop an AI from making biased choices, how is it finding that information?',
+              'How can a product development team prevent algorithmic bias during the design phase?'
             ],
             interactiveActivities: [
               {
-                title: 'Resume Filter Challenge',
-                instructions: 'Provide students with a set of 10 resumes for a software engineering job. Give them a secret sorting rule (e.g., subtract points for gap years, penalize resumes with words like "women\'s chess club" or specific zip codes). Have them run the resumes through the filter and analyze who was selected. Discuss how these proxies hide bias.',
-                duration: '30 minutes'
+                title: 'The Resume Filter Challenge',
+                instructions: 'Provide students with 10 mock resumes for a technology role. Instruct them to apply scoring guidelines (e.g., penalizing career gaps, rewarding specific elite universities, penalizing words like "women\'s athletics"). Students filter the candidates, analyze the demographic outcome, and identify how hidden proxies successfully replicated systemic bias.',
+                duration: '35 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'Amazon\'s Automated Recruitment Tool (2018)',
-                description: 'Amazon created an AI hiring tool that rated job applicants. By 2015, they realized the system was actively penalizing resumes containing the word "women\'s" (e.g., "women\'s debate club") and downgrading graduates of two all-women\'s colleges. The tool was eventually disbanded.',
-                discussionPrompt: 'Why was the tool unable to ignore gender even after engineers removed explicit gender labels from the data?'
+                description: 'Amazon engineers built an experimental AI hiring tool that rated job candidates. Because the model was trained on resumes submitted to the company over a 10-year period (mostly from male candidates), the AI taught itself to penalize resumes containing the word "women\'s" (e.g., "women\'s debate club president") and downgraded graduates of two all-women\'s colleges. Amazon eventually disbanded the project.',
+                discussionPrompt: 'Why was the algorithm unable to remain neutral even after engineers removed explicit gender labels from the training data?'
               }
             ],
             realWorldExamples: [
-              'Healthcare algorithms in the US predicting patient risk, which assigned lower risk scores to Black patients with the same health issues as white patients because the model measured health cost history (and Black patients had less access to healthcare spending).',
-              'Commercial facial analysis software exhibiting error rates up to 34% for darker-skinned women compared to less than 1% for lighter-skinned men.'
+              'A medical algorithm in the US designed to identify high-risk patients assigned lower risk scores to Black patients because it used "healthcare spending history" as a proxy for health needs, ignoring the systemic economic barriers that reduce Black patients\' healthcare spending.',
+              'Commercial facial recognition algorithms exhibiting up to 34% error rates for darker-skinned women compared to less than 1% for lighter-skinned men.'
             ],
             debatePrompts: [
-              'Should we ban the use of AI systems in high-stakes environments like criminal sentencing, hiring, and healthcare, even if developers claim their systems are more accurate than humans?'
+              'Should public agencies (e.g., police, courts, housing authorities) be legally prohibited from using automated decision systems in high-stakes environments?'
             ],
             reflectionQuestions: [
-              'Have you ever felt categorized or misjudged by an online algorithm (such as a search suggestion or social media recommendation)? How did that make you feel?'
+              'Have you ever felt categorized or misjudged by an online recommendation algorithm? How does that experience scale when algorithms control access to housing or jobs?'
             ],
             assessmentQuestions: [
               {
-                question: 'Which type of harm occurs when an AI system denies a marginalized applicant a bank loan?',
+                question: 'Which of the following is an example of an allocative harm?',
                 answers: [
-                  'Representational Harm',
-                  'Allocative Harm',
-                  'Measurement Harm',
-                  'Computational Harm'
+                  'A search engine showing only male faces when searching "surgeon".',
+                  'An automated loan approval tool denying credit to applicants from specific zip codes.',
+                  'A photo app tagging a person of color as an object.',
+                  'A social media translation tool translating a greeting incorrectly.'
                 ],
-                correctAnswer: 'Allocative Harm',
-                rubric: 'Tests comprehension of the distinction between material allocation harms and cultural representation harms.'
+                correctAnswer: 'An automated loan approval tool denying credit to applicants from specific zip codes.',
+                rubric: 'Checks understanding of material allocation vs cultural representation harms.'
               }
             ],
-            instructorGuidance: 'Ensure that discussions remain analytical. Use historical examples to show that bias is not necessarily a deliberate act of malice by developers, but rather a structural feature of feeding historical data to statistical engines.',
+            instructorGuidance: 'Ensure discussions remain structural. Emphasize that bias is not typically an act of conscious malice by programmers, but a structural feature of training statistical engines on historical datasets.',
             commonMisconceptions: [
-              'Myth: Removing demographics (like race or gender) from the dataset makes the model unbiased. Fact: Algorithms can easily reconstruct protected categories using proxy data like zip codes, names, schools, or vocabulary.'
+              'Myth: Removing demographics (like race or gender) makes a model unbiased. Fact: Algorithms easily reconstruct protected categories using proxy fields like zip codes, high schools, vocabulary, or interest groups.'
             ],
-            accessibilityConsiderations: 'Ensure printed resumes in the interactive activity have high contrast. Provide print-outs of the Amazon case study text for students who cannot view slides.',
+            accessibilityConsiderations: 'Ensure mock resume sheets have high-contrast text and are available in digital screen-reader formats.',
             extensionActivities: [
-              'Have students research the "Gender Shades" project by Joy Buolamwini and Timnit Gebru and write a summary of how they audited commercial facial recognition platforms.'
+              'Research the "Gender Shades" research project by Joy Buolamwini and Timnit Gebru, and write a summary of how they audited commercial facial analysis software.'
             ],
             materialsRequired: [
-              '10 printed mockup resumes for the Resume Filter activity',
-              'Instruction sheets explaining the scoring rules'
+              'Print-outs of 10 mock resumes',
+              'Resume screening scoring sheets',
+              'Whiteboard markers'
             ],
             supportingResources: [
-              'Joy Buolamwini "Gender Shades" research paper (PDF)',
-              'Resume Filter activity mockup resumes (Recruitment-Lab)'
-            ],
-            internalNotes: 'Undergoing internal review by the policy advisory team. May need additional framing on policy interventions in next revisions.',
-            revisionHistory: [
-              {
-                id: 'rev-3',
-                timestamp: '2026-07-12T09:15:00Z',
-                author: 'Marcus Vance (Policy Advisor)',
-                changeDescription: 'Added allocative vs representational harm definitions to vocabulary and presentation.',
-                version: '1.0.0'
-              }
+              'Joy Buolamwini\'s "Gender Shades" project documentation',
+              'TruthInTech Algorithmic Bias Audit Guidelines'
             ]
           },
           {
             id: 'l-4',
             unitId: 'u-2',
-            title: 'Algorithms and Decision-Making',
+            title: 'Automated Decision-Making and the Black-Box',
             order: 2,
             version: '1.0.0',
-            status: 'draft',
-            tags: ['Decision Systems', 'Automation', 'ADM'],
+            status: 'approved',
+            internalNotes: 'Explains Automated Decision-Making (ADM), the black-box problem, and the limits of human-in-the-loop oversight.',
+            revisionHistory: [
+              {
+                id: 'rev-l4-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['ADM', 'Black-Box Systems', 'Transparency', 'Human-in-the-loop'],
+            competencies: ['Understanding governance and accountability', 'Reasoning about ethical tradeoffs'],
+            learningObjectives: {
+              knowledge: [
+                'Explain how Automated Decision-Making (ADM) systems are deployed in municipal and public services.',
+                'Describe the "black-box problem"—why deep neural networks make it difficult or impossible to explain specific decisions.'
+              ],
+              skills: [
+                'Analyze risk-scoring rubrics to map how qualitative human traits are converted into quantitative scores.',
+                'Identify structural points of intervention for human-in-the-loop oversight.'
+              ],
+              judgment: [
+                'Formulate criteria to decide when automated decisions are ethical and when decisions must remain human.',
+                'Evaluate the democratic impact of public agencies delegating administrative decisions to proprietary, secret software.'
+              ],
+              application: [
+                'Audit a simulated risk-assessment scorecard used in pre-trial bail decisions to identify features that double-count socioeconomic disadvantage.'
+              ],
+              reflection: [
+                'Consider how your right to appeal a decision is impacted when the decision-maker is a mathematical formula that no human can explain.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Intermediate',
             format: 'Workshop',
             estimatedDuration: '60 minutes',
             requiredPriorKnowledge: 'Lesson 3 (Bias and Fairness).',
-            
-            // Program mapping
-            competencies: [
-              'Understanding governance and accountability',
-              'Reasoning about ethical tradeoffs'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Explain Automated Decision-Making (ADM) systems and their municipal/social applications.',
-                'Understand the Black-Box problem and the limitations of deep neural network interpretability.'
-              ],
-              skills: [
-                'Analyze risk scoring systems to trace how qualitative human features are quantified.',
-                'Identify the role and points of intervention for human-in-the-loop oversight.'
-              ],
-              judgment: [
-                'Formulate criteria for when automated decision systems are ethically acceptable and when decisions must remain human.',
-                'Critique the use of proprietary, secret models for distributing public welfare and justice.'
-              ],
-              application: [
-                'Analyze the Dutch Childcare Scandal case study to map how automation bias and lack of audit trails caused systemic harms.'
-              ],
-              reflection: [
-                'Consider the loss of democratic accountability when public agencies delegate administrative decisions to inscrutable software.'
-              ]
-            },
-
-            keyConcepts: [
-              'Automated Decision-Making (ADM)',
-              'Black-Box Systems',
-              'Algorithmic Transparency',
-              'Explainable AI (XAI)',
-              'Human-in-the-Loop'
-            ],
+            keyConcepts: ['Automated Decision-Making', 'Black-Box Systems', 'Algorithmic Transparency', 'Human-in-the-Loop', 'Automation Bias'],
             essentialQuestions: [
               'When is it appropriate to delegate human decisions to an automated system?',
               'If we cannot explain *how* a machine arrived at a decision, should we trust its outcome?'
             ],
             vocabulary: [
               { word: 'Automated Decision-Making', definition: 'Systems where algorithms process data to make a decision or assist humans in making a decision with minimal human intervention.' },
-              { word: 'Black-Box System', definition: 'An AI model whose internal workings are invisible or highly complex, preventing humans from understanding how inputs are translated into outputs.' },
-              { word: 'Human-in-the-Loop', definition: 'A model of interaction where a human reviews, overrides, or approves decisions made by an automated system.' }
+              { word: 'Black-Box System', definition: 'An AI model whose internal workings are invisible or too complex for humans to understand how inputs are translated into outputs.' },
+              { word: 'Human-in-the-Loop', definition: 'A model of interaction where a human reviews, approves, or overrides recommendations made by an automated system.' },
+              { word: 'Automation Bias', definition: 'The human tendency to trust machine suggestions blindly without critical evaluation.' }
             ],
-            instructionalExplanation: `### Automated Decision-Making & Transparency\n\nSocieties increasingly rely on **Automated Decision-Making (ADM)** systems to assess risks, assign resources, and grade performance. These systems decide who gets bail, who is audited for taxes, and who receives welfare payments.\n\n#### The Black-Box Problem\nMany modern machine learning models, especially deep neural networks, are mathematically complex. They adjust billions of parameters. Because of this complexity, even the developers who built the model cannot explain the precise reasoning behind a single prediction. This is known as the **Black-Box problem**.\n\n#### Why Transparency Matters\nWithout transparency:\n1. **No Appeal Process**: If a system denies you health insurance, how can you appeal the decision if no one knows why you were denied?\n2. **Hidden Biases**: Biased patterns remain embedded in the black box without oversight.\n3. **Erosion of Trust**: Citizens lose confidence in public institutions using unexplained automation.\n\n#### Guardrails: Human-in-the-Loop\nTo mitigate these issues, regulatory frameworks often require a "Human-in-the-Loop." This means the machine acts as an adviser, but a human has the authority to review the recommendation, consider qualitative factors, and override the model\'s output.`,
+            instructionalExplanation: `### The Limits of Explainability: Black-Box Systems
+
+Public and private institutions increasingly rely on **Automated Decision-Making (ADM)** systems. These systems decide who is audited for taxes, who receives public housing, who gets bail, and who receives medical care.
+
+#### The Black-Box Problem
+
+In symbolic AI, programmers write clear lines of code. We can audit the exact path a decision took. However, modern machine learning systems adjust millions of weights within deep neural networks. Because of this complexity, developers cannot explain the precise reasoning behind a single recommendation. This is the **black-box problem**.
+
+#### Why Transparency Matters
+
+1. **The Right to an Explanation**: If you are denied a service, you have a democratic right to know *why* so you can appeal.
+2. **Auditing for Errors**: Without transparency, systematic errors remain hidden.
+3. **Preventing Regulatory Capture**: Proprietary black-box algorithms prevent public oversight, shifting power from democratic institutions to private software vendors.
+
+#### Human-in-the-Loop vs. Automation Bias
+
+To mitigate risk, policies often mandate a "Human-in-the-Loop." However, studies show that humans suffer from **automation bias**, treating the machine\'s output as an objective truth and rarely overriding its suggestions.`,
             discussionQuestions: [
-              'Would you rather be graded on a school essay by an AI that is 95% accurate but unexplained, or a human teacher who is 85% accurate but can give written feedback?',
-              'What laws should exist to protect citizens from automated errors?'
+              'Would you rather have a grading AI assess your final exam with 95% accuracy but no written comments, or a human teacher with 85% accuracy who can explain their feedback?',
+              'If a government agency uses an algorithm to distribute welfare benefits, should they be legally required to make the algorithm\'s source code public?'
             ],
             interactiveActivities: [
               {
-                title: 'The Bail Calculator Simulation',
-                instructions: 'Hand students a scoring rubric used by real-world pre-trial risk assessment algorithms (e.g., COMPAS, simplified). Have them calculate "risk scores" for hypothetical defendants based on criminal history, family history, and employment status. Discuss how systemic factors are converted into numbers and if this represents true risk.',
-                duration: '20 minutes'
+                title: 'The Pre-Trial Risk Calculator',
+                instructions: 'Provide students with scoring cards used by real-world pre-trial risk algorithms (e.g., COMPAS). Students calculate "risk scores" for hypothetical defendants. They compare outcomes, identifying how indicators like "family history of arrest" penalize individuals for systemic neighborhood issues, and debate if this represents true risk.',
+                duration: '25 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The Dutch Childcare Benefits Scandal (Toeslagenaffaire)',
-                description: 'The Dutch tax authority used a self-learning algorithm to detect childcare benefit fraud. The model targeted families based on indicators like foreign citizenship or low income, leading to false accusations of fraud for over 26,000 parents, forcing many into severe debt and financial ruin. The Dutch cabinet resigned in 2021 as a result of the scandal.',
-                discussionPrompt: 'How did a lack of human oversight and transparency contribute to the scale of this tragedy?'
+                description: 'The Dutch tax authority used a self-learning algorithm to detect childcare benefit fraud. The model targeted families based on indicators like foreign citizenship or low income, leading to false accusations of fraud for over 26,000 parents. Families were forced into financial ruin. The cabinet resigned in 2021 following a parliamentary investigation.',
+                discussionPrompt: 'How did a lack of algorithmic transparency and human-in-the-loop override contribute to the scale of this tragedy?'
               }
             ],
             realWorldExamples: [
-              'Algorithms used by insurance companies to predict customer lifespans and set premium prices.',
-              'Social credit scoring systems or algorithmic profiling used to distribute public transit rights or municipal services.'
+              'Proprietary algorithms scoring teacher performance based on students\' standardized test improvements, which fired teachers without revealing how the scores were calculated.',
+              'Insurance companies using automated systems to deny coverage to elderly patients based on predictive algorithms that estimate recovery times.'
             ],
             debatePrompts: [
-              'Should it be illegal for public government agencies (schools, police, welfare offices) to use black-box algorithms that cannot explain their outputs?'
+              'Should the use of proprietary (secret) algorithms by police departments and court systems be declared unconstitutional?'
             ],
             reflectionQuestions: [
-              'If you were falsely accused of something by a computer program, how would you go about proving your innocence?'
+              'If a computer program falsely accused you of fraud, what steps would you take to prove your innocence, and what barriers would you face?'
             ],
             assessmentQuestions: [
               {
-                question: 'What is a "black-box" system in artificial intelligence?',
+                question: 'What is a "black-box" system in AI governance?',
                 answers: [
-                  'A secure hardware device used to store critical AI source code.',
-                  'An algorithm whose internal logic and weight parameters are too complex for humans to interpret or explain.',
-                  'An AI system specifically designed to perform illegal data harvesting.',
-                  'A robotic component that operates in extreme environmental conditions.'
+                  'A secure hardware device used to record flight data.',
+                  'An AI system whose internal calculations are too complex or proprietary for humans to interpret or explain.',
+                  'An algorithm designed to harvest unauthorized network data.',
+                  'A framework that limits the carbon footprint of data centers.'
                 ],
-                correctAnswer: 'An algorithm whose internal logic and weight parameters are too complex for humans to interpret or explain.',
-                rubric: 'Checks understanding of the term "black box" in AI policy and engineering.'
+                correctAnswer: 'An AI system whose internal calculations are too complex or proprietary for humans to interpret or explain.',
+                rubric: 'Verifies comprehension of the black-box concept.'
               }
             ],
-            instructorGuidance: 'Connect the lesson to democratic concepts. In a democracy, public decisions require justification. Show how black-box systems challenge this democratic norm of accountability.',
+            instructorGuidance: 'Connect the lesson to democratic principles. In a democracy, state decisions require justification. Show how black-box automation conflicts with the democratic norm of accountability.',
             commonMisconceptions: [
-              'Myth: If a human is "in the loop," the system is safe. Fact: Humans often suffer from "automation bias"—the tendency to trust machine suggestions blindly without critical evaluation.'
+              'Myth: Having a human in the loop solves the safety issue. Fact: Due to automation bias, humans rarely override algorithmic decisions unless legally protected and actively trained to do so.'
             ],
-            accessibilityConsiderations: 'Provide large-print risk calculation rubrics for the interactive activity. Provide audio narration options for the Dutch Scandal text.',
+            accessibilityConsiderations: 'Provide large-print and braille-compatible risk scorecards for the Pre-Trial activity.',
             extensionActivities: [
-              'Have students write a draft "Bill of Rights for Algorithmic Decisions" outlining what protections they believe every citizen deserves.'
+              'Students write a draft "Bill of Rights for Algorithmic Decisions" outlining what protections citizens deserve when interacting with ADM systems.'
             ],
             materialsRequired: [
-              'COMPAS-style simplified scoring cards for the Bail Calculator activity',
-              'Pens and worksheets'
+              'COMPAS-style scoring sheets',
+              'Scenario cards for hypothetical defendants',
+              'Pens'
             ],
             supportingResources: [
-              'COMPAS-style pre-trial risk calculation rubric (DOCX)',
-              'Dutch Childcare Benefit Scandal timeline mapping (PDF)'
-            ],
-            internalNotes: 'Draft version. Needs alignment with the TruthInTech draft policy handbook currently in development.',
-            revisionHistory: [
-              {
-                id: 'rev-4',
-                timestamp: '2026-07-13T16:00:00Z',
-                author: 'Jane Doe (Curriculum Director)',
-                changeDescription: 'Initial draft compiled.',
-                version: '0.1.0'
-              }
+              'ProPublica investigative report "Machine Bias" (2016)',
+              'Dutch Childcare Scandal official report summaries'
             ]
           }
         ]
@@ -553,266 +557,267 @@ export const DEMO_CURRICULA: Curriculum[] = [
       {
         id: 'u-3',
         curriculumId: 'c-1',
-        title: 'Unit 3: Truth, Trust, and Privacy in the Digital Age',
-        description: 'Analyzing the rise of synthetic media, large language models, the distribution of misinformation, and the privacy hazards of tracking networks.',
+        title: 'Unit 3: Evaluating Societal Impacts',
+        description: 'Investigating the influence of generative artificial intelligence on the public information ecosystem and examining the digital tracking networks that fuel predictive surveillance. Culminates in a Media Literacy Workshop & Public Campaign (Action Plan Steps 1-7) where students create public education resources to help community members secure their digital footprints and verify online media.',
         order: 3,
         lessons: [
           {
             id: 'l-5',
             unitId: 'u-3',
-            title: 'Generative AI and Misinformation',
+            title: 'Generative Media and the Information Ecosystem',
             order: 1,
             version: '1.0.0',
             status: 'approved',
+            internalNotes: 'Covers generative models, LLM probabilistic next-word prediction, hallucinations, deepfakes, cheapfakes, and the liar\'s dividend.',
+            revisionHistory: [
+              {
+                id: 'rev-l5-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
             tags: ['Generative AI', 'Misinformation', 'Deepfakes', 'Media Literacy'],
+            competencies: ['Evaluating evidence', 'Communicating about technology responsibly', 'Participating in informed public discussion'],
+            learningObjectives: {
+              knowledge: [
+                'Explain how generative AI tools (LLMs, GANs) produce text, images, and audio by calculating next-step probabilities.',
+                'Define "hallucination" and explain why statistical probability models generate factual errors.',
+                'Describe the "liar\'s dividend" and its impact on public trust.'
+              ],
+              skills: [
+                'Analyze media to spot common visual and audio artifacts left by generative tools.',
+                'Apply lateral reading techniques to verify claims across independent sources.'
+              ],
+              judgment: [
+                'Evaluate the division of responsibility between platform hosts, developers, and users for the spread of synthetic misinformation.',
+                'Assess how infinite, automated text generation impacts the shared information ecosystem required for democratic elections.'
+              ],
+              application: [
+                'Audit an AI-generated summary of a news event by cross-referencing it with primary source documents to locate errors.'
+              ],
+              reflection: [
+                'Reflect on how your personal trust in audio-visual evidence (recordings, photographs) has changed since the rise of generative media.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Beginner',
             format: 'Lecture',
             estimatedDuration: '75 minutes',
-            requiredPriorKnowledge: 'Lesson 2 (How AI Systems Learn from Data).',
-            
-            // Program mapping
-            competencies: [
-              'Evaluating evidence',
-              'Communicating about technology responsibly',
-              'Participating in informed public discussion'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Explain how generative models (like LLMs and GANs) produce text and synthetic media.',
-                'Define "hallucination" and understand why probabilistic models generate falsehoods.'
-              ],
-              skills: [
-                'Deconstruct synthetic media (deepfakes/cheapfakes) by locating visual/audio artifacts and logical inconsistencies.',
-                'Apply lateral reading techniques to verify online claims across multiple independent sources.'
-              ],
-              judgment: [
-                "Evaluate the concept of the 'liar's dividend' and its impact on the shared public information ecosystem.",
-                'Assess corporate accountability for generative tools that defame individuals or spread propaganda.'
-              ],
-              application: [
-                'Audit an AI-generated summary of a news event by cross-referencing it with the original source reports to locate errors.'
-              ],
-              reflection: [
-                'Reflect on the social trust required for democracy and how infinite, automated text generation weakens that trust.'
-              ]
-            },
-
-            keyConcepts: [
-              'Generative Adversarial Networks (GANs)',
-              'Large Language Models (LLMs)',
-              'Hallucination',
-              'Deepfakes',
-              'Cheapfakes',
-              'Information Ecosystem'
-            ],
+            requiredPriorKnowledge: 'Lesson 2 (How Algorithmic Systems Learn).',
+            keyConcepts: ['Generative AI', 'Large Language Models', 'Hallucination', 'Deepfakes', 'Liar\'s Dividend', 'Lateral Reading'],
             essentialQuestions: [
               'If we can no longer trust our eyes and ears to verify audio and video, how do we establish democratic truth?',
-              'What responsibility do AI developers have in preventing the spread of synthetic misinformation?'
+              'What responsibility do AI platforms have in preventing the spread of synthetic misinformation?'
             ],
             vocabulary: [
-              { word: 'Generative AI', definition: 'AI systems capable of generating text, images, video, or audio in response to prompts, trained on massive libraries of existing content.' },
-              { word: 'Hallucination', definition: 'A phenomenon where an LLM confidently generates factually incorrect or completely fabricated information.' },
-              { word: 'Deepfake', definition: 'Synthetic media in which a person in an existing image or video is replaced with someone else\'s likeness using neural networks.' }
+              { word: 'Generative AI', definition: 'Algorithms that generate new content (text, images, audio, video) based on statistical patterns learned from training libraries.' },
+              { word: 'Hallucination', definition: 'A phenomenon where an LLM confidently outputs factually incorrect or fabricated claims due to statistical probabilities.' },
+              { word: 'Deepfake', definition: 'Synthetic media in which a person\'s face or voice is digitally replaced with another using deep neural networks.' },
+              { word: 'Liar\'s Dividend', definition: 'The political advantage gained when bad actors can dismiss genuine evidence as being a deepfake.' }
             ],
-            instructionalExplanation: `### The Rise of Synthetic Media and LLMs\n\n**Generative AI** represents a milestone in machine learning. Instead of analyzing or classifying data, generative systems create new data. They work by predicting the most probable next sequence of information based on their training. For example, a text generator predicts the next word, while an image generator predicts the arrangement of pixels.\n\n#### The Mechanics of Large Language Models (LLMs)\nLLMs are trained on billions of sentences harvested from the internet. They learn the statistical relationships between words. When you prompt an LLM, it does not consult a database of facts or retrieve documents; it computes the mathematical probability of words that should follow your prompt. Because they are probability engines rather than lookup databases, they frequently "hallucinate"—generating sentences that sound highly convincing and grammatically perfect, but are completely false.\n\n#### Deepfakes & Misinformation\nUsing Generative Adversarial Networks (GANs)—where two neural networks compete (one generating fake images, the other detecting fakes)—creators can synthesize hyper-realistic video and audio. This creates the "liar\'s dividend": not only can bad actors fabricate fake evidence, but public figures can dismiss genuine evidence as a "deepfake."`,
+            instructionalExplanation: `### Probability vs. Truth: Generative AI
+
+**Generative AI** represents a shift in technology. Instead of classifying existing data, these systems synthesize new content. They do not operate on databases of verified facts; they operate on statistical probabilities.
+
+#### How LLMs Work: Auto-Complete at Scale
+
+A Large Language Model (LLM) is trained on billions of sentences from the internet. It learns the mathematical relationships between words. When prompted, the model does not "understand" your question; it calculates the statistical probability of the words that should follow. Because it predicts sequences based on pattern matching rather than checking facts, it frequently "hallucinates"—generating false information with absolute confidence.
+
+#### Deepfakes & The Liar's Dividend
+
+Using GANs (Generative Adversarial Networks), systems pit two models against each other: one generates fake images, while the other audits them for authenticity. This loop continues until hyper-realistic synthetic media is produced. This has introduced the **liar\'s dividend**: as the public becomes aware of deepfakes, political figures can dismiss real, incriminating video or audio recordings by claiming they are AI-generated.`,
             discussionQuestions: [
-              'How does the ease of generating infinite, automated text change how we do homework, write news, or conduct election campaigns?',
-              'If an LLM summarizes a news article incorrectly, who is liable for the defamation: the algorithm, the tech company, or the user who prompted it?'
+              'If a classmate uses an AI tool to summarize a history chapter and the summary omits key historical events, who is responsible for the error: the student, the school, or the tech developer?',
+              'How does the ability to generate infinite, automated text change the nature of public debates, online campaigns, and consumer reviews?'
             ],
             interactiveActivities: [
               {
                 title: 'The Deepfake Detection Lab',
-                instructions: 'Show students a mix of real photographs/audio and AI-generated ones. Have them examine visual anomalies (distorted fingers, mismatched earrings, background textures, robotic speech patterns). Guide them in mapping these cues, emphasizing that technological improvements are making these errors disappear, meaning we must rely on secondary source verification.',
+                instructions: 'Show students a series of real photos/audio and AI-generated ones. Guide them to inspect visual anomalies (e.g., asymmetrical earrings, distorted background elements, blurred ears, inconsistent lighting) and audio anomalies. Emphasize that because software is improving, we must rely on lateral verification rather than visual inspection alone.',
                 duration: '20 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The New Hampshire Robocall Incident (2024)',
-                description: 'During the 2024 presidential primary in New Hampshire, thousands of voters received an automated phone call featuring an AI-generated voice mimicking President Joe Biden telling them not to vote in the primary. The call was traced back to a political consultant who used voice-cloning software, leading to a Federal Communications Commission (FCC) ruling banning AI-generated voices in robocalls.',
-                discussionPrompt: 'How did this robocall impact voter participation, and what policies are needed to prevent similar incidents in future elections?'
+                description: 'During the 2024 New Hampshire presidential primary, thousands of voters received an automated call using a cloned AI voice of President Joe Biden telling them not to participate in the primary election. The call was traced to a political consultant, resulting in a Federal Communications Commission (FCC) ruling banning AI-generated voices in robocalls.',
+                discussionPrompt: 'How did this robocall impact voter participation, and what rules are needed to protect elections from cloned media?'
               }
             ],
             realWorldExamples: [
-              'Generative chatbots inventing non-existent legal case references, which lawyers submitted to federal judges, leading to official court sanctions.',
-              'AI-generated images of an explosion at the Pentagon circulating on social media, briefly causing a drop in the US stock market.'
+              'Lawyers presenting AI-generated legal briefs containing completely invented court cases, leading to official court sanctions.',
+              'An AI-generated image of an explosion at the US Pentagon spreading on social media, causing a brief drop in the stock market.'
             ],
             debatePrompts: [
-              'Should all generative AI images and texts be legally required to contain invisible digital watermarks identifying them as machine-made?'
+              'Should all generative AI content be legally required to embed invisible, unalterable digital watermarks identifying it as synthetic?'
             ],
             reflectionQuestions: [
-              'How has the rise of ChatGPT and generative art changed your personal trust in the information you see on social media or search engines?'
+              'When you see a sensational video or image on social media, what is your immediate reaction? How does this lesson alter your checklist for verifying its truth?'
             ],
             assessmentQuestions: [
               {
                 question: 'Why do Large Language Models (LLMs) hallucinate?',
                 answers: [
-                  'They are programmed to lie by developers to make them more creative.',
-                  'They predict the next word based on statistical probabilities rather than matching queries to a database of verified facts.',
-                  'They are vulnerable to computer viruses that scramble their storage drives.',
-                  'They suffer from memory leaks due to inadequate electrical power.'
+                  'They are programmed to lie by developers to encourage creativity.',
+                  'They calculate the statistical probability of word sequences rather than retrieving verified facts from a database.',
+                  'They are vulnerable to network viruses that corrupt their storage libraries.',
+                  'They experience processing overloads due to server temperature fluctuations.'
                 ],
-                correctAnswer: 'They predict the next word based on statistical probabilities rather than matching queries to a database of verified facts.',
-                rubric: 'Verifies understanding of the root cause of generative text errors.'
+                correctAnswer: 'They calculate the statistical probability of word sequences rather than retrieving verified facts from a database.',
+                rubric: 'Verifies understanding of generative text mechanics.'
               }
             ],
-            instructorGuidance: 'Frame the lesson around "critical media literacy." Teach students not just to look for visual cues, but to practice lateral reading—verifying claims across multiple independent, trusted journalistic outlets.',
+            instructorGuidance: 'Frame the lesson around "critical media literacy." Teach students not just to scan for visual artifacts (which are disappearing), but to practice lateral reading—verifying claims across multiple independent, trusted journalistic outlets.',
             commonMisconceptions: [
-              'Myth: AI text detectors are highly accurate tools that teachers can trust to catch cheating. Fact: Most AI detectors have high false-positive rates and disproportionately penalize non-native English speakers who write in formal, structured patterns.'
+              'Myth: AI text detectors are highly accurate tools that schools can use to prove plagiarism. Fact: AI detectors have high false-positive rates and disproportionately flag writings by non-native English speakers due to structured sentence patterns.'
             ],
-            accessibilityConsiderations: 'For the Deepfake Detection Lab, provide descriptive audio alternatives highlighting visual markers for visually impaired students.',
+            accessibilityConsiderations: 'For the Deepfake Detection Lab, provide detailed audio descriptions of the visual slides highlighting the artifacts for visually impaired students.',
             extensionActivities: [
-              'Have students research the concept of the "liar\'s dividend" and write a brief analysis of how it undermines public accountability.'
+              'Write a brief analysis explaining how the "liar\'s dividend" undermines the accountability of public officials.'
             ],
             materialsRequired: [
-              'Sample slides containing side-by-side comparisons of real vs. AI images',
-              'Speakers for playing audio samples'
+              'Projector',
+              'Slide deck containing real vs AI comparisons',
+              'Speakers for audio playback'
             ],
             supportingResources: [
-              'FCC robocall ruling reference documentation (Gov-03)',
-              'Deepfake image artifacts checklist (Media-Check)'
-            ],
-            internalNotes: 'Ensure coordination with external media literacy programs. Highly relevant for secondary-level classrooms.',
-            revisionHistory: [
-              {
-                id: 'rev-5',
-                timestamp: '2026-07-14T11:00:00Z',
-                author: 'Jane Doe (Curriculum Director)',
-                changeDescription: 'Updated New Hampshire case study for 2024 election contexts.',
-                version: '1.0.0'
-              }
+              'Stanford History Education Group Guide on Lateral Reading',
+              'FCC Declaratory Ruling on AI-generated voices'
             ]
           },
           {
             id: 'l-6',
             unitId: 'u-3',
-            title: 'Privacy and Personal Data',
+            title: 'Privacy, Personal Data, and Behavioral Tracking',
             order: 2,
             version: '1.0.0',
             status: 'approved',
-            tags: ['Privacy', 'Surveillance', 'Data Policy'],
+            internalNotes: 'Explores the data tracking ecosystem, Shoshana Zuboff\'s Surveillance Capitalism, profiling, and consumer rights under CCPA/GDPR.',
+            revisionHistory: [
+              {
+                id: 'rev-l6-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Privacy', 'Surveillance Capitalism', 'Data Brokers', 'CCPA/GDPR'],
+            competencies: ['Understanding privacy and data', 'Evaluating evidence'],
+            learningObjectives: {
+              knowledge: [
+                'Describe the digital tracking ecosystem, including data brokers, tracking cookies, and software SDKs.',
+                'Explain "Surveillance Capitalism" and how behavioral data is commodified into prediction products.',
+                'Outline key rights provided under GDPR (Europe) and CCPA (California).'
+              ],
+              skills: [
+                'Conduct an audit of personal device location settings, ad tracking identifiers, and app permissions.',
+                'Interpret app privacy labels to map data extraction and sharing flows.'
+              ],
+              judgment: [
+                'Evaluate how psychographic profiling impacts personal autonomy, political elections, and democratic consensus.',
+                'Critique the effectiveness of "opt-out" consent models compared to mandatory "opt-in" defaults.'
+              ],
+              application: [
+                'Examine the terms of service of a popular social platform to map which entities have access to user metadata.'
+              ],
+              reflection: [
+                'Consider how your personal choices, political views, and habits might be subtly manipulated if predictive models can forecast your behavior.'
+              ]
+            },
             targetAgeGroup: '14-18 years',
             educationalLevel: 'High school',
             difficulty: 'Intermediate',
             format: 'Lab',
             estimatedDuration: '60 minutes',
-            requiredPriorKnowledge: 'Lesson 2 (How AI Systems Learn from Data).',
-            
-            // Program mapping
-            competencies: [
-              'Understanding privacy and data',
-              'Evaluating evidence'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Describe the digital tracking ecosystem and how personal data is harvested and commodified.',
-                'Explain how machine learning algorithms use metadata to build psychographic profiles.'
-              ],
-              skills: [
-                'Conduct a digital footprint audit of personal device location settings and app permissions.',
-                'Interpret and analyze privacy policy documents to map data broker flows.'
-              ],
-              judgment: [
-                "Critique the economic assumptions of 'Surveillance Capitalism' and corporate data harvesting.",
-                'Evaluate the protective limits of current data regulations (e.g. GDPR, CCPA).'
-              ],
-              application: [
-                'Analyze the Cambridge Analytica scandal to trace how psychographic profile data was used to target political advertisements.'
-              ],
-              reflection: [
-                'Consider how constant digital tracking and behavior prediction influence personal autonomy and freedom of thought.'
-              ]
-            },
-
-            keyConcepts: [
-              'Data Harvesting',
-              'Surveillance Capitalism',
-              'Psychographic Profiling',
-              'Differential Privacy',
-              'Right to be Forgotten'
-            ],
+            requiredPriorKnowledge: 'Lesson 2 (How Algorithmic Systems Learn).',
+            keyConcepts: ['Surveillance Capitalism', 'Psychographic Profiling', 'Data Brokers', 'GDPR', 'CCPA', 'Digital Footprint'],
             essentialQuestions: [
-              'If a service is free, what are you actually paying with?',
+              'If an online service is free, what are you actually paying with?',
               'How does mass data profiling affect our individual freedom of thought and expression?'
             ],
             vocabulary: [
-              { word: 'Surveillance Capitalism', definition: 'An economic system centered on the commodification of personal data gathered through constant online surveillance.' },
-              { word: 'Psychographic Profiling', definition: 'The labeling of consumers based on psychological traits, beliefs, values, and online behaviors to predict and manipulate actions.' },
-              { word: 'Differential Privacy', definition: 'A mathematical technique that adds statistical "noise" to datasets so individual identities cannot be reverse-engineered while preserving general data utility.' }
+              { word: 'Surveillance Capitalism', definition: 'An economic system built on the extraction, commodification, and sale of human behavioral data.' },
+              { word: 'Psychographic Profiling', definition: 'The grouping of consumers based on psychological traits, values, beliefs, and behaviors to predict future actions.' },
+              { word: 'Data Broker', definition: 'A company that aggregates personal information from public and private sources to sell to advertisers and third parties.' },
+              { word: 'GDPR', definition: 'General Data Protection Regulation; a comprehensive European Union privacy law that gives citizens control over their data.' }
             ],
-            instructionalExplanation: `### The Privacy Hazards of the AI Data Grid\n\nAI systems run on data. To build better recommendation engines and predictive models, technology companies gather massive streams of behavioral data from users. Every click, scroll speed, search query, location coordinate, and chat message is harvested.\n\n#### Surveillance Capitalism\nCoined by scholar Shoshana Zuboff, this model turns human experience into free raw material for translation into behavioral data. This data is fed into machine learning engines to create "prediction products" sold in behavioral futures markets (e.g., targeted advertising).\n\n#### Psychographic Profiling\nAlgorithms do not just look at what you buy; they analyze your personality patterns. By tracking your interaction with social media, algorithms can predict your political leaning, sexual orientation, emotional stability, and susceptibility to addiction. During elections, bad actors can buy access to these profiles to serve highly targeted emotional advertisements designed to suppress voter turnout or inflame social divisions.\n\n#### Regulatory Protections\nModern laws have introduced protections:\n1. **GDPR (Europe)**: Gives citizens the "Right to be Forgotten" (requesting data deletion) and mandates clear opt-in consent.\n2. **CCPA (California)**: Provides similar rights to opt-out of the sale of personal information.`,
+            instructionalExplanation: `### The Infrastructure of Tracking: Surveillance Capitalism
+
+Machine learning models require huge volumes of data. To build predictive algorithms, technology companies track our online behaviors, transforming our digital experiences into raw material.
+
+#### The Mechanics of Surveillance Capitalism
+
+Coined by scholar Shoshana Zuboff, this model operates by harvesting human behavior (every search, click, GPS coordinate, scroll speed, and emoji). This raw material is processed by machine learning models into "behavioral prediction products" that forecast what you will buy, what link you will click, or how you will vote. These predictions are sold to advertisers and political groups in behavioral futures markets.
+
+#### Psychographic Profiling
+
+Algorithms do not just track what you click; they infer your personality traits. By analyzing behavioral metadata, algorithms can predict traits like emotional stability, political orientation, sexual identity, and susceptibility to addiction. During elections, data firms purchase access to these profiles to serve emotionally manipulative advertisements designed to influence voting decisions.
+
+#### Legal Defenses: CCPA and GDPR
+
+- **GDPR (EU)**: Mandates strict "opt-in" consent, gives users the "Right to be Forgotten" (requesting deletion), and restricts the processing of sensitive personal traits.
+- **CCPA (California)**: Provides citizens the right to know what personal data is collected and opt out of its sale.`,
             discussionQuestions: [
-              'If an algorithm can predict your behavior better than your friends or family can, do you still have free will?',
-              'Should tech companies be allowed to scrape public Instagram profiles or public student forums to train corporate AI models?'
+              'If an algorithm can predict your choices before you make them, to what extent do you still possess free will?',
+              'Should tech companies be legally allowed to scrape public Instagram profiles or public student forums to train commercial AI models?'
             ],
             interactiveActivities: [
               {
                 title: 'Data Footprint Audit',
-                instructions: 'Have students log into their phone settings and examine their location history, app permissions, and ad personalization settings. Ask them to list 5 pieces of sensitive information their apps gather. Review the privacy policies of a common app to find where it shares data.',
+                instructions: 'Students log into their smartphone settings to inspect app permissions, location history, and ad personalization identifiers. They review the privacy labels of a common application, list 5 points of extracted personal data, and map where that data is shared with data brokers.',
                 duration: '20 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The Cambridge Analytica Scandal (2018)',
-                description: 'In 2018, it was revealed that political consulting firm Cambridge Analytica harvested the personal data of over 87 million Facebook users through a personality quiz app. They used this data to build psychographic profiles and target voters in the 2016 US Presidential Election and the UK Brexit referendum with highly manipulative political ads.',
-                discussionPrompt: 'How does personal data harvesting threaten democratic election integrity?'
+                description: 'In 2018, it was revealed that political consulting firm Cambridge Analytica harvested personal data from 87 million Facebook users through a personality quiz app. They used this data to build psychographic profiles, targeting voters in the 2016 US presidential election and the UK Brexit referendum with highly personalized, emotionally manipulative advertisements.',
+                discussionPrompt: 'How does personal data harvesting and psychographic profiling threaten democratic election integrity?'
               }
             ],
             realWorldExamples: [
-              'Target stores predicting a teenager was pregnant before her family knew, based on changes in her purchase history of unscented lotion and supplements, and sending baby vouchers to her home.',
-              'Data brokers aggregating location data from cell towers to sell lists of individuals visiting reproductive health clinics.'
+              'A major US retailer predicting a teenager was pregnant before her family knew, based on changes in her purchases of unscented lotion and vitamins, and mailing baby vouchers to her home.',
+              'Data brokers gathering cell tower location data to compile and sell lists of individuals visiting reproductive healthcare clinics.'
             ],
             debatePrompts: [
-              'Should we pass a federal law banning all targeted advertising based on psychographic profiling, allowing only contextual advertising?'
+              'Should the United States pass a federal law banning all targeted advertising based on psychographic profiling, allowing only contextual advertising?'
             ],
             reflectionQuestions: [
-              'Would you agree to install a tracking app that monitors your entire phone activity in exchange for $50 a month? Why or why not?'
+              'Would you agree to install a tracking application that monitors all phone activities in exchange for $50 a month? Why or why not?'
             ],
             assessmentQuestions: [
               {
-                question: 'What is the "Right to be Forgotten" under modern privacy regulations like GDPR?',
+                question: 'What does the "Right to be Forgotten" mean under modern data regulations like GDPR?',
                 answers: [
-                  'The right of users to turn off their computer screens during updates.',
+                  'The right of users to turn off their computer screens during software updates.',
                   'The legal right of individuals to request that a company delete their personal data from its database.',
                   'A rule that prevents algorithms from learning new vocabulary words.',
-                  'The right to browse the internet without seeing any advertisement banners.'
+                  'The right to browse the internet without seeing any advertisements.'
                 ],
                 correctAnswer: 'The legal right of individuals to request that a company delete their personal data from its database.',
-                rubric: 'Validates understanding of core regulatory rights under GDPR.'
+                rubric: 'Tests comprehension of GDPR core rights.'
               }
             ],
-            instructorGuidance: 'Avoid making students feel paranoid, but encourage healthy digital skepticism. Shift the focus from individual responsibility (e.g., "you should adjust your settings") to systemic policy issues (e.g., "why is the default setting invasive?").',
+            instructorGuidance: 'Ensure students do not feel powerless. Shift the focus from individual responsibility (e.g., "you should adjust your settings") to systemic policy issues (e.g., "why is the default setting invasive, and what laws should govern defaults?").',
             commonMisconceptions: [
-              'Myth: Incognito mode prevents companies and ISPs from tracking your activity. Fact: Incognito mode only prevents your local browser from saving search history on your machine; websites, ISPs, and routers still track your movements.'
+              'Myth: Private or incognito browsing modes prevent companies and ISPs from tracking your movements. Fact: Incognito mode only prevents your local browser from saving history on your machine; external sites, routers, and ISPs still log your activity.'
             ],
-            accessibilityConsiderations: 'For students who do not own smartphones, provide mock settings screenshots so they can participate in the Data Footprint Audit.',
+            accessibilityConsiderations: 'Provide printed screenshots of smartphone settings layouts for students who do not own smartphones so they can complete the Data Footprint Audit.',
             extensionActivities: [
-              'Have students download their own data archive from Google or Instagram (Takeout) and write a short reflection on what they discover about their logged behavior.'
+              'Download your personal data archive from a major service (e.g., Google Takeout) and write a reflection mapping the volume of your logged behavior.'
             ],
             materialsRequired: [
-              'Sample print-outs of app permission screens',
+              'Smartphone (student-provided) or sample settings handouts',
+              'Footprint audit sheets',
               'Whiteboard'
             ],
             supportingResources: [
-              'Privacy footprint audit checklist (Audit-Sheet)',
-              'Cambridge Analytica psychographic profile slides (Slide-CA)'
-            ],
-            internalNotes: 'Perfect alignment with our policy goals. Ensure the CCPA and GDPR details are kept updated as state laws evolve.',
-            revisionHistory: [
-              {
-                id: 'rev-6',
-                timestamp: '2026-07-15T15:00:00Z',
-                author: 'Marcus Vance (Policy Advisor)',
-                changeDescription: 'Corrected CCPA scope details.',
-                version: '1.0.0'
-              }
+              'Surveillance Capitalism overview article summary',
+              'Cambridge Analytica timeline chart'
             ]
           }
         ]
@@ -820,69 +825,77 @@ export const DEMO_CURRICULA: Curriculum[] = [
       {
         id: 'u-4',
         curriculumId: 'c-1',
-        title: 'Unit 4: Governance and Future Horizons',
-        description: 'Exploring how AI impacts schools, universities, and public institutions, and examining national and international frameworks for AI governance.',
+        title: 'Unit 4: AI Governance and Public Policy',
+        description: 'Analyzing current local, national, and international frameworks for AI governance, and evaluating how policies balance innovation and public safeguards. Culminates in a Mock Legislative Hearing & Policy Brief (Action Plan Steps 1-7) where students research municipal tech issues, draft a policy brief, and simulate a legislative session to vote on the rules.',
         order: 4,
         lessons: [
           {
             id: 'l-7',
             unitId: 'u-4',
-            title: 'AI in Education',
+            title: 'AI in Public Systems and Education',
             order: 1,
             version: '1.0.0',
-            status: 'draft',
-            tags: ['Education', 'Pedagogy', 'Academic Integrity'],
-            targetAgeGroup: 'Educators & Facilitators',
-            educationalLevel: 'Educators and facilitators',
+            status: 'approved',
+            internalNotes: 'Explores AI in public services and educational institutions. Focuses on proctoring equity, automated essay grading, and academic integrity.',
+            revisionHistory: [
+              {
+                id: 'rev-l7-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Education', 'Equity', 'Pedagogy', 'Academic Integrity'],
+            competencies: ['Reasoning about ethical tradeoffs', 'Communicating about technology responsibly'],
+            learningObjectives: {
+              knowledge: [
+                'Analyze the equity risks of remote proctoring algorithms and automated grading systems in schools.',
+                'Explain how adaptive learning technologies collect data and affect educational equity.'
+              ],
+              skills: [
+                'Draft balanced classroom guidelines for AI use that ensure access and preserve academic integrity.',
+                'Redesign a rote recall assignment into a critique-driven task evaluating analysis over retrieval.'
+              ],
+              judgment: [
+                'Evaluate the fairness of using AI plagiarism detectors that exhibit high false-positive rates for non-native English speakers.',
+                'Critique the role of automated grading systems in reducing qualitative feedback between teachers and students.'
+              ],
+              application: [
+                'Examine a school AI policy template and modify it to protect student privacy and ensure access for underresourced students.'
+              ],
+              reflection: [
+                'Reflect on what forms of learning and assessment are uniquely human, and how education must adapt when fact-retrieval is automated.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
             difficulty: 'Advanced',
             format: 'Seminar',
             estimatedDuration: '75 minutes',
-            requiredPriorKnowledge: 'Lesson 5 (Generative AI and Misinformation) to understand LLM capabilities.',
-            
-            // Program mapping
-            competencies: [
-              'Reasoning about ethical tradeoffs',
-              'Communicating about technology responsibly'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Analyze the benefits and structural risks of integrating generative AI in classrooms.',
-                'Deconstruct equity concerns surrounding remote proctoring algorithms and automated essay grading.'
-              ],
-              skills: [
-                'Draft balanced, inclusive classroom guidelines for AI use.',
-                'Design educational assignments that evaluate critical analysis rather than rote recall.'
-              ],
-              judgment: [
-                'Assess the fairness of using AI plagiarism detectors that exhibit high false-positive rates for non-native English speakers.',
-                'Critique the role of automated grading in reducing qualitative teacher-student feedback loops.'
-              ],
-              application: [
-                'Redesign a standard homework prompt into a co-writing assignment that teaches students how to critically critique and audit AI drafts.'
-              ],
-              reflection: [
-                'Reflect on what kinds of learning are uniquely human and how education should adapt when fact-retrieval is automated.'
-              ]
-            },
-
-            keyConcepts: [
-              'Adaptive Learning Platforms',
-              'Academic Integrity',
-              'AI Writing Detection',
-              'Automated Grading Systems',
-              'Equity in Access'
-            ],
+            requiredPriorKnowledge: 'Lesson 5 (Generative AI and Misinformation).',
+            keyConcepts: ['Adaptive Learning', 'Academic Integrity', 'Remote Proctoring', 'Automated Grading', 'Educational Equity'],
             essentialQuestions: [
-              'How does the role of a teacher change when students have instant access to generative writing assistants?',
-              'How do we ensure AI tools in education do not widen the gap between wealthy and underfunded schools?'
+              'How does the role of a teacher change when students have instant access to generative writing engines?',
+              'How do we ensure educational AI tools do not widen the gap between wealthy and underfunded schools?'
             ],
             vocabulary: [
-              { word: 'Adaptive Learning', definition: 'Educational technology that uses algorithms to analyze a student\'s performance in real-time and customize learning activities.' },
-              { word: 'Algorithmic Proctoring', definition: 'Automated software that uses webcams, eye-tracking, and keyboard monitoring to detect cheating during remote exams.' }
+              { word: 'Adaptive Learning', definition: 'Educational technology that uses algorithms to analyze a student\'s performance in real-time and customize learning tasks.' },
+              { word: 'Algorithmic Proctoring', definition: 'Automated software that uses webcams, eye-tracking, and keyboard monitoring to monitor students and flag cheating during remote exams.' },
+              { word: 'AI Writing Detection', definition: 'Software designed to analyze text structures and calculate the probability that the text was written by a generative model.' }
             ],
-            instructionalExplanation: `### AI\'s Footprint in Classroom Pedagogy\n\nArtificial Intelligence is transforming education, offering both powerful tools for personalized learning and severe challenges to traditional teaching methods.\n\n#### The Generative Shift\nWhen tools like ChatGPT can generate well-structured essays in seconds, traditional homework assignments must adapt. Rather than banning these systems (which is technically impossible to enforce and disadvantages students without home internet bypasses), educators are exploring how to teach "critique-driven writing" where students co-write, fact-check, and expand on machine drafts.\n\n#### Automated Grading & Proctoring Equity\n- **Algorithmic Proctoring**: Software used during remote testing often triggers false cheating alerts for students with low-bandwidth connections, noisy home environments, or physical ticks. Facial analysis tools also struggle to recognize darker-skinned students in dim lighting, forcing them to shine bright lights on their faces.\n- **Automated Essay Grading**: These systems grade based on structural complexity rather than truth or depth. They can be gamed by inserting paragraphs of buzzwords that satisfy the model\'s statistical parameters but make no actual sense.`,
+            instructionalExplanation: `### AI in the Classroom: Equity and Pedagogy
+
+Artificial intelligence is transforming education, offering tools for personal tutoring while challenging traditional teaching and testing models.
+
+#### The Generative Pedagogy Shift
+
+When tools like ChatGPT can generate well-structured essays in seconds, traditional homework assignments must change. Rather than banning these systems (which is difficult to enforce and disadvantages students without alternative internet access), educators are exploring "critique-driven writing," where students co-write, fact-check, and expand on machine-generated drafts.
+
+#### Grading and Proctoring Equity
+
+- **Algorithmic Proctoring**: Remote proctoring software frequently triggers false cheating alerts for students with low-bandwidth connections, noisy home environments, or physical ticks. Facial analysis tools also struggle to recognize darker-skinned students in dim lighting, forcing them to shine bright lights on their faces.
+- **Automated Grading**: Automated essay grading tools score based on grammatical complexity and vocabulary count rather than depth of reasoning. These systems can be gamed by inserting paragraphs of buzzwords that satisfy the model\'s statistical parameters but make no actual sense.`,
             discussionQuestions: [
               'Should schools use automated proctoring software if it causes high anxiety and disproportionately flags minority students?',
               'If a student uses an LLM to explain a math concept they did not understand in class, is that cheating or tutoring?'
@@ -890,7 +903,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
             interactiveActivities: [
               {
                 title: 'Policy Design Studio',
-                instructions: 'Divide participants (educators) into groups. Provide them with different classroom profiles (e.g., underfunded public middle school vs. well-resourced private high school). Have them write a draft "Academic Integrity Policy for AI Use" that balances student accessibility with authentic assessment.',
+                instructions: 'Divide students into groups representing different school stakeholders (students, teachers, parents, administrators). Have them write a draft "Academic Integrity Policy for AI Use" that balances student accessibility with academic integrity.',
                 duration: '35 minutes'
               }
             ],
@@ -921,16 +934,16 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   'They force students to memorize equations.'
                 ],
                 correctAnswer: 'They systematically exhibit high false-positive rates for students with disabilities or darker skin tones.',
-                rubric: 'Tests comprehension of equity concerns surrounding remote proctoring.'
+                rubric: 'Tests comprehension of proctoring equity.'
               }
             ],
-            instructorGuidance: 'This lesson is geared toward adult educators. Focus the conversation on moving away from punitive measures toward designing assessments that value human reasoning, personal voice, and local community contexts.',
+            instructorGuidance: 'Ensure discussions remain analytical. Use historical examples to show that bias is not necessarily a deliberate act of malice by developers, but rather a structural feature of feeding historical data to statistical engines.',
             commonMisconceptions: [
               'Myth: AI systems can grade essays as fairly as humans. Fact: Algorithms cannot understand meaning or context; they score purely based on statistical structures, word counts, and structural complexity.'
             ],
             accessibilityConsiderations: 'Provide digital templates for the Policy Design Studio for participants who prefer assistive typing devices.',
             extensionActivities: [
-              'Have educators create an assignment rubric that explicitly grades a student\'s ability to fact-check an AI-generated response on a historical topic.'
+              'Create an assignment rubric that explicitly grades a student\'s ability to fact-check an AI-generated response on a historical topic.'
             ],
             materialsRequired: [
               'Policy Design sheets',
@@ -939,79 +952,84 @@ export const DEMO_CURRICULA: Curriculum[] = [
             supportingResources: [
               'UK A-Levels grading scandal case notes (Edu-Case-2020)',
               'Classroom AI guidelines draft templates (Doc-AI-Class)'
-            ],
-            internalNotes: 'Draft version. Crucial for our teacher outreach workshops.',
-            revisionHistory: [
-              {
-                id: 'rev-7',
-                timestamp: '2026-07-16T18:00:00Z',
-                author: 'Marcus Vance (Policy Advisor)',
-                changeDescription: 'Added UK A-Levels case study.',
-                version: '1.0.0'
-              }
             ]
           },
           {
             id: 'l-8',
             unitId: 'u-4',
-            title: 'AI Governance and Accountability',
+            title: 'Global Frameworks for AI Accountability',
             order: 2,
             version: '1.0.0',
             status: 'approved',
-            tags: ['Governance', 'Policy', 'Regulations', 'Accountability'],
-            targetAgeGroup: 'Policy Analysts & Tech Leaders',
-            educationalLevel: 'Advanced policy and technology audiences',
+            internalNotes: 'Covers EU AI Act risk levels, independent auditing, algorithmic disgorgement (FTC Everalbum), and regulatory capture.',
+            revisionHistory: [
+              {
+                id: 'rev-l8-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Governance', 'EU AI Act', 'Algorithmic Audit', 'FTC'],
+            competencies: ['Understanding governance and accountability', 'Reasoning about ethical tradeoffs', 'Participating in informed public discussion'],
+            learningObjectives: {
+              knowledge: [
+                'Explain the risk-based classification system of the European Union AI Act.',
+                'Define "algorithmic disgorgement" and outline how it enforces data compliance.',
+                'Identify the challenges of independent algorithmic auditing.'
+              ],
+              skills: [
+                'Classify software applications into appropriate EU AI Act risk tiers (Unacceptable, High, Limited, Minimal).',
+                'Analyze the regulatory limitations of voluntary corporate safety pledges compared to statutory laws.'
+              ],
+              judgment: [
+                'Evaluate the concept of regulatory capture and how tech lobbying influences policy draft options.',
+                'Debate whether open-source AI developers should carry liability for downstream applications of their models.'
+              ],
+              application: [
+                'Compare the FTC vs Everalbum ruling on algorithmic disgorgement with standard financial penalties to estimate regulatory efficacy.'
+              ],
+              reflection: [
+                'Consider how citizens and civil society can participate in technology governance, rather than leaving choices to software developers.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
             difficulty: 'Advanced',
             format: 'Discussion',
             estimatedDuration: '90 minutes',
             requiredPriorKnowledge: 'Unit 2 and Unit 3 foundations.',
-            
-            // Program mapping
-            competencies: [
-              'Understanding governance and accountability',
-              'Reasoning about ethical tradeoffs',
-              'Participating in informed public discussion'
-            ],
-
-            // Structured learning outcomes
-            learningObjectives: {
-              knowledge: [
-                'Analyze major global AI regulatory frameworks, specifically the EU AI Act risk levels.',
-                'Describe the methods, challenges, and limits of independent algorithmic auditing.'
-              ],
-              skills: [
-                'Classify software products into appropriate regulatory risk levels (Unacceptable, High, Limited, Minimal).',
-                'Draft public-interest policy recommendations for algorithmic oversight.'
-              ],
-              judgment: [
-                'Evaluate the corporate capture of AI safety boards and compare self-regulation to binding statutory law.',
-                'Debate the division of liability between open-source developers and downstream deployers.'
-              ],
-              application: [
-                'Analyze the FTC vs. Everalbum ruling to evaluate algorithmic disgorgement (mandated model destruction) as a regulatory tool.'
-              ],
-              reflection: [
-                'Reflect on how citizens and civil society can play an active role in democratic technology governance rather than leaving choices to developers.'
-              ]
-            },
-
-            keyConcepts: [
-              'Risk-Based Regulation',
-              'Algorithmic Auditing',
-              'Corporate Compliance',
-              'Prohibited AI Practices',
-              'Democratic Oversight'
-            ],
+            keyConcepts: ['Risk-Based Regulation', 'EU AI Act', 'Algorithmic Disgorgement', 'Algorithmic Auditing', 'Regulatory Capture'],
             essentialQuestions: [
               'How do you regulate a technology that updates and changes every week?',
               'Who should decide what AI systems are too dangerous to build: corporate CEOs, government regulators, or citizens?'
             ],
             vocabulary: [
-              { word: 'EU AI Act', definition: 'The first comprehensive regulatory framework for artificial intelligence, classifying systems by risk levels and imposing strict requirements on high-risk use cases.' },
-              { word: 'Algorithmic Audit', definition: 'A systematic evaluation of an AI system\'s code, data, and decisions to verify compliance, accuracy, fairness, and security.' },
-              { word: 'Red Teaming', definition: 'The practice of systematically testing a model for vulnerabilities, toxic outputs, or unsafe behaviors to find safety gaps.' }
+              { word: 'EU AI Act', definition: 'The European Union\'s risk-based regulatory framework for AI, imposing restrictions based on potential harm.' },
+              { word: 'Algorithmic Disgorgement', definition: 'A regulatory penalty requiring a company to delete algorithms trained on illegally obtained data.' },
+              { word: 'Algorithmic Audit', definition: 'An independent evaluation of an AI system\'s code, data, and decisions to check for safety, bias, and compliance.' },
+              { word: 'Regulatory Capture', definition: 'A failure where a regulatory agency is dominated or guided by the industries it is charged with regulating.' }
             ],
-            instructionalExplanation: `### Frameworks for Democratic AI Oversight\n\nAs AI expands into high-stakes sectors, voluntary ethical codes are being replaced by binding legal frameworks. The challenge for policymakers is creating regulations that protect rights without stifling beneficial research.\n\n#### The European Union AI Act (Risk-Based Governance)\nThe EU AI Act is the global benchmark. It categorizes AI systems into four risk levels:\n1. **Unacceptable Risk**: Systems that violate fundamental human rights (e.g., social scoring, subliminal manipulation, real-time public biometric surveillance). **Banned entirely**.\n2. **High Risk**: Systems in health, education, employment, and law enforcement. Subject to strict testing, logs, and human oversight before deployment.\n3. **Limited Risk**: Systems like chatbots. Subject to basic transparency rules (users must know they are interacting with AI).\n4. **Minimal Risk**: Video games or spam filters. No regulatory restrictions.\n\n#### The Challenge of Algorithmic Auditing\nTo enforce these laws, regulators rely on **Algorithmic Auditing**. Independent auditors evaluate the models. However, auditors face massive obstacles:\n- **Proprietary Trade Secrets**: Tech corporations refuse to share source code or training data, claiming intellectual property rights.\n- **Dynamic Nature**: Models change dynamically after release, meaning an audit is only a static snapshot.`,
+            instructionalExplanation: `### Statutory Safeguards: Global AI Governance
+
+As AI systems deploy in high-stakes sectors, voluntary ethical codes are being replaced by binding legal frameworks. The challenge for policymakers is creating regulations that protect rights without stifling research.
+
+#### The European Union AI Act (Risk-Based Governance)
+
+The EU AI Act is the global benchmark. It categorizes AI systems into four risk levels:
+
+1. **Unacceptable Risk**: Systems that violate fundamental rights (e.g., social scoring, subliminal manipulation, real-time public biometric surveillance). **Banned entirely**.
+2. **High Risk**: Systems deployed in critical sectors like health, education, employment, and law enforcement. Subject to strict compliance testing, data logs, and human oversight before release.
+3. **Limited Risk**: Systems like chatbots. Subject to basic transparency rules (users must know they are interacting with AI).
+4. **Minimal Risk**: Video games or spam filters. No regulatory restrictions.
+
+#### The Enforcement Challenge: Algorithmic Auditing
+
+Regulators rely on independent audits to verify systems. However, audits face massive hurdles:
+
+- **Proprietary Trade Secrets**: Tech corporations refuse to share source code or training data, claiming intellectual property rights.
+- **Dynamic Optimization**: Models change dynamically after release, meaning an audit is only a static snapshot.`,
             discussionQuestions: [
               'Does the EU AI Act\'s risk-based model successfully balance innovation and public safety, or does it leave too many loopholes?',
               'How can civil society organizations hold multi-billion-dollar tech giants accountable for algorithm harms?'
@@ -1019,15 +1037,15 @@ export const DEMO_CURRICULA: Curriculum[] = [
             interactiveActivities: [
               {
                 title: 'EU Risk Classifier Panel',
-                instructions: 'Assign participants to represent either corporate compliance officers or civil liberties advocates. Present them with descriptions of new AI products (e.g., an automated border control scanner, an AI mental health app, a predictive credit scoring tool). Have them argue which risk category under the EU AI Act the product falls under and what testing is required.',
+                instructions: 'Assign students to represent corporate compliance officers or civil liberties advocates. Present descriptions of new AI products (e.g., border control scanner, mental health chatbot, predictive credit scoring). Students debate which risk category the product falls under and what testing is required.',
                 duration: '35 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The FTC vs. Everalbum (2021)',
-                description: 'The US Federal Trade Commission (FTC) ruled against photo-storage app Everalbum. The company used users\' photos to train its facial recognition algorithms without explicit consent. The FTC ordered Everalbum to delete the data AND destroy all facial recognition models trained on that illicit data.',
-                discussionPrompt: 'Why was ordering the destruction of the algorithm (algorithmic disgorgement) a groundbreaking regulatory intervention compared to a standard monetary fine?'
+                description: 'The US Federal Trade Commission (FTC) ruled against photo-storage app Everalbum. The company used users\' photos to train its facial recognition algorithms without consent. The FTC ordered Everalbum to delete the data AND destroy all facial recognition models trained on that data (algorithmic disgorgement).',
+                discussionPrompt: 'Why is ordering the destruction of the algorithm (disgorgement) a more effective regulatory tool than a simple monetary fine?'
               }
             ],
             realWorldExamples: [
@@ -1053,7 +1071,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                 rubric: 'Tests comprehension of classification standards under the EU AI Act.'
               }
             ],
-            instructorGuidance: 'This lesson is designed for policy and technology audiences. Focus on the mechanics of enforcement—how trade secrets, lack of technical knowledge in agencies, and global jurisdictions make regulation difficult. Discuss the concept of "regulatory capture."',
+            instructorGuidance: 'Focus on enforcement mechanics—how trade secrets, lack of technical knowledge in agencies, and global jurisdictions make regulation difficult. Discuss the concept of "regulatory capture."',
             commonMisconceptions: [
               'Myth: Self-regulation (tech companies auditing themselves) is sufficient to ensure safety. Fact: Voluntary safety commitments are non-binding and often set aside under market pressure to launch features quickly.'
             ],
@@ -1068,16 +1086,550 @@ export const DEMO_CURRICULA: Curriculum[] = [
             supportingResources: [
               'EU AI Act classification flowchart (EU-Chart)',
               'FTC Everalbum algorithmic disgorgement ruling analysis (FTC-Ever)'
-            ],
-            internalNotes: 'Perfect advanced content. Fits TruthInTech\'s policy team training objectives. Ready for pilot.',
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u-5',
+        curriculumId: 'c-1',
+        title: 'Unit 5: Community Engagement',
+        description: 'Learning how to map the network of actors involved in technology policy, analyze competing interests, and facilitate community deliberations. Culminates in a Community Deliberation & Town Hall Simulation (Action Plan Steps 1-7) where students coordinate a public meeting where diverse local actors debate the deployment of municipal algorithmic systems.',
+        order: 5,
+        lessons: [
+          {
+            id: 'l-9',
+            unitId: 'u-5',
+            title: 'Mapping Stakeholder Networks',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Introduces stakeholder mapping techniques, power/interest matrices, and network coordination in public-interest tech governance.',
             revisionHistory: [
               {
-                id: 'rev-8',
-                timestamp: '2026-07-17T11:00:00Z',
-                author: 'Marcus Vance (Policy Advisor)',
-                changeDescription: 'Initial draft. Aligned with 2024 final drafts of the EU AI Act.',
+                id: 'rev-l9-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
                 version: '1.0.0'
               }
+            ],
+            tags: ['Networks', 'Stakeholders', 'Power Matrix', 'Advocacy'],
+            competencies: ['Participating in informed public discussion', 'Understanding governance and accountability'],
+            learningObjectives: {
+              knowledge: [
+                'Understand the roles of different actors in AI governance: developers, regulators, advocacy groups, journalists, and citizens.',
+                'Explain how to evaluate stakeholder interest and influence using a power-interest grid.'
+              ],
+              skills: [
+                'Create a stakeholder map for a local technology policy issue.',
+                'Identify communication channels and leverage points to reach specific target audiences.'
+              ],
+              judgment: [
+                'Evaluate the power imbalances between tech corporations and local communities, and propose ways to elevate citizen voices.',
+                'Assess how coalition-building across sectors (e.g., combining academic research and student advocacy) increases policy impact.'
+              ],
+              application: [
+                'Map the stakeholders involved in a proposed municipal surveillance expansion and identify who has decision-making power.'
+              ],
+              reflection: [
+                'Reflect on which stakeholders are typically left out of conversations about technology deployment, and the consequences of their exclusion.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
+            difficulty: 'Intermediate',
+            format: 'Workshop',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Unit 4 (Governance) foundations.',
+            keyConcepts: ['Stakeholder Mapping', 'Power-Interest Grid', 'Leverage Points', 'Public-Interest Technology', 'Citizen Oversight'],
+            essentialQuestions: [
+              'How do we identify the network of actors who shape technological decisions in our communities?',
+              'Where can citizens intervene to influence technology policies when they lack corporate or legislative power?'
+            ],
+            vocabulary: [
+              { word: 'Stakeholder', definition: 'Any individual, group, or institution affected by or holding an interest in a policy decision or technology deployment.' },
+              { word: 'Stakeholder Mapping', definition: 'The visual exercise of identifying, analyzing, and prioritizing the key actors involved in a policy ecosystem.' },
+              { word: 'Power-Interest Grid', definition: 'A matrix tool that categorizes stakeholders based on their level of influence and their level of concern regarding an issue.' },
+              { word: 'Leverage Point', definition: 'A place in a complex system where a small shift or action can produce significant improvements or changes.' }
+            ],
+            instructionalExplanation: `### Organizing the Grid: Mapping Stakeholder Networks
+
+Technology policy does not occur in a vacuum. To affect governance, citizens must understand the **Networks** of power, interest, and influence. Decisions are shaped by developers, corporate executives, federal agencies, municipal councils, libraries, advocacy groups, journalists, and citizens.
+
+#### The Power-Interest Grid
+
+To create realistic advocacy, we use a **Power-Interest Grid**, categorizing stakeholders into four quadrants:
+
+1. **High Power, High Interest (Key Players)**: These are primary targets, like school boards or city council members deciding on a software contract.
+2. **High Power, Low Interest (Keep Satisfied)**: Actors like state funding agencies who can influence resources but are not focused on day-to-day operations.
+3. **Low Power, High Interest (Keep Informed / Empower)**: Community groups or students who are directly impacted but lack formal voting power. A key goal of advocacy is mobilizing this quadrant to pressure decision-makers.
+4. **Low Power, Low Interest (Monitor)**: General public audiences who are not engaged.
+
+#### Finding Leverage Points
+
+Advocacy groups use mapping to locate **leverage points**—such as municipal procurement rules, public comment periods, or university research boards—where citizen input can legally alter technology choices.`,
+            discussionQuestions: [
+              'Why is it a mistake to only target the developers of an AI system when trying to change how that system impacts a community?',
+              'How can a coalition of high-school students, local business owners, and university researchers work together to influence city hall technology decisions?'
+            ],
+            interactiveActivities: [
+              {
+                title: 'Surveillance Hub Stakeholder Mapping',
+                instructions: 'Present a scenario: a city is proposing to deploy automated license plate readers. Distribute role cards (e.g., police chief, local store owner, privacy activist, high school student, software salesperson, mayor). Students place each actor on a giant whiteboard Power-Interest Grid and draw lines showing influence and conflict.',
+                duration: '35 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Oakland Smart City Surveillance Debate (2014)',
+                description: 'In 2013, Oakland, California proposed building the Domain Awareness Center, a municipal surveillance hub aggregating city feeds. A coalition of privacy organizations, student activists, and local journalists mapped municipal stakeholders, organized public campaigns, and attended city council meetings. Their coordinated networks forced Oakland to limit the center\'s scope and establish the city\'s first citizen Privacy Advisory Commission.',
+                discussionPrompt: 'How did civil society networks overcome the initial power imbalance to change Oakland\'s municipal surveillance policy?'
+              }
+            ],
+            realWorldExamples: [
+              'Local parent-teacher associations partnering with digital rights groups to audit and oppose classroom surveillance software.',
+              'Independent journalists utilizing public records requests to map the relationship between municipal police departments and private facial recognition vendors.'
+            ],
+            debatePrompts: [
+              'Should public universities be prohibited from accepting funding for AI research from technology companies that actively lobby against federal regulations?'
+            ],
+            reflectionQuestions: [
+              'Think of a technology issue in your school or neighborhood. Who has the power to change this policy, and how could you capture their attention?'
+            ],
+            assessmentQuestions: [
+              {
+                question: 'In a Power-Interest Grid, how should advocates approach a stakeholder classified as Low Power, High Interest?',
+                answers: [
+                  'Ignore them entirely because they lack formal power.',
+                  'Inform and mobilize them to build a coalition that increases collective influence.',
+                  'Treat them as the primary decision-maker.',
+                  'Provide them with corporate compliance audits.'
+                ],
+                correctAnswer: 'Inform and mobilize them to build a coalition that increases collective influence.',
+                rubric: 'Tests comprehension of stakeholder grid strategies.'
+              }
+            ],
+            instructorGuidance: 'Emphasize systems thinking. Explain that technology governance is not just about the technical code, but about the social networks, budgets, contracts, and political pressures surrounding the code.',
+            commonMisconceptions: [
+              'Myth: Only elected politicians hold power in technology decisions. Fact: Municipal administrative staff, procurement officers, and public school principals often make high-impact technology choices through purchasing contracts without political votes.'
+            ],
+            accessibilityConsiderations: 'Provide large visual icons for the whiteboard grid, and read card descriptions aloud during the stakeholder mapping exercise.',
+            extensionActivities: [
+              'Students write a stakeholder map for a tech issue of their choice, identifying three distinct leverage points for community intervention.'
+            ],
+            materialsRequired: [
+              'Large paper or whiteboard space for grid',
+              'Post-it notes',
+              'Marker pens'
+            ],
+            supportingResources: [
+              'Oakland Domain Awareness Center research archives',
+              'TruthInTech Stakeholder Mapping Template'
+            ]
+          },
+          {
+            id: 'l-10',
+            unitId: 'u-5',
+            title: 'Building Community Consensus on Tech',
+            order: 2,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches techniques of deliberative dialogue, trade-off evaluation, public comment writing, and community technology consensus.',
+            revisionHistory: [
+              {
+                id: 'rev-l10-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Consensus', 'Deliberation', 'Trade-offs', 'Public Comments'],
+            competencies: ['Participating in informed public discussion', 'Reasoning about ethical tradeoffs'],
+            learningObjectives: {
+              knowledge: [
+                'Define deliberative dialogue and contrast it with competitive debate.',
+                'Identify common trade-offs in technology deployment (e.g., safety vs privacy, efficiency vs equity).'
+              ],
+              skills: [
+                'Facilitate a structured deliberation session with stakeholders holding conflicting viewpoints.',
+                'Draft a clear, evidence-based public comment letter addressing a municipal technology policy.'
+              ],
+              judgment: [
+                'Evaluate trade-offs and build consensus statements that address competing community priorities.',
+                'Assess the role of public participation in establishing public trust in technological institutions.'
+              ],
+              application: [
+                'Analyze public comments submitted to a regulatory body to identify core community arguments and concerns.'
+              ],
+              reflection: [
+                'Reflect on how your personal views on technology safety change when you actively listen to community members with different life experiences.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
+            difficulty: 'Intermediate',
+            format: 'Discussion',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Lesson 9 (Mapping Stakeholders).',
+            keyConcepts: ['Deliberative Dialogue', 'Ethical Trade-offs', 'Public Consensus', 'Public Commenting', 'Democratic Participation'],
+            essentialQuestions: [
+              'How can a community reach consensus when stakeholders have conflicting views on technology?',
+              'Why is public participation essential for building trust in technology deployments?'
+            ],
+            vocabulary: [
+              { word: 'Deliberative Dialogue', definition: 'A collaborative discussion format aimed at understanding diverse perspectives and finding common ground rather than winning an argument.' },
+              { word: 'Ethical Trade-off', definition: 'A decision-making situation where choosing one positive value (e.g., safety) requires reducing another value (e.g., privacy).' },
+              { word: 'Public Comment', definition: 'A formal submission made by citizens to government bodies regarding proposed rules, contracts, or policies.' },
+              { word: 'Trust', definition: 'The public confidence in the integrity, fairness, and accountability of an institution or technology system.' }
+            ],
+            instructionalExplanation: `### Facilitating Dialogue: Building Tech Consensus
+
+When a school or city proposes deploying an AI system, discussions often polarize. Some advocate for safety; others defend privacy. To lead communities, advocates must facilitate **Deliberative Dialogue** to evaluate **Ethical Trade-offs** and build consensus.
+
+#### Deliberation vs. Debate
+
+- **Debate** is competitive. The goal is to win by pointing out flaws in the opponent's argument. It often solidifies polarization.
+- **Deliberation** is collaborative. The goal is to understand multiple viewpoints, examine the values behind them, and find common ground to move forward.
+
+#### Evaluating Trade-offs
+
+Technology deployments involve competing goods. For example, automated face-scanning cameras in a school might increase physical safety (one positive value) but decrease student privacy and cause anxiety (competing values). Deliberation helps stakeholders identify these trade-offs, evaluate potential harms, and design policy safeguards (such as deleting data after 24 hours) to address concerns.`,
+            discussionQuestions: [
+              'If a city council debates automated cameras to catch speeding cars, what are the competing community values at stake?',
+              'How does a lack of transparent public consultation before deploying new software affect community trust in public agencies?'
+            ],
+            interactiveActivities: [
+              {
+                title: 'Consensus Circle Role-Play',
+                instructions: 'Simulate a school board meeting deciding on automated grading software. Assign students roles with conflicting priorities (e.g., overworked teacher, student concerned about data privacy, parent concerned about data privacy, principal focused on costs). Students must deliberate to draft a "Consensus Resolution" listing three conditions under which they all agree to use the software.',
+                duration: '35 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Portland Facial Recognition Bans (2020)',
+                description: 'In 2020, Portland, Oregon passed the toughest bans in the US on facial recognition, prohibiting government agencies and private businesses in public spaces from using the technology. The policy was developed through extensive deliberations between civil rights groups, local business coalitions concerned about implementation costs, and city regulators, resulting in a balanced compromise that protected civil liberties while clarifying business guidelines.',
+                discussionPrompt: 'How did deliberate stakeholder discussions help shape a policy that addressed both civil liberties and local business concerns?'
+              }
+            ],
+            realWorldExamples: [
+              'The FTC establishing public comment periods regarding rules for commercial surveillance and data security, allowing citizens to write in.',
+              'Municipalities organizing community workshops to discuss the integration of AI tools in public libraries.'
+            ],
+            debatePrompts: [
+              'Should city councils be legally prohibited from purchasing any technology contract unless they hold a public town hall session first?'
+            ],
+            reflectionQuestions: [
+              'When you have participated in a group decision, what actions helped you feel heard, and how can you apply those methods when facilitating discussions?'
+            ],
+            assessmentQuestions: [
+              {
+                question: 'What is the primary objective of a deliberative dialogue?',
+                answers: [
+                  'To prove the other side wrong using superior arguments.',
+                  'To understand different viewpoints and locate areas of shared consensus.',
+                  'To vote on a policy as quickly as possible without debate.',
+                  'To allow tech companies to advertise their compliance programs.'
+                ],
+                correctAnswer: 'To understand different viewpoints and locate areas of shared consensus.',
+                rubric: 'Verifies understanding of deliberative formats.'
+              }
+            ],
+            instructorGuidance: 'Coach students on active listening. Emphasize that finding consensus does not mean everyone agrees on everything, but that all stakeholders agree that the final proposal is fair and addresses their core concerns.',
+            commonMisconceptions: [
+              'Myth: Consensus means finding a middle ground where everyone gets half of what they want. Fact: Consensus often involves reframing the problem to design creative, new solutions that satisfy the underlying values of all parties.'
+            ],
+            accessibilityConsiderations: 'Allow students to submit consensus points in writing or via structured templates if they experience anxiety in group speaking.',
+            extensionActivities: [
+              'Students draft a formal 250-word public comment letter to a local city council addressing a hypothetical municipal technology proposal.'
+            ],
+            materialsRequired: [
+              'Role cards for Consensus Circle',
+              'Consensus resolution templates',
+              'Timer'
+            ],
+            supportingResources: [
+              'National Issues Forums Institute guide on deliberation',
+              'City of Portland Facial Recognition ordinances'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u-6',
+        curriculumId: 'c-1',
+        title: 'Unit 6: Student Leadership and Civic Action',
+        description: 'Translating classroom knowledge into concrete civic impact, developing professional advocacy skills, and implementing independent leadership projects. Culminates in a Civic Campaign & Implementation Proposal (Action Plan Steps 1-7) where students create, package, and pitch a technology policy change to real-world institutional decision-makers.',
+        order: 6,
+        lessons: [
+          {
+            id: 'l-11',
+            unitId: 'u-6',
+            title: 'Designing Feasible Tech Interventions',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches project feasibility analysis, identifying institutional adoption barriers, and applying Precision from the TRANSPARENT standard.',
+            revisionHistory: [
+              {
+                id: 'rev-l11-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Precision', 'Feasibility', 'Implementation', 'Design Thinking'],
+            competencies: ['Reasoning about ethical tradeoffs', 'Understanding governance and accountability'],
+            learningObjectives: {
+              knowledge: [
+                'Define the concept of precision in policy design: establishing clear scope, specific rules, and targeted actions.',
+                'Outline key elements of feasibility: legal authority, budget constraints, technical capacity, and social support.'
+              ],
+              skills: [
+                'Conduct a feasibility and impact audit on a proposed technology policy.',
+                'Identify structural barriers that might block a policy\'s implementation.'
+              ],
+              judgment: [
+                'Evaluate the effectiveness of a policy proposal by analyzing its potential unintended consequences.',
+                'Determine when a policy should be voluntary and when it must be mandatory.'
+              ],
+              application: [
+                'Examine a draft school board AI policy and locate three vague terms that could cause implementation confusion.'
+              ],
+              reflection: [
+                'Reflect on how your approach to problem-solving shifts when you must account for budgets, laws, and organizational friction.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
+            difficulty: 'Advanced',
+            format: 'Workshop',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Unit 5 (Community Engagement) foundations.',
+            keyConcepts: ['Policy Precision', 'Feasibility Analysis', 'Adoption Barriers', 'Impact Estimation', 'Unintended Consequences'],
+            essentialQuestions: [
+              'How do we translate general concerns about AI into specific, actionable policy proposals?',
+              'Why is checking feasibility critical when designing solutions for technology challenges?'
+            ],
+            vocabulary: [
+              { word: 'Precision', definition: 'The practice of defining problems and drafting solutions with clear scope, avoiding vague or overbroad language.' },
+              { word: 'Feasibility', definition: 'The measure of how easily a proposed solution can be implemented, taking into account laws, budgets, technology, and politics.' },
+              { word: 'Adoption Barrier', definition: 'Any obstacle (such as lack of staff training, costs, or political opposition) that prevents an organization from implementing a new policy.' },
+              { word: 'Unintended Consequence', definition: 'An outcome of a purposeful action or policy that was not intended or anticipated.' }
+            ],
+            instructionalExplanation: `### Precision in Action: Designing Feasible Policies
+
+Many advocacy campaigns fail because their demands are too vague (e.g., "Ban all bad AI"). To build lasting solutions, student leaders must practice **Precision**—defining problems carefully and designing **Feasible** interventions that respect local constraints.
+
+#### The Four Spheres of Feasibility
+
+When presenting a technology policy proposal, you must audit it across four spheres:
+
+1. **Legal Feasibility**: Does the target institution (like a school board or library) have the legal authority to enact this rule, or is it pre-empted by state or federal law?
+2. **Economic Feasibility**: What will the policy cost to implement, monitor, and enforce? Is there a budget allocated?
+3. **Technical Feasibility**: Does the organization possess the software, hardware, and staff training to execute the policy (e.g., auditing an algorithm)?
+4. **Political Feasibility**: Do key stakeholders support the change, or is there major institutional resistance?
+
+#### Avoiding Vague Directives
+
+Vague policies create loopholes or unintended harms. A precise proposal defines:
+- **Who** is regulated (e.g., specific vendors, municipal departments).
+- **What** technologies are included (e.g., biometrics vs general analytics).
+- **How** compliance is monitored (e.g., annual reports, independent audits).
+- **What** penalties apply for non-compliance.`,
+            discussionQuestions: [
+              'If a school board bans all generative AI use, what are the unintended consequences for students who lack computer access at home or use assistive writing tools?',
+              'How does carrying out a feasibility analysis help prevent advocates from making empty demands?'
+            ],
+            interactiveActivities: [
+              {
+                title: 'The Feasibility Matrix Workshop',
+                instructions: 'Students evaluate three candidate proposal concepts (e.g., requiring algorithmic audits for all school software, creating a student privacy board, banning facial recognition in parks). Students map each concept onto a 2x2 Feasibility vs Impact matrix, identify barriers, and refine the highest-scoring proposal to increase its feasibility.',
+                duration: '35 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'San Francisco\'s Ban on Secret Surveillance (2019)',
+                description: 'In 2019, San Francisco became the first major US city to ban municipal facial recognition. Critically, the law did not just announce a ban; it precisely established a detailed governance process. It required city departments to submit a "Surveillance Technology Policy" and receive explicit approval from the Board of Supervisors before purchasing any tracking equipment, ensuring municipal feasibility and public audit trails.',
+                discussionPrompt: 'Why was creating a structured approval process for all technology purchases more effective than simply declaring a ban on facial recognition?'
+              }
+            ],
+            realWorldExamples: [
+              'School districts implementing clear, specific exceptions in their AI policies to allow the use of automated text-to-speech tools for students with learning differences.',
+              'Municipalities creating phased implementation timelines for new data privacy rules to allow local businesses time to train staff and update software databases.'
+            ],
+            debatePrompts: [
+              'Should student designers prioritize the economic cost of a technology safeguard, or should civil liberties protection be guaranteed regardless of cost?'
+            ],
+            reflectionQuestions: [
+              'How has your understanding of technology policy evolved? Do you think change is primarily driven by technical code or by administrative guidelines?'
+            ],
+            assessmentQuestions: [
+              {
+                question: 'Which of the following is an example of an economic feasibility barrier?',
+                answers: [
+                  'A city council lacking the legal authority to pass a data privacy law.',
+                  'A school board lacking the funds to purchase algorithm auditing software and train staff.',
+                  'A police department refusing to share surveillance logs due to public opposition.',
+                  'A software program failing to run on older operating systems.'
+                ],
+                correctAnswer: 'A school board lacking the funds to purchase algorithm auditing software and train staff.',
+                rubric: 'Verifies understanding of economic feasibility barriers.'
+              }
+            ],
+            instructorGuidance: 'Guide students to avoid the "perfect solution fallacy." Teach them that a localized, compromise policy that is 100% feasible and enforceable is superior to an ambitious policy that cannot be implemented.',
+            commonMisconceptions: [
+              'Myth: If a technology policy is passed, it automatically changes behavior. Fact: Without clear funding, designated staff, and compliance monitoring, policies frequently remain unenforced.'
+            ],
+            accessibilityConsiderations: 'Provide digital matrix templates with screen-magnification options for the Feasibility Matrix workshop.',
+            extensionActivities: [
+              'Select a policy proposal and write down three potential barriers to its adoption, along with mitigation strategies.'
+            ],
+            materialsRequired: [
+              'Feasibility Matrix sheets',
+              'Post-it notes',
+              'Pens'
+            ],
+            supportingResources: [
+              'City of San Francisco Ordinance No. 190111 text',
+              'TruthInTech Feasibility Checklist Guide'
+            ]
+          },
+          {
+            id: 'l-12',
+            unitId: 'u-6',
+            title: 'Professional Communication and Advocacy',
+            order: 2,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Prepares students for capstone delivery. Focuses on pitching, drafting op-eds, writing formal comments, and professional presentation.',
+            revisionHistory: [
+              {
+                id: 'rev-l12-1',
+                timestamp: '2026-07-20T10:00:00Z',
+                author: 'TruthInTech Curriculum Committee',
+                changeDescription: 'Initial release of official curriculum.',
+                version: '1.0.0'
+              }
+            ],
+            tags: ['Advocacy', 'Public Speaking', 'Policy Pitch', 'Civic Action'],
+            competencies: ['Communicating about technology responsibly', 'Participating in informed public discussion'],
+            learningObjectives: {
+              knowledge: [
+                'Explain how to structure a compelling, evidence-based policy argument using the problem-solution-action framework.',
+                'Identify key differences in tone and style between an academic report, a policy brief, and a public op-ed.'
+              ],
+              skills: [
+                'Deliver a professional 3-minute pitch presenting a technology policy recommendation.',
+                'Draft a persuasive op-ed or public letter addressing a localized technology issue.'
+              ],
+              judgment: [
+                'Assess the effectiveness of a policy pitch based on its clarity, evidence, and suitability for the target audience.',
+                'Evaluate the role of civic advocacy in shaping technology standards at the local level.'
+              ],
+              application: [
+                'Write and present a formal proposal containing problem identification, evidence, feasibility, and stakeholder maps.'
+              ],
+              reflection: [
+                'Reflect on how your confidence in participating in democratic technology governance has changed throughout this curriculum.'
+              ]
+            },
+            targetAgeGroup: '14-18 years',
+            educationalLevel: 'High school',
+            difficulty: 'Advanced',
+            format: 'Seminar',
+            estimatedDuration: '90 minutes',
+            requiredPriorKnowledge: 'Lesson 11 (Designing Tech Interventions).',
+            keyConcepts: ['Professional Communication', 'Policy Pitching', 'Problem-Solution-Action Framework', 'Civic Leadership', 'Op-Ed Writing'],
+            essentialQuestions: [
+              'How do citizen advocates communicate complex technology policy recommendations to inspire decision-makers to act?',
+              'What steps can young people take to become recognized leaders in technology governance within their schools and cities?'
+            ],
+            vocabulary: [
+              { word: 'Advocacy', definition: 'The public support for or recommendation of a particular cause, policy, or course of action.' },
+              { word: 'Policy Brief', definition: 'A concise, professional document that summarizes an issue, evaluates policy options, and recommends a specific path.' },
+              { word: 'Op-Ed', definition: 'A short opinion piece published in a newspaper or media outlet, typically representing the writer\'s personal perspective.' },
+              { word: 'Pitch', definition: 'A brief, structured presentation designed to persuade an audience to adopt a recommended action or idea.' }
+            ],
+            instructionalExplanation: `### Civic Action: Professional Advocacy
+
+The final step in technology governance is communicating recommendations. An excellent technical audit or policy design is only effective if it can be presented to decision-makers in a clear, persuasive, and professional format.
+
+#### The Problem-Solution-Action Framework
+
+When presenting recommendations to school boards, city councils, or organizations, advocates use a three-step persuasive structure:
+
+1. **Problem (The Challenge)**: Establish the issue with evidence. Avoid emotional generalizations. (e.g., "Our school district uses an automated plagiarism detector with a 4% false-positive rate, disproportionately flagging ESL students.")
+2. **Solution (The Recommendation)**: Detail a precise, feasible intervention. (e.g., "We recommend amending the district grading policy to prohibit teachers from using automated AI scores as the sole basis for academic sanctions.")
+3. **Action (The Next Step)**: Provide a clear call to action. (e.g., "We ask the school board to approve the formation of a student-faculty technology review committee to evaluate software vendors.")
+
+#### Mediums of Communication
+
+Advocates tailor their arguments to different channels:
+- **Policy Briefs**: Structured documents for administrators containing stakeholder maps and feasibility studies.
+- **Op-Eds**: 600-word articles for local newspapers translating technical details into public narratives.
+- **Civic Pitches**: 3-minute oral presentations focusing on evidence, impact, and action.`,
+            discussionQuestions: [
+              'Why is it important to present local data and community testimonies when pitching a technology policy to a school board or city council, rather than relying on global studies?',
+              'How can young people utilize their unique perspectives as students to establish authority when discussing technology use in classrooms?'
+            ],
+            interactiveActivities: [
+              {
+                title: 'The 3-Minute Civic Pitch',
+                instructions: 'Students work in pairs to deliver a professional 3-minute pitch for their culminating unit proposal to a panel of peers acting as school board members or city councilors. Peers evaluate the pitch based on clarity of problem, precision of solution, feasibility details, and professional delivery, providing constructive feedback.',
+                duration: '45 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Algorithmic Justice League\'s Congressional Briefings',
+                description: 'Dr. Joy Buolamwini founded the Algorithmic Justice League (AJL) to address bias in facial analysis. To affect governance, the AJL did not just publish academic papers. They conducted briefings for congressional committees, testified before federal panels, and created short videos explaining facial recognition inaccuracies to the public, eventually leading to federal bans on the technology in public housing.',
+                discussionPrompt: 'How did the AJL\'s combination of research, visual media, and direct legislative testimony help translate technology audits into public policy?'
+              }
+            ],
+            realWorldExamples: [
+              'High school students in Chicago writing op-eds in local newspapers advocating for public data privacy rules in municipal parks, leading to council hearings.',
+              'Student representatives presenting a formal policy proposal to a university board regarding privacy protections for remote exams.'
+            ],
+            debatePrompts: [
+              'Should students have a mandatory voting seat on school board committees that decide on the purchase of educational software products?'
+            ],
+            reflectionQuestions: [
+              'Looking back at the beginning of this curriculum, how has your confidence in analyzing and discussing technology policies grown? What leadership role do you hope to play next?'
+            ],
+            assessmentQuestions: [
+              {
+                question: 'Which of the following is the most effective way to structure the beginning of a civic pitch?',
+                answers: [
+                  'Start with a broad warning about the dangers of machines ruling the world.',
+                  'State a clear, localized problem backed by verified evidence.',
+                  'Describe the history of computer programming languages.',
+                  'Present a list of all tech companies currently operating in the state.'
+                ],
+                correctAnswer: 'State a clear, localized problem backed by verified evidence.',
+                rubric: 'Tests comprehension of effective advocacy presentation structures.'
+              }
+            ],
+            instructorGuidance: 'Encourage a professional, respectful, and authoritative tone. Help students focus on actionable recommendations. Remind them that decision-makers respond best to clear evidence, localized impact, and feasible, budget-conscious solutions.',
+            commonMisconceptions: [
+              'Myth: Young people cannot influence policy because they cannot vote. Fact: Many municipal and school policies are shaped directly by public comment sessions and direct pitches where student testimonies hold significant weight.'
+            ],
+            accessibilityConsiderations: 'Provide alternative presentation options (e.g., recorded video pitches, written briefs, or visual poster boards) for students with public speaking differences.',
+            extensionActivities: [
+              'Submit a finalized policy proposal to your school principal or local library administrator, requesting a short follow-up meeting.'
+            ],
+            materialsRequired: [
+              'Evaluation sheets for pitches',
+              'Timer',
+              'Presentation projector (optional)'
+            ],
+            supportingResources: [
+              'Algorithmic Justice League congressional testimony transcript',
+              'TruthInTech 3-Minute Pitch Evaluation Rubric'
             ]
           }
         ]
