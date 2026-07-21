@@ -13,7 +13,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
     id: 'c-4',
     programId: 'p-1',
     name: 'Algorithmic Curiosity & Observation Guild (Elementary School)',
-    description: 'An observation and inquiry pathway for grades 3-5, guiding students to recognize algorithms in daily life and ask critical questions about how automated recommendations shape play.',
+    description: 'An inquiry pathway for grades 3-5, guiding students to recognize algorithms in daily life and ask critical questions about how automated recommendations shape play.',
     targetAudience: 'Elementary school',
     version: '1.0.0-official',
     status: 'approved',
@@ -23,245 +23,467 @@ export const DEMO_CURRICULA: Curriculum[] = [
       {
         id: 'u-e1',
         curriculumId: 'c-4',
-        title: 'Unit 1: Unveiling Hidden Algorithms',
-        description: 'Exploring how everyday objects and tools make decisions based on human instructions. Culminates in a signature portfolio project mapping household smart systems.',
+        title: 'Unit 1: Everyday Smart Helpers',
+        description: 'Exploring how automated tools make choices based on rules. Culminates in a smart helper map.',
         order: 1,
         lessons: [
           {
             id: 'l-e1',
             unitId: 'u-e1',
-            title: 'Finding Algorithmic Helpers in Our Daily Lives',
+            title: 'Mapping Smart Helpers in Our School',
             order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Focuses on the Action Plan: Identification. Quietly integrates the Access and Truth principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-le1-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
+            internalNotes: 'Focuses on identifying algorithms. Format: Field Investigation.',
+            revisionHistory: [],
             tags: ['Everyday AI', 'Observation', 'Digital Literacy'],
             competencies: ['Understanding AI systems', 'Communicating about technology responsibly'],
             learningObjectives: {
-              knowledge: [
-                'Define an algorithm as a list of step-by-step instructions written by humans.',
-                'Identify at least three algorithmic systems encountered in everyday life.'
-              ],
-              skills: [
-                'Log and categorize daily technology interactions.',
-                'Formulate critical questions about how a smart system functions.'
-              ],
-              judgment: [
-                'Distinguish between human decision-making and automated machine execution.',
-                'Recognize that humans control the rules and guidelines of smart helper tools.'
-              ],
-              application: [
-                'Create a visual map tracing how information flows into a smart home system.'
-              ],
-              reflection: [
-                'Consider how life changes when decisions are delegated to automated systems.'
-              ]
+              knowledge: ['Define an algorithm as a list of step-by-step instructions written by humans.', 'Identify smart systems in everyday environments.'],
+              skills: ['Log and map daily technology interactions.'],
+              judgment: ['Distinguish between human choices and machine executions.'],
+              application: ['Draw a flow map of inputs and outputs of a classroom helper device.'],
+              reflection: ['Reflect on how delegating tasks to machines changes how we learn.']
             },
             targetAgeGroup: '8-10 years',
             educationalLevel: 'Elementary school',
             difficulty: 'Beginner',
             format: 'Lab',
             estimatedDuration: '60 minutes',
-            requiredPriorKnowledge: 'Familiarity with basic web browsing and smart devices.',
+            requiredPriorKnowledge: 'None',
             keyConcepts: ['Algorithm', 'Smart Helper', 'Data Input', 'Human Designer'],
-            essentialQuestions: [
-              'What is happening when a machine makes a choice for us?',
-              'Why does it matter who wrote the instructions?',
-              'What can I realistically do to understand the systems in my life?'
-            ],
+            essentialQuestions: ['What is happening when a machine makes a choice for us?', 'Why does it matter who wrote the rules?'],
             vocabulary: [
               { word: 'Algorithm', definition: 'A step-by-step list of instructions written by humans to tell a computer how to complete a task.' },
-              { word: 'Smart Helper', definition: 'A machine or application that performs a specific job using instructions and data, like suggesting a video or routing traffic.' },
-              { word: 'Human Designer', definition: 'The programmer or design team responsible for creating the rules and database that guide an automated system.' }
+              { word: 'Smart Helper', definition: 'A machine or application that performs a specific job using instructions and data, like suggesting a video or routing traffic.' }
             ],
-            instructionalExplanation: `ALGORITHMS ARE HUMAN GUIDES
-
-An algorithm is not a magical brain. It is simply a list of step-by-step instructions written by human programmers. When you search for a book in the library, or look at suggested games on a tablet, a computer program is executing rules. The computer is looking at the examples it has been given and matching them to your search.
-
-WHO MAKES THE CHOICE
-
-Every automated decision begins with human design. If a smart vacuum cleans a room, a programmer decided how it should map the floors. If an educational app suggests a math problem, a teacher and a developer chose how to trigger that question. Because these systems are designed by people, they can inherit the values and limitations of the creators.
-
-OUR ROLE AS OBSERVERS
-
-To be responsible technology citizens, we must first learn to see these systems. By mapping where smart helpers are used in our schools and homes, we can ensure that we use them to support human goals and protect public trust.`,
-            discussionQuestions: [
-              'If a smart toy robot can repeat words you say, does it understand the words?',
-              'Why is it important to remember that humans write the rules for all smart tools?'
-            ],
+            instructionalExplanation: 'Algorithms are human instructions. Every automated decision begins with human design. When a tablet recommends a video, it follows rules written by a designer.',
+            discussionQuestions: ['Who wrote the instructions for our school lights?', 'Can a robot think on its own?'],
             interactiveActivities: [
               {
                 title: 'Smart Helper Scavenger Hunt',
-                instructions: 'Students work in pairs with a checklist to explore the classroom or school library. They search for automated systems like motion-sensing lights, electronic catalog search terminals, smart speakers, and automated thermostats. They log what inputs the device uses (e.g., motion, touch, temperature) and what choices the device makes, sketching their findings on a map.',
-                duration: '25 minutes'
-              }
-            ],
-            caseStudies: [
-              {
-                title: 'Playlists and YouTube Kids Recommendations',
-                description: 'The recommendation engine on YouTube Kids uses automated filtering algorithms to suggest the next cartoon. It analyzes past view history and groups videos by color, topic, and title keywords.',
-                discussionPrompt: 'How does the system decide what cartoon you should watch next, and who holds the power to shape that list?'
-              }
-            ],
-            realWorldExamples: [
-              'Smart speaker playing a song when it hears your voice command.',
-              'A streaming video platform showing a thumbnail image of a cartoon based on similar shows you viewed.'
-            ],
-            debatePrompts: [
-              'Should a tablet screen automatically lock after 30 minutes to protect eye health, or should kids decide when to take a break?'
-            ],
-            reflectionQuestions: [
-              'Which smart helpers in your home save you time? Which ones sometimes make mistakes?'
-            ],
-            assessmentQuestions: [
-              {
-                question: 'Portfolio Deliverable: My Algorithmic Day Diary',
-                rubric: 'Examine student diary submissions for: (1) Clear identification of at least two real-world algorithmic systems. (2) Accurate categorization of the input data used by the system. (3) Formulation of three thoughtful questions directed at the human designer regarding how the system makes choices.'
-              }
-            ],
-            instructorGuidance: 'Keep language playful. Avoid technical jargon. Emphasize that all algorithms are created by people, so they are not always perfect and can be questioned.',
-            commonMisconceptions: [
-              'Myth: Smart robots have real human brains and feelings. Fact: Smart systems only run mathematical math instructions written by human programmers.'
-            ],
-            accessibilityConsiderations: 'Provide large-print checklists for the scavenger hunt. Allow students to dictate their observations.',
-            extensionActivities: [
-              'Design a poster showing a helper robot and write five clear rules you would give it to help classmates.'
-            ],
-            materialsRequired: [
-              'Classroom map templates',
-              'Smart Helper Scavenger checklists'
-            ],
-            supportingResources: [
-              'Google Quick Draw online tool link',
-              'TruthInTech Elementary Curriculum Guide 1'
-            ]
-          },
-          {
-            id: 'l-e2',
-            unitId: 'u-e1',
-            title: 'How Smart Machines Learn from Examples',
-            order: 2,
-            version: '1.0.0',
-            status: 'approved',
-            internalNotes: 'Introduces training data and machine learning classifiers. Quietly aligns with the Trust and Precision principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-le2-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
-            tags: ['Machine Learning', 'Training Data', 'Inquiry'],
-            competencies: ['Understanding AI systems', 'Understanding privacy and data'],
-            learningObjectives: {
-              knowledge: [
-                'Explain that machine learning means training a computer by showing it many examples.',
-                'Explain that a computer classifier can make mistakes if the examples are incomplete.'
-              ],
-              skills: [
-                'Train a simple image or sound classifier using a webcam or visual cards.',
-                'Identify when a database lacks diverse training examples.'
-              ],
-              judgment: [
-                'Evaluate whether a computer guess is correct based on the inputs provided.',
-                'Understand that a computer only knows what is in its training library.'
-              ],
-              application: [
-                'Create a corrected set of training examples to fix a classification error.'
-              ],
-              reflection: [
-                'Reflect on how humans learn from diverse experiences, and why computers need the same.'
-              ]
-            },
-            targetAgeGroup: '8-10 years',
-            educationalLevel: 'Elementary school',
-            difficulty: 'Beginner',
-            format: 'Lab',
-            estimatedDuration: '60 minutes',
-            requiredPriorKnowledge: 'Lesson 1 (Finding Algorithmic Helpers).',
-            keyConcepts: ['Machine Learning', 'Training Examples', 'Classifier', 'Incomplete Data'],
-            essentialQuestions: [
-              'How do computers learn to recognize objects?',
-              'Why does the variety of examples matter?',
-              'What can we do to help computers make fairer choices?'
-            ],
-            vocabulary: [
-              { word: 'Machine Learning', definition: 'A method where computers learn to find patterns and make decisions by looking at thousands of examples instead of just following fixed rules.' },
-              { word: 'Training Examples', definition: 'The images, sounds, or texts fed into a computer system to help it learn what different things look or sound like.' },
-              { word: 'Classifier', definition: 'A machine learning program that sorts inputs into groups, such as separating pictures of apples from oranges.' }
-            ],
-            instructionalExplanation: `LEARNING FROM EXAMPLE SETS
-
-Instead of typing thousands of specific rules, programmers today train computers using machine learning. We feed the system a library of training examples. For instance, to teach a computer to recognize a dog, we show it thousands of dog photos. The computer analyzes the lines, colors, and shapes to find common patterns.
-
-THE LIMITS OF TRAINING DATA
-
-A computer does not actually know what a dog is. It only knows the math patterns in the images it was shown. If you only show the computer pictures of brown, fluffy dogs, it will not recognize a white, short-haired dog. It will assume the white dog is a cat or something else. The computer can only make choices based on the exact database we provide.
-
-RECOGNIZING INCOMPLETE DATA
-
-When smart systems make mistakes in the real world, it is often because their training data was incomplete or not diverse enough. If we want systems that work well for everyone, we must verify that the training data represents all different possibilities and communities.`,
-            discussionQuestions: [
-              'If a computer only saw pictures of apples, what would it say when you showed it a banana?',
-              'How can programmers make sure they do not use incomplete data sets?'
-            ],
-            interactiveActivities: [
-              {
-                title: 'Teachable Machine Drawing Class',
-                instructions: 'Students use Google Teachable Machine at https://teachablemachine.withgoogle.com or paper card sorting. They train a computer model to tell the difference between drawings of smiley faces and frowny faces. They capture 10 examples of each. They then test the model with a drawing that is half-smiling, noting the computer confidence level and where it makes mistakes.',
+                instructions: 'Explore the school in pairs. Find motion lights, thermostats, and speakers. Draw where inputs go and outputs come out.',
                 duration: '30 minutes'
               }
             ],
             caseStudies: [
               {
+                title: 'Playlists and YouTube Kids Recommendations',
+                description: 'The recommendation engine on YouTube Kids uses automated filtering algorithms to suggest the next cartoon.',
+                discussionPrompt: 'How does the system decide what cartoon you should watch next, and who holds the power to shape that list?'
+              }
+            ],
+            realWorldExamples: ['Smart speaker playing a song when it hears a voice command.'],
+            debatePrompts: ['Should tablet screen limits be set by rules on the screen or by parents?'],
+            reflectionQuestions: ['Which smart helpers in your home save you time? Which ones sometimes make mistakes?'],
+            assessmentQuestions: [
+              {
+                question: 'Complete your Smart Helper Scavenger map and list the rules.',
+                rubric: 'Examine student maps for: (1) Clear identification of at least two systems. (2) Accurate categorization of inputs/outputs.'
+              }
+            ],
+            instructorGuidance: 'Keep language playful. Emphasize that all algorithms are created by people.',
+            commonMisconceptions: ['Myth: Smart robots have real human brains. Fact: Smart systems only run mathematical instructions.'],
+            accessibilityConsiderations: 'Provide large-print checklists for the scavenger hunt.',
+            extensionActivities: ['Design a poster showing a helper robot and write five rules you would give it.'],
+            materialsRequired: ['Classroom map templates', 'Scavenger checklists'],
+            supportingResources: ['TruthInTech Elementary Curriculum Guide 1'],
+            instructionalFormat: 'field investigations',
+            portfolioArtifactName: 'Smart Helper Scavenger Map',
+            portfolioArtifactDescription: 'A hand-drawn map of classroom automated helpers showing inputs (sensors/buttons) and outputs (actions), annotated with rules.',
+            instructorScript: 'Welcome class! Today we are going to be technology detectives. When you walk into a room and the lights turn on, is there a tiny ghost flipping the switch? No! It is an algorithm. Let\'s go find them!',
+            facilitationGuidance: '0-10m: Introduction. 10-40m: Scavenger hunt. 40-50m: Mapping. 50-60m: Reflection.',
+            classroomManagement: 'Set clear boundaries for classroom exploration. Keep students in pairs.',
+            studentWorksheet: 'Name of Smart Helper:\nWhere is it located?:\nWhat is the input (e.g. motion, button)?:\nWhat is the output (e.g. light, sound)?:\nWho wrote the rules?:',
+            expectedStudentResponses: 'Student should identify a motion sensor light, input is body movement, output is light, human programmers wrote the rules.',
+            interdisciplinaryConnections: ['Social Studies: Community infrastructure', 'Science: Sensors and energy'],
+            localAdaptation: 'Adapt checklists to match devices available in your specific school building.'
+          }
+        ]
+      },
+      {
+        id: 'u-e2',
+        curriculumId: 'c-4',
+        title: 'Unit 2: The Data Collections That Teach Machines',
+        description: 'How machine classifiers sort things based on training examples.',
+        order: 2,
+        lessons: [
+          {
+            id: 'l-e2',
+            unitId: 'u-e2',
+            title: 'Training a Friendly Classifier',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches dataset representation. Format: Design Thinking Workshop.',
+            revisionHistory: [],
+            tags: ['Machine Learning', 'Training Data', 'Inquiry'],
+            competencies: ['Understanding AI systems', 'Understanding privacy and data'],
+            learningObjectives: {
+              knowledge: ['Explain that machine learning means training a computer with examples.', 'Explain that classifiers can make mistakes if data is incomplete.'],
+              skills: ['Identify when a database lacks diverse training examples.'],
+              judgment: ['Understand that a computer only knows what is in its training library.'],
+              application: ['Create a set of training examples to fix a sorting error.'],
+              reflection: ['Reflect on why computers need diverse examples to make fair choices.']
+            },
+            targetAgeGroup: '8-10 years',
+            estimatedDuration: '60 minutes',
+            requiredPriorKnowledge: 'Lesson 1',
+            keyConcepts: ['Machine Learning', 'Training Examples', 'Classifier', 'Incomplete Data'],
+            essentialQuestions: ['How do computers learn to recognize objects?', 'Why does the variety of examples matter?'],
+            vocabulary: [
+              { word: 'Machine Learning', definition: 'A method where computers learn to find patterns by looking at examples instead of just following fixed rules.' },
+              { word: 'Training Examples', definition: 'The images, sounds, or texts fed into a computer system to help it learn.' }
+            ],
+            instructionalExplanation: 'Instead of typing thousands of specific rules, programmers train computers using examples. If a computer only sees pictures of apples, it won\'t recognize a banana.',
+            discussionQuestions: ['What happens if we only teach a computer about cats?'],
+            interactiveActivities: [
+              {
+                title: 'Physical Card Sorting Game',
+                instructions: 'Students sort cards of apples, tomatoes, and red balls. Identify which features confusingly map to the wrong category.',
+                duration: '35 minutes'
+              }
+            ],
+            caseStudies: [
+              {
                 title: 'The Apple vs Tomato Classifier',
-                description: 'A sorting machine was trained to separate red apples from green leaves. When a researcher placed a round red tomato on the conveyor belt, the machine sorted it into the apple bin because it had only learned to sort by color and roundness.',
+                description: 'A sorting machine sorted a red tomato into the apple bin because it had only learned to sort by color and roundness.',
                 discussionPrompt: 'Why did the machine get confused, and how would you expand the training library to fix this error?'
               }
             ],
-            realWorldExamples: [
-              'An email app learning to mark messages as spam because you clicked delete on similar emails.',
-              'A digital camera drawing a yellow square around faces by looking for eyes and mouth shapes.'
-            ],
-            debatePrompts: [
-              'If a computer makes a mistake sorting toys, is it the computer\'s fault or the programmer\'s fault?'
-            ],
-            reflectionQuestions: [
-              'How do you learn a new game? Do you learn by reading rules, or by practicing with examples?'
-            ],
+            realWorldExamples: ['An email app learning to mark messages as spam because you deleted similar emails.'],
+            debatePrompts: ['Is it the computer\'s fault or the programmer\'s fault when a classifier makes a mistake?'],
+            reflectionQuestions: ['How do you learn a new game? By reading rules or practicing with examples?'],
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: Training Dataset Audit Card',
-                rubric: 'Examine student audit cards for: (1) Accurate description of the model goal. (2) Identification of what training examples were shown. (3) Identification of what examples were missing or skipped. (4) Clear step-by-step proposal of new examples to add to make the classifier more accurate.'
+                question: 'Draft a card showing missing training data examples.',
+                rubric: 'Assess student audit cards for: (1) Clear identification of missing examples. (2) Corrective action plan.'
               }
             ],
-            instructorGuidance: 'Provide hands-on visual classifiers. Focus on the concept that data is human-chosen, and thus reflects human choices.',
-            commonMisconceptions: [
-              'Myth: Computers learn on their own from the air. Fact: Computers can only learn from the specific data collections that humans gather and label.'
+            instructorGuidance: 'Use high-contrast colored cards to model database classification.',
+            commonMisconceptions: ['Myth: Computers learn on their own from the air. Fact: Computers only learn from the data humans gather.'],
+            accessibilityConsiderations: 'Use physical textured blocks for students who prefer tactile learning.',
+            extensionActivities: ['Train a friend to recognize a fictional creature based on 5 positive card examples.'],
+            materialsRequired: ['Drawing cards', 'Sorting trays'],
+            supportingResources: ['Teachable Machine platform link'],
+            instructionalFormat: 'design thinking workshops',
+            portfolioArtifactName: 'Training Dataset Audit Card',
+            portfolioArtifactDescription: 'A dataset audit card showing what images were fed into a model, which ones were missing, and a list of new examples needed to fix sorting bias.',
+            instructorScript: 'Welcome back! Today we teach a computer how to see. But remember, a computer is like a baby - it only knows what we show it. If we only show it red apples, will it know what a green apple is?',
+            facilitationGuidance: '0-15m: Core explanation of training data. 15-45m: Card sorting workshop. 45-60m: Auditing dataset cards.',
+            classroomManagement: 'Use structured grouping to distribute roles: sorting leader, data tracker, and error auditor.',
+            studentWorksheet: 'Model Goal (What are we sorting?):\nExamples shown (Inputs):\nExamples missing:\nHow to fix the error (Action plan):',
+            expectedStudentResponses: 'Goal: Sort fruits. Shown: Red round apples. Missing: Green apples, yellow bananas. Fix: Add 10 pictures of yellow bananas and green apples to the dataset.',
+            interdisciplinaryConnections: ['Mathematics: Categorization and sets', 'Art: Visual representation'],
+            localAdaptation: 'Use actual leaves, stones, and twigs from the schoolyard as sorting objects.'
+          }
+        ]
+      },
+      {
+        id: 'u-e3',
+        curriculumId: 'c-4',
+        title: 'Unit 3: Hidden Rules & Sorting Engines',
+        description: 'How recommendation algorithms use rules to choose what we see next.',
+        order: 3,
+        lessons: [
+          {
+            id: 'l-e3',
+            unitId: 'u-e3',
+            title: 'Who Chooses Next? Recommendation Rules',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches rules of recommendation engines. Format: Ethics Deliberation.',
+            revisionHistory: [],
+            tags: ['Recommendation', 'Sorting', 'Ethics'],
+            competencies: ['Understanding AI systems', 'Reasoning about ethical tradeoffs'],
+            learningObjectives: {
+              knowledge: ['Explain how sorting engines use scores to recommend items.'],
+              skills: ['Identify rules and weights in a mock scoring grid.'],
+              judgment: ['Evaluate whether recommendations are balanced or extreme.'],
+              application: ['Design a set of play rules that prioritize healthy variety over clicking frequency.'],
+              reflection: ['Reflect on how suggestion feeds alter your daily habits.']
+            },
+            targetAgeGroup: '8-10 years',
+            estimatedDuration: '60 minutes',
+            requiredPriorKnowledge: 'Lesson 2',
+            keyConcepts: ['Sorting Engine', 'Recommendation Rules', 'Engagement', 'Healthy Diet'],
+            essentialQuestions: ['Who decides what we watch or read next?', 'How do recommendation rules change our actions?'],
+            vocabulary: [
+              { word: 'Sorting Engine', definition: 'A program that scores and orders items based on specific rules to decide what is shown first.' }
             ],
-            accessibilityConsiderations: 'Use high-contrast physical colored blocks for students who do not have access to webcams for Teachable Machine.',
-            extensionActivities: [
-              'Create a physical card sorting game where you train a friend to recognize a fictional creature based on 5 positive card examples.'
+            instructionalExplanation: 'Recommendation systems use scores. If you click on a game, the engine adds points to similar games and shows them first. This can create bubbles.',
+            discussionQuestions: ['Why does a website want you to click more?', 'What happens if you only eat chocolate?'],
+            interactiveActivities: [
+              {
+                title: 'Recommendation Board Game',
+                instructions: 'Play a board game where sorting cards dictate movement. Alter card weights to change game winners.',
+                duration: '35 minutes'
+              }
             ],
-            materialsRequired: [
-              'Webcams or paper drawing cards',
-              'Teachable Machine audit worksheets'
+            caseStudies: [
+              {
+                title: 'The Candy Bar recommendation',
+                description: 'A school store app always suggested chocolate bars at checkout because they were popular, causing healthy fruits to be ignored.',
+                discussionPrompt: 'How would you change the rules of the school store app to encourage healthier purchases?'
+              }
             ],
-            supportingResources: [
-              'Google Teachable Machine platform link',
-              'TruthInTech Elementary Curriculum Guide 2'
-            ]
+            realWorldExamples: ['A video platform suggesting a cartoon with a similar thumbnail to one you just watched.'],
+            debatePrompts: ['Should sorting engines suggest only what we like, or also things we have never seen?'],
+            reflectionQuestions: ['Does your tablet ever show you videos that make you feel angry or anxious?'],
+            assessmentQuestions: [
+              {
+                question: 'Draw a recommendation rule sheet for a healthy school feed.',
+                rubric: 'Assess student rule sheets for: (1) Inclusion of balanced weights. (2) Focus on diverse items.'
+              }
+            ],
+            instructorGuidance: 'Use food analogies to explain content consumption habits.',
+            commonMisconceptions: ['Myth: Suggestion engines choose what is best for you. Fact: They choose what is most likely to keep you on the app.'],
+            accessibilityConsiderations: 'Provide pre-scored grids for students with math processing accommodations.',
+            extensionActivities: ['Design a feed interface showing a balanced mix of news, play, and learning.'],
+            materialsRequired: ['Game board sheets', 'Rule cards'],
+            supportingResources: ['Healthy Tech for Kids guides'],
+            instructionalFormat: 'ethics deliberations',
+            portfolioArtifactName: 'Balanced Play Rules Map',
+            portfolioArtifactDescription: 'A blueprint of scoring rules for a children video platform, illustrating points awarded for educational value, local community news, and active play recommendations.',
+            instructorScript: 'Today we look at suggestion engines. Think of a feed like a buffet. If the chef only places cookies in front of you, you will eat cookies. Let\'s write rules to ensure the chef also shows us veggies!',
+            facilitationGuidance: '0-15m: Explain suggestion engines and weights. 15-45m: Play rules board game. 45-60m: Deliberate on ethical rules.',
+            classroomManagement: 'Monitor deliberations to ensure all students take turns sharing recommendations.',
+            studentWorksheet: 'Website Topic:\nOld rule (Max Clicks):\nNew rule (Healthy Variety):\nWhy is the new rule better?:',
+            expectedStudentResponses: 'Topic: Video games. Old: Suggest similar games. New: Suggest one game, then one reading activity. Better: Keeps kids active and learning instead of just staring at screens.',
+            interdisciplinaryConnections: ['Ethics: Fairness and variety', 'Civic Education: Public health'],
+            localAdaptation: 'Use examples of local school lunch choices or library book suggestions.'
+          }
+        ]
+      },
+      {
+        id: 'u-e4',
+        curriculumId: 'c-4',
+        title: 'Unit 4: Screen Time & Attention Traps',
+        description: 'Analyzing how digital designs capture and retain attention. Format: Media Investigation.',
+        order: 4,
+        lessons: [
+          {
+            id: 'l-e4',
+            unitId: 'u-e4',
+            title: 'Decoding the Infinite Scroll',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches design triggers. Format: Media Investigation.',
+            revisionHistory: [],
+            tags: ['Attention', 'Design Triggers', 'Media Literacy'],
+            competencies: ['Understanding AI systems', 'Recognizing bias and limitations'],
+            learningObjectives: {
+              knowledge: ['Describe how infinite scroll remove natural stopping cues.'],
+              skills: ['Track and document personal attention triggers on devices.'],
+              judgment: ['Evaluate the intention behind notification alerts.'],
+              application: ['Create an attention-tracking journal entry mapping design traps.'],
+              reflection: ['Reflect on how screen designs impact face-to-face family time.']
+            },
+            targetAgeGroup: '8-10 years',
+            estimatedDuration: '60 minutes',
+            requiredPriorKnowledge: 'Lesson 3',
+            keyConcepts: ['Infinite Scroll', 'Attention Trap', 'Stopping Cue', 'Notification'],
+            essentialQuestions: ['Why is it hard to turn off the tablet?', 'What is a stopping cue, and why do apps hide them?'],
+            vocabulary: [
+              { word: 'Stopping Cue', definition: 'A natural indicator that tells a user they have reached the end, like the last page of a book or the bottom of a bowl.' }
+            ],
+            instructionalExplanation: 'App developers design systems to keep you looking. By removing stopping cues, they create an infinite feed that automatically loads more content, trapping your attention.',
+            discussionQuestions: ['How do you feel when your tablet screen time limit goes off?'],
+            interactiveActivities: [
+              {
+                title: 'Stopping Cue Experiment',
+                instructions: 'Compare reading a physical book (with pages) to scrolling an infinite text page. Note how your mind recognizes when to take a break.',
+                duration: '35 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Bottomless Soup Bowl Experiment',
+                description: 'Researchers used a soup bowl that refilled automatically from below. People ate 73% more soup without realizing it because they lacked a visual stopping cue.',
+                discussionPrompt: 'How is scrolling a social media feed like eating from a bottomless soup bowl?'
+              }
+            ],
+            realWorldExamples: ['Autoplay videos starting immediately after the current one finishes.'],
+            debatePrompts: ['Should apps be required to ask "Do you want to continue?" every 15 minutes?'],
+            reflectionQuestions: ['What is your favorite activity to do when you are NOT using a screen?'],
+            assessmentQuestions: [
+              {
+                question: 'Submit an Attention-Tracking Journal with identified stopping cues.',
+                rubric: 'Assess journals for: (1) Logging of device scroll behaviors. (2) Strategy proposed to create a stopping cue.'
+              }
+            ],
+            instructorGuidance: 'Maintain a supportive environment without shaming screen habits.',
+            commonMisconceptions: ['Myth: Staying on screens for hours is just lack of willpower. Fact: Apps are engineered with behavioral science specifically to hook your attention.'],
+            accessibilityConsiderations: 'Provide auditory timers for screen activities.',
+            extensionActivities: ['Create physical "stopping cue cards" to stick on home devices.'],
+            materialsRequired: ['Journal booklets', 'Timers'],
+            supportingResources: ['Center for Humane Technology youth kits'],
+            instructionalFormat: 'media investigations',
+            portfolioArtifactName: 'Attention-Tracking Journal',
+            portfolioArtifactDescription: 'A structured journal cataloging attention traps (infinite scroll, notifications, autoplay) identified in favorite apps, along with student-designed physical stopping cues.',
+            instructorScript: 'Ever wonder why you tell yourself "just five more minutes" and then an hour goes by? It is not your fault! Apps are designed to be bottomless bowls of soup. Today, we learn how to see these traps.',
+            facilitationGuidance: '0-10m: Soup bowl analogy explanation. 10-35m: Stopping cue comparison activity. 35-50m: Journal drafting. 50-60m: Group synthesis.',
+            classroomManagement: 'Encourage reflective dialogue, ensuring students understand that tech hooks affect adults too.',
+            studentWorksheet: 'App Name:\nAttention Trap Found (Autoplay/Scroll/Alert):\nHow does it make you feel?:\nMy custom stopping cue design:',
+            expectedStudentResponses: 'App: Roblox. Trap: Autoplay recommendations. Feel: Impatient and tired. Custom Cue: Set a physical sand timer on my desk and close the app when it runs out.',
+            interdisciplinaryConnections: ['Health Education: Healthy habits', 'Psychology: Triggers and cues'],
+            localAdaptation: 'Use school-approved educational apps to trace interface elements.'
+          }
+        ]
+      },
+      {
+        id: 'u-e5',
+        curriculumId: 'c-4',
+        title: 'Unit 5: Privacy Patrol: What Smart Devices Hear',
+        description: 'Understanding microphone sensors, voice command inputs, and personal data boundaries. Format: Service-Learning Project.',
+        order: 5,
+        lessons: [
+          {
+            id: 'l-e5',
+            unitId: 'u-e5',
+            title: 'Mapping Smart Microphone Feeds',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches smart speaker privacy. Format: Service-Learning Project.',
+            revisionHistory: [],
+            tags: ['Privacy', 'Sensors', 'Voice AI'],
+            competencies: ['Understanding privacy and data', 'Communicating about technology responsibly'],
+            learningObjectives: {
+              knowledge: ['Explain how smart speakers listen for wake words and record voice files.', 'Map microphone locations and voice data boundaries.'],
+              skills: ['Identify when it is appropriate to turn microphones off to protect family privacy.'],
+              judgment: ['Evaluate personal privacy bounds.'],
+              application: ['Draft privacy shield guidelines for home smart speakers.'],
+              reflection: ['Reflect on how you behave when you know a microphone is recording you.']
+            },
+            targetAgeGroup: '8-10 years',
+            estimatedDuration: '60 minutes',
+            requiredPriorKnowledge: 'None',
+            keyConcepts: ['Microphone Sensor', 'Wake Word', 'Voice Recording', 'Data Boundary'],
+            essentialQuestions: ['Is your smart speaker always listening?', 'Where does your voice recording go after you say a command?'],
+            vocabulary: [
+              { word: 'Wake Word', definition: 'A specific phrase like "Hey Siri" or "Alexa" that triggers a smart speaker to start recording and processing voice data.' }
+            ],
+            instructionalExplanation: 'Smart speakers listen for a wake word. When they hear it, they record your voice and send the audio file to a company database to understand your command. This means recordings are stored online.',
+            discussionQuestions: ['Would you want a robot listening to your bedtime stories?', 'How do smart devices know your voice?'],
+            interactiveActivities: [
+              {
+                title: 'Smart Speaker Roleplay & Mapping',
+                instructions: 'Act as microphone sensors. Map where devices are in a dollhouse diagram and draw "red zones" where private talk happens.',
+                duration: '30 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Accidental Toy Purchase',
+                description: 'A smart speaker ordered a $170 dollhouse because it heard a child talking about playing with dollhouses in the living room.',
+                discussionPrompt: 'Who should pay for the dollhouse, and how could the parents prevent accidental voice commands?'
+              }
+            ],
+            realWorldExamples: ['Smart speaker records your music request and saves it in a user history tab.'],
+            debatePrompts: ['Should voice recording devices be prohibited in children\'s bedrooms?'],
+            reflectionQuestions: ['If you could tell a device company one thing about your privacy, what would it be?'],
+            assessmentQuestions: [
+              {
+                question: 'Submit home smart speaker privacy guidelines.',
+                rubric: 'Verify that guidelines outline: (1) Device settings adjustments. (2) Household privacy agreement terms.'
+              }
+            ],
+            instructorGuidance: 'Focus on empowerment and proactive boundary setting rather than generating fear.',
+            commonMisconceptions: ['Myth: Smart speakers record everything you say all day long. Fact: They listen locally for the wake word, but errors can trigger accidental recordings.'],
+            accessibilityConsiderations: 'Allow verbal recording of privacy guidelines.',
+            extensionActivities: ['Build a cardboard "Privacy Shield box" to cover smart speakers when not in use.'],
+            materialsRequired: ['Dollhouse maps', 'Red markers'],
+            supportingResources: ['TruthInTech Child Privacy Toolkit'],
+            instructionalFormat: 'service-learning projects',
+            portfolioArtifactName: 'Everyday Privacy Shield Guidelines',
+            portfolioArtifactDescription: 'A set of student-led household rules for smart speaker placements, microphone mute button usage, and guidelines for protecting visitors privacy.',
+            instructorScript: 'Welcome, Privacy Patrol! Today we look at microphones. Devices helper voice tools look like magic, but they are just audio collectors. Let\'s draw boundaries to protect our private conversations.',
+            facilitationGuidance: '0-10m: Voice recording pipeline explanation. 10-35m: Mapping Red Zones in dollhouse diagrams. 35-50m: Guidelines writing. 50-60m: Sharing.',
+            classroomManagement: 'Organize children into groups to draft shared rules, modeling civic collaboration.',
+            studentWorksheet: 'Where is the smart device?:\nWhat is the wake word?:\nWhen should the mute button be clicked?:\nRule for friends who visit our house:',
+            expectedStudentResponses: 'Device: Living room counter. Wake Word: Alexa. Mute: During dinner and when doing homework. Rule: Tell friends we have a speaker and mute it if they feel uncomfortable.',
+            interdisciplinaryConnections: ['Civic Education: Rights to privacy', 'Design Technology: Hardware interfaces'],
+            localAdaptation: 'Use school-wide microphone rules for computer labs as the base model.'
+          }
+        ]
+      },
+      {
+        id: 'u-e6',
+        curriculumId: 'c-4',
+        title: 'Unit 6: Sharing Smart Discoveries',
+        description: 'Presenting research, observations, and policy posters to school community. Format: Portfolio Conference.',
+        order: 6,
+        lessons: [
+          {
+            id: 'l-e6',
+            unitId: 'u-e6',
+            title: 'Hosting the School Algorithmic Fair',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Culminates school observation guild track. Format: Portfolio Conference.',
+            revisionHistory: [],
+            tags: ['Sharing', 'Civic Action', 'Literacy Fair'],
+            competencies: ['Communicating about technology responsibly', 'Participating in informed public discussion'],
+            learningObjectives: {
+              knowledge: ['Summarize core algorithm literacy concepts for peers.'],
+              skills: ['Present a visual portfolio artifact clearly to an audience.'],
+              judgment: ['Respond thoughtfully to questions regarding technology rules.'],
+              application: ['Co-design a Public Literacy Poster for school halls.'],
+              reflection: ['Reflect on your growth as a Technology Citizens Observer.']
+            },
+            targetAgeGroup: '8-10 years',
+            estimatedDuration: '60 minutes',
+            requiredPriorKnowledge: 'Lesson 5',
+            keyConcepts: ['Public Communication', 'Observation Guild', 'Civic Dialogue', 'Fair Presentation'],
+            essentialQuestions: ['How can we help our school community use technology responsibly?', 'What have we learned about our role as technology observers?'],
+            vocabulary: [
+              { word: 'Technology Citizen', definition: 'A person who uses digital tools safely, speaks up against errors, and helps others understand how software works.' }
+            ],
+            instructionalExplanation: 'In a democracy, citizens share knowledge to help each other make choices. Sharing what we know about automated helpers protects public trust and builds tech literacy.',
+            discussionQuestions: ['How will you explain an algorithm to your younger sibling?', 'Why is it important to talk about tech rules?'],
+            interactiveActivities: [
+              {
+                title: 'School Hall Poster Prep & Presentation',
+                instructions: 'Lay out folders of past works. Practice 1-minute presentations. Pin public posters in school hallways.',
+                duration: '40 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Peer-to-Peer Tech Fair',
+                description: 'Fifth graders in Ohio organized a tech audit fair, teaching third graders how to check video game recommendations.',
+                discussionPrompt: 'Why did the younger students learn better from peers than from reading app instruction manuals?'
+              }
+            ],
+            realWorldExamples: ['School library hosting a tech literacy day run by student guides.'],
+            debatePrompts: ['Should schools have a student board that reviews new software tools used in classes?'],
+            reflectionQuestions: ['What was the most surprising thing you learned about automated systems this term?'],
+            assessmentQuestions: [
+              {
+                question: 'Present your poster and answer one listener question.',
+                rubric: 'Check for: (1) Professional delivery. (2) Accurate definition of algorithms, training data, and privacy boundaries.'
+              }
+            ],
+            instructorGuidance: 'Facilitate a celebration environment. Focus on building confidence.',
+            commonMisconceptions: ['Myth: Kids can\'t influence how schools or families use technology. Fact: Student researchers hold power to teach adults and shape school guidelines.'],
+            accessibilityConsiderations: 'Provide poster board guides and pre-printed graphics for presentations.',
+            extensionActivities: ['Record a 2-minute class video sharing your tech observations for the school website.'],
+            materialsRequired: ['Poster boards', 'Markers', 'Glue'],
+            supportingResources: ['TruthInTech Civic Fair Guidelines'],
+            instructionalFormat: 'portfolio conferences',
+            portfolioArtifactName: 'Public Literacy Poster',
+            portfolioArtifactDescription: 'A poster displaying three simple steps parents and peers can take to manage recommendation feeds, spot database bias, and safeguard home privacy.',
+            instructorScript: 'Welcome to our graduation event, Tech Observers! Today you share your findings. You are not just students anymore - you are TruthInTech educators. Let\'s light up the halls with what we have learned!',
+            facilitationGuidance: '0-10m: Showcase set up. 10-40m: Presentation rounds. 40-50m: Portfolio compilation. 50-60m: Closing ceremony.',
+            classroomManagement: 'Coordinate timed rotations of peer groups viewing the posters to ensure all presenters have audiences.',
+            studentWorksheet: 'My Presentation Topic:\nOne key sentence I will say:\nQuestion asked by a peer:\nHow I answered it:',
+            expectedStudentResponses: 'Topic: Feed Bubbles. Sentence: Recommendations are set by points, not magic. Question: How do you reset points? Answer: Clear search history and turn off autoplay.',
+            interdisciplinaryConnections: ['Communication: Public Speaking', 'Art: Poster design'],
+            localAdaptation: 'Host the fair in the school library or community room during parent-teacher conference nights.'
           }
         ]
       }
@@ -281,8 +503,8 @@ When smart systems make mistakes in the real world, it is often because their tr
       {
         id: 'u-m1',
         curriculumId: 'c-3',
-        title: 'Unit 1: Investigating Social Data & Feedback Loops',
-        description: 'Analyzing how data classification and engagement optimization affect representation, bias, and daily information diets. Culminates in a community inquiry portfolio.',
+        title: 'Unit 1: Social Feeds & Algorithmic Feedback Loops',
+        description: 'Analyzing how engagement optimization affects representation, bias, and daily information diets. Culminates in a feed playbook.',
         order: 1,
         lessons: [
           {
@@ -292,235 +514,452 @@ When smart systems make mistakes in the real world, it is often because their tr
             order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Focuses on the Action Plan: Investigate. Quietly integrates the Representation and Equity principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lm1-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
+            internalNotes: 'Focuses on feedback loops. Format: Collaborative Mapping.',
+            revisionHistory: [],
             tags: ['Social Feeds', 'Data Privacy', 'Media Literacy'],
             competencies: ['Understanding AI systems', 'Understanding privacy and data', 'Recognizing bias and limitations'],
             learningObjectives: {
-              knowledge: [
-                'Explain how recommendation feeds use user interaction data to maximize engagement.',
-                'Describe the concept of an algorithmic feedback loop.'
-              ],
-              skills: [
-                'Track and analyze how personal device interactions change subsequent feed outputs.',
-                'Interview school librarians or teachers regarding algorithmic media delivery.'
-              ],
-              judgment: [
-                'Evaluate the societal tradeoffs between customized user convenience and information bubble creation.',
-                'Assess how engagement-driven sorting rules can highlight sensational or biased content.'
-              ],
-              application: [
-                'Formulate a personal digital governance plan to control algorithmic profiles.'
-              ],
-              reflection: [
-                'Reflect on how algorithms shape our perceptions of peer groups and current events.'
-              ]
+              knowledge: ['Explain how recommendation feeds use user interaction data to maximize engagement.', 'Describe feedback loops.'],
+              skills: ['Track and analyze how personal device interactions change subsequent feed outputs.'],
+              judgment: ['Evaluate the tradeoffs between customized user convenience and information bubble creation.'],
+              application: ['Formulate a personal digital governance plan to control algorithmic profiles.'],
+              reflection: ['Reflect on how algorithms shape our perceptions of peer groups.']
             },
             targetAgeGroup: '11-13 years',
-            educationalLevel: 'Middle school',
-            difficulty: 'Intermediate',
-            format: 'Workshop',
             estimatedDuration: '75 minutes',
-            requiredPriorKnowledge: 'General experience using social media search tools.',
+            requiredPriorKnowledge: 'None',
             keyConcepts: ['Recommendation Feed', 'Engagement Metric', 'Feedback Loop', 'Filter Bubble'],
-            essentialQuestions: [
-              'How do recommendation engines decide what we see next?',
-              'Why does engagement-driven sorting matter to our community?',
-              'What can we realistically do to break out of algorithmic bubbles?'
-            ],
+            essentialQuestions: ['How do recommendation engines decide what we see next?', 'What can we realistically do to break out of algorithmic bubbles?'],
             vocabulary: [
-              { word: 'Recommendation Feed', definition: 'An algorithm that curates and displays posts, videos, or products based on predictions of what a user will click.' },
-              { word: 'Feedback Loop', definition: 'A system design where outputs (e.g., clicks) are fed back into the algorithm as inputs, reinforcing a specific pattern of suggestions.' },
-              { word: 'Filter Bubble', definition: 'A state of intellectual isolation that can result from personalized searches when a website algorithm selectively guesses what information a user would like to see.' }
+              { word: 'Recommendation Feed', definition: 'An algorithm that curates and displays posts or videos based on predictions of what a user will click.' },
+              { word: 'Feedback Loop', definition: 'A system design where outputs (e.g. clicks) are fed back into the algorithm as inputs, reinforcing a pattern.' }
             ],
-            instructionalExplanation: `THE MECHANICS OF ENGAGEMENT
-
-Recommendation algorithms on search platforms and video networks are designed with a primary goal: to maximize your screen time. The software tracks every interaction: what you pause on, what you comment on, what you share, and what you click. It uses these variables to build a profile of your interests.
-
-FEEDBACK LOOPS AND POLARIZATION
-
-By constantly showing you content that matches your profile, the system creates a feedback loop. If you click on one video about a hobby, the system will recommend ten more. Over time, the algorithm filters out alternative viewpoints, wrapping you in a filter bubble. Because sensational or controversial content tends to capture attention quickly, engagement metrics can prioritize extreme views over balanced news, impacting school discussions and community understanding.
-
-REGAINING CONTROL
-
-We do not have to accept algorithmic feeds passively. We can actively disrupt the profile tracking. By turning off autoplay, clearing search histories, seeking out diverse sources directly, and establishing strict device boundaries, we can construct a more intentional, balanced relationship with technology.`,
-            discussionQuestions: [
-              'How do recommendation feeds change what hobbies or music are popular in your school?',
-              'Why might a company prioritize engagement metrics over content accuracy?'
-            ],
+            instructionalExplanation: 'Recommendation algorithms track every interaction to maximize screen time. This can filter out alternative viewpoints, wrapping you in a filter bubble.',
+            discussionQuestions: ['How do feeds change what music is popular in your school?', 'Why prioritize engagement over accuracy?'],
             interactiveActivities: [
               {
-                title: 'Algorithmic Profile Mapping Activity',
-                instructions: 'Students interview a school librarian on how physical libraries organize books compared to how digital search engines sort information. They then draw a flowchart contrasting a human-curated library layout with an algorithm-driven video feed layout, identifying where inputs, sorting rules, and outputs occur.',
-                duration: '35 minutes'
+                title: 'Feed Disruption Flowcharting',
+                instructions: 'Draw a flowchart mapping inputs (clicks, search time) to outputs (curated recommendations) on social video platforms. Identify points of disruption.',
+                duration: '40 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The Infinite Scroll Loop',
-                description: 'A study by the Center for Humane Technology analyzed how infinite scroll designs and automated recommendations increased teenager screen time by 50 percent compared to paginated structures.',
+                description: 'A study analyzed how infinite scroll designs and automated recommendations increased teenager screen time by 50 percent.',
                 discussionPrompt: 'Is infinite scrolling a user helper tool or an engagement trap, and how should platforms be redesigned?'
               }
             ],
-            realWorldExamples: [
-              'Social media app recommending gaming accounts because you liked a single esports video.',
-              'Shopping websites displaying similar shoes next to the checkout screen.'
-            ],
-            debatePrompts: [
-              'Should schools block recommendation-driven apps on their local Wi-Fi, or should students learn to manage their own settings?'
-            ],
-            reflectionQuestions: [
-              'How does your digital screen feed make you feel after 30 minutes? Calm, curious, or anxious?'
-            ],
+            realWorldExamples: ['Social media app recommending gaming accounts because you liked a single esports video.'],
+            debatePrompts: ['Should schools block recommendation-driven apps on their local Wi-Fi?'],
+            reflectionQuestions: ['How does your feed make you feel after 30 minutes? Calm or anxious?'],
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: Collaborative Feed Action Guide',
-                rubric: 'Assess student guides for: (1) Technical explanation of recommendation feeds and filter bubbles. (2) Summary of librarian interview insights. (3) Inclusion of three actionable, step-by-step strategies for students to reset, bypass, or monitor algorithmic feeds.'
+                question: 'Draft a playbook explaining how feed algorithms operate and how to disrupt them.',
+                rubric: 'Assess student playbooks for: (1) Technical explanation. (2) Actionable disruption strategies.'
               }
             ],
-            instructorGuidance: 'Focus the activity on systemic mapping. Help students see that algorithms are business tools designed to monetize attention.',
-            commonMisconceptions: [
-              'Myth: The feed displays the best or most accurate information. Fact: The feed displays whatever content is predicted to keep you browsing the longest.'
-            ],
-            accessibilityConsiderations: 'Provide transcript options for the librarian interview. Allow graphic flowcharts or written explanations.',
-            extensionActivities: [
-              'Conduct a home media diary tracking screen time, cataloging every time you followed an automated recommendation.'
-            ],
-            materialsRequired: [
-              'Interview note cards',
-              'Flowchart templates'
-            ],
-            supportingResources: [
-              'Center for Humane Technology resources link',
-              'TruthInTech Middle School Lab Guide 1'
-            ]
-          },
+            instructorGuidance: 'Help students see that algorithms are business tools designed to monetize attention.',
+            commonMisconceptions: ['Myth: The feed displays the best information. Fact: The feed displays whatever keeps you browsing the longest.'],
+            accessibilityConsiderations: 'Provide visual layout organizers for flowcharting.',
+            extensionActivities: ['Conduct a home media diary tracking screen time and recommendations followed.'],
+            materialsRequired: ['Flowchart templates', 'Writing booklets'],
+            supportingResources: ['Center for Humane Technology resources'],
+            instructionalFormat: 'collaborative mapping',
+            portfolioArtifactName: 'Feed Disruption Playbook',
+            portfolioArtifactDescription: 'A guide outlining the algorithms used by recommendation platforms, detailing student experiments in feed disruption, and offering 5 key protocols for preserving an objective info diet.',
+            instructorScript: 'Welcome back, researchers! Today we map the hidden currents of our daily media. When you open your phone, the feed looks random. But it is actually a mirror built by math to reflect your clicks. Let\'s see how the loop works.',
+            facilitationGuidance: '0-15m: Core explanation of engagement scoring. 15-55m: Flowcharting disruption paths in groups. 55-75m: Action plan presentations.',
+            classroomManagement: 'Keep groups focused on system inputs and outputs rather than evaluating specific creators or videos.',
+            studentWorksheet: 'App Analyzed:\nData Input Collected:\nRule used to weight this input:\nOur disruption action (e.g. searching opposite topics):',
+            expectedStudentResponses: 'App: TikTok. Input: Watch time of soccer videos. Rule: High weight on soccer-related content. Disruption: Search and click on baking videos for 5 minutes to force reset.',
+            interdisciplinaryConnections: ['Media Literacy: Spotting sensationalism', 'Information Systems: Database logs'],
+            localAdaptation: 'Analyze local news media outlets compared to national social media sorting rules.'
+          }
+        ]
+      },
+      {
+        id: 'u-m2',
+        curriculumId: 'c-3',
+        title: 'Unit 2: Algorithmic Auditing for Visual Bias',
+        description: 'Analyzing database representation and auditing computer vision engines. Format: Research Studio.',
+        order: 2,
+        lessons: [
           {
             id: 'l-m2',
-            unitId: 'u-m1',
-            title: 'Visual Systems and Representation: Auditing Facial Search Engines',
-            order: 2,
+            unitId: 'u-m2',
+            title: 'Auditing Representation in Search Engines',
+            order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Focuses on visual classification database bias. Quietly aligns with the Representation, Safeguards, and Equity principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lm2-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
-            tags: ['Visual Classification', 'Bias Audit', 'Digital Ethics'],
+            internalNotes: 'Teaches data audits. Format: Research Studio.',
+            revisionHistory: [],
+            tags: ['Database Bias', 'Auditing', 'Representation'],
             competencies: ['Understanding AI systems', 'Recognizing bias and limitations', 'Understanding governance and accountability'],
             learningObjectives: {
-              knowledge: [
-                'Explain how facial classification software maps eyes, nose, and mouth coordinates to group faces.',
-                'Identify historical research (e.g., Gender Shades study) documenting database representation gaps.'
-              ],
-              skills: [
-                'Perform a mock audit of a visual search tool or database classifier.',
-                'Compile visual representation statistics from search engine results.'
-              ],
-              judgment: [
-                'Evaluate the civic implications of deploying biased image recognition software in retail or security.',
-                'Synthesize arguments for database diversity regulations.'
-              ],
-              application: [
-                'Design a database improvement protocol to counter classification bias.'
-              ],
-              reflection: [
-                'Reflect on how visual classification errors affect user identity and public fairness.'
-              ]
+              knowledge: ['Explain how database representation affects image classifier accuracy.', 'Discuss the Gender Shades study.'],
+              skills: ['Conduct a quantitative audit of search engine image results.'],
+              judgment: ['Evaluate the social impact of using biased computer vision in public spaces.'],
+              application: ['Design a search engine auditing matrix summarizing gender/ethnic representations.'],
+              reflection: ['Consider how it feels to be misclassified by a sensor.']
             },
             targetAgeGroup: '11-13 years',
-            educationalLevel: 'Middle school',
-            difficulty: 'Intermediate',
-            format: 'Lab',
             estimatedDuration: '75 minutes',
-            requiredPriorKnowledge: 'Lesson 1 (Who Feeds the Feed?).',
-            keyConcepts: ['Facial Mapping', 'Classification Database', 'Algorithmic Bias', 'Gender Shades Study'],
-            essentialQuestions: [
-              'How do visual algorithms analyze human faces?',
-              'Why does representation in training databases matter for public safety?',
-              'What can we do to ensure database tools treat all communities fairly?'
-            ],
+            requiredPriorKnowledge: 'Lesson 1',
+            keyConcepts: ['Facial Mapping', 'Database Representation', 'Algorithmic Bias', 'Gender Shades Study'],
+            essentialQuestions: ['How do vision systems categorize human faces?', 'Why does database representation matter for community equity?'],
             vocabulary: [
-              { word: 'Facial Mapping', definition: 'The computational tracking of facial geometry points, such as the distance between eyes or mouth width, to classify or identify faces.' },
-              { word: 'Algorithmic Bias', definition: 'Systematic errors in computer systems that produce unfair or skewed decisions, often stemming from unrepresentative training databases.' },
-              { word: 'Gender Shades Study', definition: 'A landmark academic audit in 2018 proving that commercial facial analysis tools had significantly higher error rates for dark-skinned females compared to light-skinned males.' }
+              { word: 'Algorithmic Bias', definition: 'Systematic errors in computer systems that produce unfair decisions, often stemming from unrepresentative databases.' }
             ],
-            instructionalExplanation: `HOW COMPUTER VISION MAPS FACES
-
-Computer vision applications use facial mapping to locate faces in pictures. The program measures specific pixel configurations, calculating coordinates for key landmarks like eyes, eyebrows, nose, and mouth. The computer sorts these points into categories (e.g., age, gender, mood) by comparing them to images stored in its classification database.
-
-THE IMPACT OF UNREPRESENTATIVE DATABASES
-
-If the training database consists primarily of images of one demographic group, the visual model will be highly accurate for that group but inaccurate for others. The Gender Shades study by Joy Buolamwini and Timnit Gebru documented this issue, showing that top commercial facial models had error rates up to 34.7 percent for dark-skinned women, while maintaining nearly perfect accuracy for light-skinned men. When schools or security systems use these tools, visual misidentifications can lead to wrongful access restrictions or unfair treatment.
-
-AUDITING AND DEMANDING BALANCE
-
-To correct this bias, we must conduct independent audits of automated systems. By testing software against diverse test sets, we can hold creators accountable. Developers must rebuild databases to include representative training samples and establish rigorous pre-release bias testing.`,
-            discussionQuestions: [
-              'What could happen if a store uses a biased camera to check if customers are shoplifters?',
-              'How can we prove to a company that their image recognition software is biased?'
-            ],
+            instructionalExplanation: 'If a training database is unrepresentative, the model will fail for minority groups. Joy Buolamwini documented error rates up to 34% for darker women while maintaining 99% accuracy for lighter men.',
+            discussionQuestions: ['What if security cameras are inaccurate for certain communities?', 'How do we check if an image search tool is biased?'],
             interactiveActivities: [
               {
                 title: 'Search Engine Representation Audit',
-                instructions: 'Students search for general terms like doctor, leader, or engineer in image search engines. They count the gender and ethnic presentation of the top 30 images, calculate percentages, and compare these results to real-world employment statistics. They map the discrepancies on poster paper.',
-                duration: '35 minutes'
+                instructions: 'Search keywords like "engineer" or "scientist". Count demographics of the top 30 images, calculate percentages, and compare to actual workforce statistics.',
+                duration: '45 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The Gender Shades Audit (2018)',
-                description: 'Researchers evaluated face recognition software from three major technology vendors. The audit revealed that dark-skinned female subjects were misclassified significantly more often, sparking global conversations on AI accountability and database equity.',
-                discussionPrompt: 'Why did the companies fail to catch these errors before launching their software, and how does public auditing protect civil liberties?'
+                description: 'Researchers audited commercial face classifiers, revealing high error rates for darker female subjects and sparking global conversations on AI accountability.',
+                discussionPrompt: 'Why did software developers fail to catch these errors before launch, and how does public auditing protect rights?'
               }
             ],
-            realWorldExamples: [
-              'A photo-tagging app failing to recognize a face because of low lighting or skin-tone classification bias.',
-              'Security turnstiles at an airport terminal misreading traveler credentials.'
-            ],
-            debatePrompts: [
-              'Should public buildings be prohibited from using face recognition software until error rates are equal for all demographic groups?'
-            ],
-            reflectionQuestions: [
-              'How would you feel if a automated scanner failed to recognize you at a school entrance?'
-            ],
+            realWorldExamples: ['Photo tagging app failing to recognize faces because of database skin-tone gaps.'],
+            debatePrompts: ['Should facial recognition tools be banned in retail stores until error rates are equal across demographics?'],
+            reflectionQuestions: ['How would you feel if a scanner failed to recognize you at the school gates?'],
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: Community Representation Matrix & Corrective Proposal',
-                rubric: 'Examine student proposals for: (1) Inclusion of search engine image audit statistics. (2) Accurate explanation of facial mapping and database bias. (3) Written critique of how database bias impacts community fairness. (4) Implementation plan detailing how to build a diverse, representative training database.'
+                question: 'Produce a representation matrix audit report.',
+                rubric: 'Check for: (1) Quantitative data collection. (2) Analytical comparison to real-world workforce numbers.'
               }
             ],
-            instructorGuidance: 'Guide students to look at structural factors (training databases) rather than treating errors as random computer glitches. Ensure conversations are professional.',
-            commonMisconceptions: [
-              'Myth: Visual cameras see the world exactly like human eyes. Fact: Camera systems only recognize abstract mathematical arrays; they are fully dependent on training sets.'
+            instructorGuidance: 'Ensure audit conversations remain professional and focus on systems engineering.',
+            commonMisconceptions: ['Myth: Cameras see the world objectively. Fact: Vision software runs on human-chosen databases, inheriting human biases.'],
+            accessibilityConsiderations: 'Provide pre-printed image datasets for students without web access.',
+            extensionActivities: ['Draft a professional query letter to a search engine developer sharing your audit data.'],
+            materialsRequired: ['Internet access', 'Matrix templates', 'Workforce statistics data cards'],
+            supportingResources: ['Algorithmic Justice League resources'],
+            instructionalFormat: 'research studios',
+            portfolioArtifactName: 'Search Representation Matrix',
+            portfolioArtifactDescription: 'A statistical audit sheet comparing the demographic representation of professional careers in search engine results with real-world Department of Labor statistics, highlighting system gaps.',
+            instructorScript: 'Today we open our research lab. We are going to audit search engines. If a computer thinks only certain types of people can be engineers because of its training database, how does that shape what job path you think is open to you?',
+            facilitationGuidance: '0-15m: Core instruction on Gender Shades. 15-60m: Auditing search engines and calculating percentages. 60-75m: Group data synthesis.',
+            classroomManagement: 'Coordinate screen sharing rules and assign specific career keywords to different tables to avoid duplication.',
+            studentWorksheet: 'Search Term:\nTotal Images Counted:\nMale-presenting %:\nFemale-presenting %:\nReal-World Workforce %:\nDifference %:',
+            expectedStudentResponses: 'Search Term: Nurse. Total Images: 30. Male: 10%. Female: 90%. Real-World: 12% Male, 88% Female. Difference: Low discrepancy, but check other terms like CEO which show higher disparities.',
+            interdisciplinaryConnections: ['Mathematics: Percentage calculations', 'Social Studies: Labor history'],
+            localAdaptation: 'Use regional employment trends as local comparison figures.'
+          }
+        ]
+      },
+      {
+        id: 'u-m3',
+        curriculumId: 'c-3',
+        title: 'Unit 3: Automated Systems in Schools',
+        description: 'Analyzing school software decisions and community governance. Format: Community Interview.',
+        order: 3,
+        lessons: [
+          {
+            id: 'l-m3',
+            unitId: 'u-m3',
+            title: 'Interviewing School Stakeholders on Software Decisions',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches interview and mapping skills. Format: Community Interview.',
+            revisionHistory: [],
+            tags: ['School Software', 'Stakeholders', 'Governance'],
+            competencies: ['Understanding governance and accountability', 'Evaluating evidence'],
+            learningObjectives: {
+              knowledge: ['Identify decision points in school software acquisitions.'],
+              skills: ['Conduct structured stakeholder interviews with educators.'],
+              judgment: ['Synthesize multiple perspectives on software benefits and privacy risks.'],
+              application: ['Compile a stakeholder interest map for educational software.'],
+              reflection: ['Reflect on your rights as a student user of required tools.']
+            },
+            targetAgeGroup: '11-13 years',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Lesson 2',
+            keyConcepts: ['School Procurement', 'Stakeholder Analysis', 'Educational Software', 'Student Rights'],
+            essentialQuestions: ['Who decides what software is used in our classrooms?', 'How do teachers, students, and admins weigh the value of classroom tools?'],
+            vocabulary: [
+              { word: 'Stakeholder', definition: 'Any individual or group affected by a system choice, including students, teachers, parents, and administrative staff.' }
             ],
-            accessibilityConsiderations: 'Provide pre-calculated image search datasets for students who need assistance with online navigation.',
-            extensionActivities: [
-              'Draft an email to an image search company sharing your audit statistics and requesting information on database guidelines.'
+            instructionalExplanation: 'Schools buy software to track grades, homework, and attendance. Each tool has stakeholders with different priorities: admins want efficiency, teachers want usability, and students want privacy.',
+            discussionQuestions: ['Do you have a choice in what educational apps you use?', 'What happens if a school app leaks student details?'],
+            interactiveActivities: [
+              {
+                title: 'School IT Stakeholder Interviewing',
+                instructions: 'Invite a school teacher, librarian, or IT technician. Interview them using a structured protocol about how class tools are selected.',
+                duration: '45 minutes'
+              }
             ],
-            materialsRequired: [
-              'Internet access for image searches',
-              'Calculator sheets',
-              'Representation matrix templates'
+            caseStudies: [
+              {
+                title: 'The Required Homework App Privacy Issue',
+                description: 'A school required a homework app that tracked user locations. Parents objected, forcing the school board to change guidelines.',
+                discussionPrompt: 'How could a procurement policy help the school catch this location-tracking issue before buying the app?'
+              }
             ],
-            supportingResources: [
-              'Gender Shades official project website link',
-              'Algorithmic Justice League public resources link'
-            ]
+            realWorldExamples: ['A school board holding an open hearing to discuss student portal upgrades.'],
+            debatePrompts: ['Should students have a vote on software tools required for schoolwork?'],
+            reflectionQuestions: ['How does using a tracker app change the way you feel about completing homework assignments?'],
+            assessmentQuestions: [
+              {
+                question: 'Complete a school stakeholder map based on your interview data.',
+                rubric: 'Check for: (1) Accurate tracking of stakeholder interests. (2) Practical governance suggestions.'
+              }
+            ],
+            instructorGuidance: 'Brief interviewees in advance. Keep student questions professional.',
+            commonMisconceptions: ['Myth: Schools buy software solely to monitor students. Fact: Schools often buy tools to streamline records, but privacy rules can be overlooked.'],
+            accessibilityConsiderations: 'Provide voice recorders or note-taking templates for interviews.',
+            extensionActivities: ['Draft a model student privacy feedback checklist for school software buyers.'],
+            materialsRequired: ['Interview sheets', 'Stakeholder map grids'],
+            supportingResources: ['TruthInTech School Software Inquiry guidelines'],
+            instructionalFormat: 'community interviews',
+            portfolioArtifactName: 'School AI Stakeholder Map',
+            portfolioArtifactDescription: 'A graphic stakeholder interest map detailing school administration priorities, teacher concerns, student privacy needs, and parent expectations regarding grading apps.',
+            instructorScript: 'Hello, investigators! Today we go behind the scenes of school governance. We are interviewing educators. Every time you submit an assignment online, you enter a database system. Let\'s find out how that system was chosen.',
+            facilitationGuidance: '0-15m: Interview preparation and roles assignment. 15-60m: Stakeholder interview and note taking. 60-75m: Stakeholder map compilation.',
+            classroomManagement: 'Establish clear group roles: lead interviewer, timekeeper, scribe, and synthesis compiler.',
+            studentWorksheet: 'Interviewee Name & Role:\nSoftware Discussed:\nPrimary benefit to them:\nPrimary privacy concern:\nWho holds final decision power?:',
+            expectedStudentResponses: 'Interviewee: Librarian. Software: E-book database. Benefit: Millions of books accessible. Concern: Publisher tracking search history. Decision: School district purchasing board.',
+            interdisciplinaryConnections: ['Civic Education: Local school board power', 'Sociology: Stakeholder interests'],
+            localAdaptation: 'If staff cannot visit the classroom, conduct mock interviews based on provided educator profile cards.'
+          }
+        ]
+      },
+      {
+        id: 'u-m4',
+        curriculumId: 'c-3',
+        title: 'Unit 4: Public Data & Neighborhood Maps',
+        description: 'Auditing smart city sensors and mapping local sensor locations. Format: Policy Laboratory.',
+        order: 4,
+        lessons: [
+          {
+            id: 'l-m4',
+            unitId: 'u-m4',
+            title: 'Auditing Automated Smart-City Sensors',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches smart city sensor inventory. Format: Policy Laboratory.',
+            revisionHistory: [],
+            tags: ['Smart City', 'Sensors', 'Public Space'],
+            competencies: ['Understanding privacy and data', 'Understanding governance and accountability'],
+            learningObjectives: {
+              knowledge: ['Identify smart city sensor technologies used in public spaces.'],
+              skills: ['Map physical location coordinates of public camera/microphone systems.'],
+              judgment: ['Assess the balance between public safety monitoring and neighborhood surveillance risks.'],
+              application: ['Construct a city sensor inventory list with public agency owners.'],
+              reflection: ['Reflect on how public cameras change your sense of neighborhood space.']
+            },
+            targetAgeGroup: '11-13 years',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Lesson 3',
+            keyConcepts: ['Smart City', 'Surveillance Sensor', 'Public Space Privacy', 'Agency Owner'],
+            essentialQuestions: ['Who owns the data gathered in our public parks and streets?', 'How do smart city sensors impact community trust?'],
+            vocabulary: [
+              { word: 'Smart City', definition: 'An urban area that uses automated sensors to gather data to manage public services, assets, and traffic flow.' }
+            ],
+            instructionalExplanation: 'Cities install traffic counters, automated cameras, and acoustic sensors. While they optimize bus schedules and monitor safety, they also record resident movements without explicit consent.',
+            discussionQuestions: ['Should city departments publish a public map of all street cameras?', 'Who gets to see the records collected by traffic sensors?'],
+            interactiveActivities: [
+              {
+                title: 'Sensor Hunt and Mapping',
+                instructions: 'Examine street images or walk the school block. Log cameras, license plate scanners, and smart utility meters. Map findings.',
+                duration: '45 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Streetlight Camera Debate',
+                description: 'A city upgraded streetlights with smart cameras to optimize energy use, but police later requested access to the feeds to search databases.',
+                discussionPrompt: 'What guidelines should be passed to control which city departments get access to energy streetlight feeds?'
+              }
+            ],
+            realWorldExamples: ['A city transit authority using automated passenger counters to alter bus schedules.'],
+            debatePrompts: ['Should city councils require independent audits before purchasing smart grid tracking systems?'],
+            reflectionQuestions: ['Where do you feel most private in your town, and why are there no sensors there?'],
+            assessmentQuestions: [
+              {
+                question: 'Compile a local city sensor inventory list.',
+                rubric: 'Check for: (1) Clear logging of sensor types. (2) Identification of public agency responsible for oversight.'
+              }
+            ],
+            instructorGuidance: 'Ensure outdoor walks are supervised and follow school safety guidelines.',
+            commonMisconceptions: ['Myth: All cameras are owned by the government. Fact: Many cameras in public spaces are private business security monitors or home doorbell cameras.'],
+            accessibilityConsiderations: 'Provide digital mapping tools with keyboard shortcuts.',
+            extensionActivities: ['Draft a sample city council resolution requiring public signage for all smart sensors.'],
+            materialsRequired: ['Street maps', 'Red dot stickers', 'Log booklets'],
+            supportingResources: ['ACLU community surveillance guides'],
+            instructionalFormat: 'policy laboratories',
+            portfolioArtifactName: 'City Sensor Inventory Report',
+            portfolioArtifactDescription: 'A report detailing the locations, tech specifications, data collection parameters, and managing agencies of smart sensors identified near the school building.',
+            instructorScript: 'Welcome back! Today we are urban planners. We are mapping the invisible sensors in our streets. When you walk to school, you pass devices that count, capture, and record. Let\'s map them to make sure our community stays informed.',
+            facilitationGuidance: '0-15m: Explain smart city sensor types. 15-55m: Classroom/schoolblock sensor search and log. 55-75m: Compilation of the inventory report.',
+            classroomManagement: 'Coordinate groups to cover specific quadrants of the map to prevent overlapping datasets.',
+            studentWorksheet: 'Sensor Location (Intersection):\nSensor Type (Camera/Microphone/Meter):\nData Gathered:\nGoverning Agency (Police/Transit/Energy):\nPublic Signage Present? (Y/N):',
+            expectedStudentResponses: 'Location: 5th & Main. Type: License plate reader camera. Data: Car plates and timestamps. Agency: Police Department. Signage: No.',
+            interdisciplinaryConnections: ['Geography: Map reading and coordinates', 'Government: City department functions'],
+            localAdaptation: 'If walking is not possible, use online street views of local intersections.'
+          }
+        ]
+      },
+      {
+        id: 'u-m5',
+        curriculumId: 'c-3',
+        title: 'Unit 5: Algorithmic Trust & Local Businesses',
+        description: 'Evaluating customer review feedback loops and local algorithm management. Format: Consultation Exercise.',
+        order: 5,
+        lessons: [
+          {
+            id: 'l-m5',
+            unitId: 'u-m5',
+            title: 'Evaluating Customer Feedback AI',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Teaches business rating algorithms. Format: Consultation Exercise.',
+            revisionHistory: [],
+            tags: ['Local Business', 'Rating Algorithms', 'Feedback Loops'],
+            competencies: ['Understanding AI systems', 'Communicating about technology responsibly'],
+            learningObjectives: {
+              knowledge: ['Explain how online business rating filters prioritize customer reviews.'],
+              skills: ['Audit reviews to identify automated filtering patterns.'],
+              judgment: ['Assess the impact of review filters on family-owned small businesses.'],
+              application: ['Draft a Small Business Governance Card for customer review handling.'],
+              reflection: ['Reflect on how your purchasing choices are guided by online star ratings.']
+            },
+            targetAgeGroup: '11-13 years',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Lesson 4',
+            keyConcepts: ['Review Filter', 'Star Rating Loop', 'Small Business Impact', 'Consumer Trust'],
+            essentialQuestions: ['How do review filters decide which customer reviews to display first?', 'What happens to a local bakery when rating algorithms filter positive feedback?'],
+            vocabulary: [
+              { word: 'Review Filter', definition: 'An algorithm used by platforms like Yelp or Google Maps to hide reviews flagged as spam or untrustworthy.' }
+            ],
+            instructionalExplanation: 'Local businesses depend on star ratings. Platforms use automated spam filters to hide fake reviews, but these filters can block real reviews, impacting small business revenues.',
+            discussionQuestions: ['How do you choose which restaurant to visit online?', 'Why might a review filter block a real review?'],
+            interactiveActivities: [
+              {
+                title: 'Review Audit Simulation',
+                instructions: 'Read 15 mock customer reviews for a local bakery. Identify patterns and apply review filtering criteria. Compare outputs.',
+                duration: '45 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Bakery Rating Crisis',
+                description: 'A local bakery had 15 positive customer reviews hidden by a platform filter because they were written by new users, lowering its star average.',
+                discussionPrompt: 'How can small business owners advocate for audit access to see why reviews are filtered?'
+              }
+            ],
+            realWorldExamples: ['A mapping app highlighting a pizza restaurant because of a high review count.'],
+            debatePrompts: ['Should rating platforms reveal the exact rules of their spam filters?'],
+            reflectionQuestions: ['How often do you write reviews, and how do you make sure your feedback is helpful?'],
+            assessmentQuestions: [
+              {
+                question: 'Submit a Governance Card for small business review management.',
+                rubric: 'Check for: (1) Clear strategies for review verification. (2) Policy standards for platform communications.'
+              }
+            ],
+            instructorGuidance: 'Focus the exercise on economic impacts and customer community dynamics.',
+            commonMisconceptions: ['Myth: All online reviews are displayed chronologically. Fact: Platforms prioritize reviews based on user account histories and filter parameters.'],
+            accessibilityConsiderations: 'Provide text-to-speech support for reviewing mock posts.',
+            extensionActivities: ['Interview a local business owner about how online reviews impact their daily sales.'],
+            materialsRequired: ['Mock review logs', 'Governance card templates'],
+            supportingResources: ['Small business technology guides'],
+            instructionalFormat: 'consultation exercises',
+            portfolioArtifactName: 'Small Business Governance Card',
+            portfolioArtifactDescription: 'A governance card designed for a local business outlining guidelines for review verification, responding to negative comments, and requesting algorithmic review updates.',
+            instructorScript: 'Welcome back! Today we are business consultants. We are helping local shops manage the algorithms that decide their survival. A change in a star rating can double or halve customer visits. Let\'s learn how to guide them.',
+            facilitationGuidance: '0-15m: Core instruction on review algorithm loops. 15-60m: Review auditing workshop. 60-75m: Governance card development.',
+            classroomManagement: 'Encourage team collaboration, ensuring roles are balanced between analysts and communicators.',
+            studentWorksheet: 'Bakery Name:\nReviews Analyzed:\nReal Reviews Filtered:\nReasons for Filtering:\nOur Recommendation to Owner:',
+            expectedStudentResponses: 'Bakery: Main Street Muffins. Reviews: 15. Filtered: 5. Reasons: Users had new profiles with no photo. Recommendation: Encourage regular local guides to review.',
+            interdisciplinaryConnections: ['Economics: Local market dynamics', 'English: Analyzing persuasive reviews'],
+            localAdaptation: 'Audit actual local businesses in your town (using public pages).'
+          }
+        ]
+      },
+      {
+        id: 'u-m6',
+        curriculumId: 'c-3',
+        title: 'Unit 6: Presenting Findings to Local Leaders',
+        description: 'Presenting local audits, sensor maps, and small business recommendations to city councils. Format: Public Presentation.',
+        order: 6,
+        lessons: [
+          {
+            id: 'l-m6',
+            unitId: 'u-m6',
+            title: 'Drafting the Student AI Audit Report',
+            order: 1,
+            version: '1.0.0',
+            status: 'approved',
+            internalNotes: 'Culminates middle school community lab track. Format: Public Presentation.',
+            revisionHistory: [],
+            tags: ['Presentation', 'Civic Action', 'Local Leaders'],
+            competencies: ['Communicating about technology responsibly', 'Participating in informed public discussion', 'Understanding governance and accountability'],
+            learningObjectives: {
+              knowledge: ['Explain community AI auditing concepts to public officials.'],
+              skills: ['Present key findings from sensor maps and business feedback audits.'],
+              judgment: ['Weigh community concerns against city department resource limits.'],
+              application: ['Compile local audit data into a presentation deck.'],
+              reflection: ['Reflect on how presenting data builds civic power.']
+            },
+            targetAgeGroup: '11-13 years',
+            estimatedDuration: '75 minutes',
+            requiredPriorKnowledge: 'Lesson 5',
+            keyConcepts: ['Civic Presentation', 'Auditing Report', 'Public Agency Consultation', 'Student Leadership'],
+            essentialQuestions: ['How can students present data to influence local public decisions?', 'What has our lab discovered about local AI governance needs?'],
+            vocabulary: [
+              { word: 'Civic Presentation', definition: 'The act of presenting community research findings and recommendations to public officials or local boards.' }
+            ],
+            instructionalExplanation: 'Democratic governance relies on public participation. Presenting research reports to school boards or city councils ensures public systems remain transparent and accountable.',
+            discussionQuestions: ['How would you prepare to present to your city council?', 'What makes a presentation slide persuasive?'],
+            interactiveActivities: [
+              {
+                title: 'Mock City Council Presentation Prep',
+                instructions: 'Prepare slides in groups. Deliver a 3-minute presentation to classmates acting as city council members. Answer audit questions.',
+                duration: '45 minutes'
+              }
+            ],
+            caseStudies: [
+              {
+                title: 'The Student Surveillance Audit in Boston',
+                description: 'Middle school students audited surveillance cameras in Boston parks, presenting their map to city councilors and securing camera notifications.',
+                discussionPrompt: 'Why did the student map persuade city leaders to change public streetlight signage policies?'
+              }
+            ],
+            realWorldExamples: ['A local environment group presenting noise sensor mappings to city planning departments.'],
+            debatePrompts: ['Should schools have a standing student advisory seat on technology procurement boards?'],
+            reflectionQuestions: ['How has your view of community technology changed since starting this audit lab?'],
+            assessmentQuestions: [
+              {
+                question: 'Present your group audit slide deck.',
+                rubric: 'Check for: (1) Technical clarity of recommendation. (2) Evidence from local sensor and business audits.'
+              }
+            ],
+            instructorGuidance: 'Guide students to keep presentations concise, objective, and solution-focused.',
+            commonMisconceptions: ['Myth: Local governments only listen to adults. Fact: Local city councils frequently invite student researchers to share data on community issues.'],
+            accessibilityConsiderations: 'Allow slide presentation slides to have text transcripts or video recordings.',
+            extensionActivities: ['Submit your final audit report copy to the local community board or library archive.'],
+            materialsRequired: ['Presentation cards', 'Mock micro-phones', 'Evaluation rubrics'],
+            supportingResources: ['TruthInTech Civic Presentation Guide'],
+            instructionalFormat: 'public presentations',
+            portfolioArtifactName: 'Local Agency Presentation Deck',
+            portfolioArtifactDescription: 'A presentation deck detailing findings from school app, smart sensor, and small business reviews, accompanied by student recommendations for local transparency policies.',
+            instructorScript: 'Welcome, civic analysts! Today we present our findings. You have gathered evidence, mapped local systems, and consulted small businesses. Now, we present this data. Let\'s step up to the podium!',
+            facilitationGuidance: '0-15m: Presentation rules and order. 15-60m: Group presentation simulation. 60-75m: Closing certification ceremony.',
+            classroomManagement: 'Coordinate presentation timing, ensuring all groups have equal slide presentation duration.',
+            studentWorksheet: 'Presentation Title:\nTarget Audience (City Councilor/School Board):\nPrimary evidence shared:\nPrimary recommendation proposed:',
+            expectedStudentResponses: 'Title: Audit of Main Street Cameras. Audience: City Councilor. Evidence: 12 street cameras mapped with no signage. Recommendation: Pass streetlight camera notice laws.',
+            interdisciplinaryConnections: ['Civic Leadership: Local administration', 'Language Arts: Public speaking skills'],
+            localAdaptation: 'Invite local community representatives or school board members to view the mock presentation.'
           }
         ]
       }
@@ -540,245 +979,158 @@ To correct this bias, we must conduct independent audits of automated systems. B
       {
         id: 'u-h1',
         curriculumId: 'c-1',
-        title: 'Unit 1: Algorithmic Governance in Public Institutions',
-        description: 'Analyzing how Automated Decision Systems impact public trust, grading, and civil rights. Culminates in professional policy recommendations.',
+        title: 'Unit 1: Automated Governance in Schools',
+        description: 'Analyzing Automated Decision Systems in education. Culminates in an executive summary and policy proposal.',
         order: 1,
         lessons: [
           {
             id: 'l-h1',
             unitId: 'u-h1',
-            title: 'Automated Decisions in Education: Grading and Scheduling Algorithms',
+            title: 'School Board Policy Simulation: Essay-Grading AI',
             order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Focuses on the Action Plan: Evaluate & Design. Quietly integrates the Safeguards, Accountability, and Precision principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lh1-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
+            internalNotes: 'Focuses on educational software. Format: Stakeholder Simulation.',
+            revisionHistory: [],
             tags: ['School Policy', 'Automated Decision Systems', 'Accountability'],
             competencies: ['Understanding governance and accountability', 'Reasoning about ethical tradeoffs', 'Understanding privacy and data'],
             learningObjectives: {
-              knowledge: [
-                'Define Automated Decision Systems (ADS) and their application in education.',
-                'Analyze the legal and ethical obligations of public schools regarding algorithmic transparency.'
-              ],
-              skills: [
-                'Draft a formal, professional email evaluating algorithmic scheduling policy to a superintendent.',
-                'Conduct a multi-stakeholder interest analysis for automated grading models.'
-              ],
-              judgment: [
-                'Evaluate the societal tradeoffs between administrative speed and individual human appeal mechanisms.',
-                'Critique the validity of automated essay scoring database parameters.'
-              ],
-              application: [
-                'Design a school board policy brief incorporating data safeguards and manual review processes.'
-              ],
-              reflection: [
-                'Reflect on the value of human teacher feedback compared to automated performance scores.'
-              ]
+              knowledge: ['Define Automated Decision Systems (ADS) and their application in education.', 'Analyze the legal obligations of public schools.'],
+              skills: ['Draft a formal executive summary evaluating grading policy.', 'Conduct a stakeholder interest analysis.'],
+              judgment: ['Evaluate the tradeoffs between administrative speed and individual human appeal rights.'],
+              application: ['Design a school board policy brief incorporating data safeguards.'],
+              reflection: ['Reflect on the value of human teacher feedback compared to automated scores.']
             },
             targetAgeGroup: '14-18 years',
-            educationalLevel: 'High school',
             difficulty: 'Advanced',
             format: 'Seminar',
             estimatedDuration: '90 minutes',
-            requiredPriorKnowledge: 'Basic understanding of statistical averages and local school board operations.',
+            requiredPriorKnowledge: 'Basic school board operations.',
             keyConcepts: ['Automated Decision System', 'Algorithmic Transparency', 'Stakeholder Analysis', 'Appeal Right'],
-            essentialQuestions: [
-              'What happens when algorithms evaluate student academic performance?',
-              'Why does algorithmic opacity matter to students and parents?',
-              'What can we realistically do to ensure school software remains accountable?'
-            ],
+            essentialQuestions: ['What happens when algorithms evaluate student academic performance?', 'What safeguards ensure school software remains accountable?'],
             vocabulary: [
-              { word: 'Automated Decision System', definition: 'A system that uses data and algorithms to make or assist in decisions affecting individuals, such as grading essays or assigning school schedules.' },
-              { word: 'Algorithmic Transparency', definition: 'The principle that the rules, parameters, and training data of an automated system must be open to inspection by those affected.' },
-              { word: 'Appeal Right', definition: 'The guaranteed legal or policy mechanism allowing an individual to request a manual review of an automated decision by a qualified human examiner.' }
+              { word: 'Automated Decision System', definition: 'A system that uses data and algorithms to make or assist in decisions affecting individuals.' },
+              { word: 'Algorithmic Transparency', definition: 'The principle that the rules and training data of an automated system must be open to inspection.' }
             ],
-            instructionalExplanation: `THE RISE OF EDUCATIONAL AUTOMATION
-
-School boards and educational publishers increasingly adopt Automated Decision Systems (ADS) to manage scheduling, predict drop-out risks, and grade student essays. These software models process past performance records, attendance histories, and essay sentence structures to output numerical scores and placements. Proponents argue these tools reduce administrative burdens and grade assignments quickly.
-
-THE CHALLENGE OF ALGORITHMIC OPACITY
-
-Unlike a human teacher, automated grading software cannot explain the qualitative reason for a score. If the training data contains biases (such as penalizing dialect variations or complex sentence structures), the system will reproduce those biases systematically. When school districts keep these algorithms private under commercial trade secret protections, students and parents are denied algorithmic transparency, leaving them unable to identify or correct unfair errors.
-
-ESTABLISHING STUDENT SAFEGUARDS
-
-Under democratic governance, public institutions must be accountable to the communities they serve. Any school district implementing automated systems should establish clear policies: mandatory pre-purchase reviews, open database standards, and a guaranteed right to appeal to a human educator. By drafting professional proposals, students can advocate for these safeguards before their local school boards.`,
-            discussionQuestions: [
-              'If a grading tool gives you a C minus on an essay but cannot explain why, has it fulfilled its educational purpose?',
-              'How would you balance a school\'s need for fast grading with a student\'s right to detailed feedback?'
-            ],
+            instructionalExplanation: 'School boards increasingly adopt Automated Decision Systems to grade student essays and schedule classes. Opaqueness in these tools can deny students their right to appeal.',
+            discussionQuestions: ['How would you balance speed with student rights to detailed feedback?', 'Should school districts purchase proprietary grading tools?'],
             interactiveActivities: [
               {
                 title: 'School Board Simulation Lab',
-                instructions: 'Students assume roles as school board members, parents, teachers, and student advocates. They review a proposal to purchase an automated essay-grading platform. Students negotiate specific policy constraints, such as requiring manual audits of essays scoring below a threshold, and vote on a final policy amendment.',
+                instructions: 'Assume roles as school board members, parents, and student advocates. Debate a proposal to purchase an automated grading platform.',
                 duration: '40 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The UK A-Level Grading Controversy (2020)',
-                description: 'During the pandemic, the UK government used an algorithm to estimate student grades. The system used historical school performance data, disproportionately downgrading students from lower-income schools while keeping private school grades steady. Public protests led to the system being abandoned.',
-                discussionPrompt: 'How did the algorithm create systemic inequity, and what does this teach us about using historical data to predict individual performance?'
+                description: 'During the pandemic, the UK government used an algorithm to estimate grades, disproportionately downgrading students from lower-income schools.',
+                discussionPrompt: 'How did the algorithm create systemic inequity, and what does this teach us about historical data prediction?'
               }
             ],
-            realWorldExamples: [
-              'State standardized exams utilizing AI software to screen and grade written responses.',
-              'High school software predicting course failure risk based on attendance and zip-code databases.'
-            ],
-            debatePrompts: [
-              'Should school districts be legally barred from purchasing proprietary grading algorithms that do not permit open public code inspection?'
-            ],
-            reflectionQuestions: [
-              'How does knowing your work is graded by a computer change your writing style or motivation?'
-            ],
+            realWorldExamples: ['State standardized exams utilizing AI software to screen and grade written responses.'],
+            debatePrompts: ['Should school districts be barred from purchasing grading tools that do not permit code inspection?'],
+            reflectionQuestions: ['How does knowing your work is graded by a computer change your writing style?'],
+            bottomlessSoupBowl: 'A bottomless soup bowl experiment showed that people ate 73% more soup without realizing it because they lacked a stopping cue.',
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: School Board Executive Summary & Professional Email',
-                rubric: 'Evaluate student submissions for: (1) A professional 1-page executive summary assessing the risks of automated grading algorithms. (2) A clear multi-stakeholder interest analysis. (3) A professional email addressed to a superintendent proposing specific policy safeguards, including human-in-the-loop review and appeal mechanisms.'
+                question: 'Submit a policy brief for the school board regarding grading algorithms.',
+                rubric: 'Check for: (1) Professional executive summary. (2) Core policy recommendations.'
               }
             ],
-            instructorGuidance: 'Encourage students to frame their arguments using policy terminology rather than emotional language. Focus on the procedural safeguards.',
-            commonMisconceptions: [
-              'Myth: Computer grading is always more objective than human grading. Fact: Grading software is trained on human teacher data, meaning it learns and repeats human biases.'
-            ],
-            accessibilityConsiderations: 'Provide templates for the policy brief. Structure role-playing positions clearly to guide participation.',
-            extensionActivities: [
-              'Obtain and review your school district\'s current software procurement guidelines, analyzing if they mention data privacy or algorithmic reviews.'
-            ],
-            materialsRequired: [
-              'Simulation scenario briefs',
-              'Executive summary writing guides'
-            ],
-            supportingResources: [
-              'Official reports on the 2020 UK A-Level algorithm controversy',
-              'TruthInTech High School Policy Brief Template'
-            ]
-          },
+            instructorGuidance: 'Encourage students to frame arguments using policy terminology rather than emotional language.',
+            commonMisconceptions: ['Myth: Computer grading is always more objective. Fact: Grading software learns and repeats human training biases.'],
+            accessibilityConsiderations: 'Provide structured templates for the policy brief.',
+            extensionActivities: ['Obtain and review your school district\'s current software procurement guidelines.'],
+            materialsRequired: ['Simulation scenario briefs', 'Executive summary writing guides'],
+            supportingResources: ['Reports on the 2020 UK A-Level algorithm controversy'],
+            instructionalFormat: 'stakeholder simulations',
+            portfolioArtifactName: 'School Board Executive Summary',
+            portfolioArtifactDescription: 'A professional executive summary and policy proposal evaluating the implementation of AI grading tools, proposing human-in-the-loop review and appeal guidelines.',
+            instructorScript: 'Welcome, advocates! Today we step into the school board chamber. Educational publishers are selling software that promises to grade essays in seconds. But what happens to the nuance of your writing? Let\'s debate.',
+            facilitationGuidance: '0-20m: Lecture on grading algorithms. 20-60m: School board simulation. 60-90m: Policy brief drafting.',
+            classroomManagement: 'Assign clear roles (board member, parent, teacher) and enforce formal debate protocols.',
+            studentWorksheet: 'Role Assigned:\nPrimary concern with AI grading:\nProposed policy amendment:\nOutcome of board vote:',
+            expectedStudentResponses: 'Role: Parent representative. Concern: System cannot explain why a student received a lower grade. Amendment: Mandate teacher review of all scores below B.',
+            interdisciplinaryConnections: ['Language Arts: Persuasive writing', 'Government: Board dynamics'],
+            localAdaptation: 'Adapt the simulation scenario to match the local school district\'s grading policies.'
+          }
+        ]
+      },
+      {
+        id: 'u-h2',
+        curriculumId: 'c-1',
+        title: 'Unit 2: Municipal Surveillance & Civil Liberties',
+        description: 'Auditing municipal surveillance ordinances. Format: Mock Legislative Hearing.',
+        order: 2,
+        lessons: [
           {
             id: 'l-h2',
-            unitId: 'u-h1',
-            title: 'Evaluating Predictive Algorithmic Systems in Local Law Enforcement',
-            order: 2,
+            unitId: 'u-h2',
+            title: 'Evaluating Municipal Surveillance Ordinances',
+            order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Covers predictive policing and municipal database auditing. Quietly integrates the Networks, Resilience, and Innovation principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lh2-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
-            tags: ['Predictive Policing', 'Civil Liberties', 'Ordinance Review'],
-            competencies: ['Understanding governance and accountability', 'Recognizing bias and limitations', 'Understanding privacy and data'],
+            internalNotes: 'Teaches mock hearing. Format: Mock Legislative Hearing.',
+            revisionHistory: [],
+            tags: ['Surveillance', 'Civil Liberties', 'Ordinance Review'],
+            competencies: ['Understanding governance and accountability', 'Recognizing bias and limitations'],
             learningObjectives: {
-              knowledge: [
-                'Explain how predictive policing algorithms process historical crime data to allocate resources.',
-                'Analyze the relationship between historical arrest bias and automated output bias.'
-              ],
-              skills: [
-                'Analyze municipal predictive policing ordinances.',
-                'Structure a policy review matrix comparing algorithm efficiency with civil liberty protections.'
-              ],
-              judgment: [
-                'Evaluate the risk of feedback loops in patrol dispatch algorithms.',
-                'Assess how predictive maps affect neighborhood stigma and community trust.'
-              ],
-              application: [
-                'Draft specific amendment recommendations for a local municipal surveillance ordinance.'
-              ],
-              reflection: [
-                'Reflect on how data-driven tools shape relations between police departments and local residents.'
-              ]
+              knowledge: ['Describe how municipal surveillance regulations govern public tracking tools.'],
+              skills: ['Audit municipal surveillance ordinances to find gaps.'],
+              judgment: ['Assess balance between street security and personal privacy.'],
+              application: ['Draft specific line edits to improve surveillance ordinances.'],
+              reflection: ['Reflect on how public tracking tools change neighborhood safety.']
             },
             targetAgeGroup: '14-18 years',
-            educationalLevel: 'High school',
-            difficulty: 'Advanced',
-            format: 'Seminar',
             estimatedDuration: '90 minutes',
-            requiredPriorKnowledge: 'Lesson 1 (Automated Decisions in Education).',
-            keyConcepts: ['Predictive Policing', 'Feedback Loop', 'Stretching Data', 'Municipal Ordinance'],
-            essentialQuestions: [
-              'How do predictive policing systems forecast crime locations?',
-              'Why does historical arrest data bias affect predictive accuracy?',
-              'What can local communities do to regulate automated police tools?'
-            ],
+            requiredPriorKnowledge: 'Lesson 1',
+            keyConcepts: ['Surveillance Ordinance', 'Public Oversight', 'Data Retention', 'Civil Liberty'],
+            essentialQuestions: ['How can city councils regulate police use of facial tracking?', 'What checks should govern municipal software procurement?'],
             vocabulary: [
-              { word: 'Predictive Policing', definition: 'The application of analytical techniques to identify locations and times where crimes are predicted to occur, directing police patrols.' },
-              { word: 'Stretching Data', definition: 'The use of historical arrest data as a proxy for crime occurrence, ignoring the reality that arrests reflect police focus and deployment history.' },
-              { word: 'Municipal Ordinance', definition: 'A law passed by a local government (such as a city council) regulating public services, technologies, or safety protocols.' }
+              { word: 'Surveillance Ordinance', definition: 'A city law that regulates how local departments can purchase and use surveillance tools.' }
             ],
-            instructionalExplanation: `PREDICTIVE POLICING MECHANICS
-
-Predictive policing software uses historical crime databases to generate daily hot-spot maps. The algorithm categorizes crime records by date, location, and type, processing these vectors to forecast where future incidents are likely to happen. Police departments use these maps to dispatch patrols, claiming this maximizes resource efficiency.
-
-THE DATA PROXY TRAP
-
-A critical vulnerability in these systems is their reliance on arrest records as a proxy for crime occurrence. Arrest records do not reflect all crime; they reflect where officers historically conducted stops and arrests. If a police department historically sent more patrols to a lower-income neighborhood, those patrols generated more arrest records. Feeding this biased data into the algorithm tells the system to send more officers back to the same neighborhood, creating a self-fulfilling feedback loop that deepens neighborhood stigma and undermines civil liberties.
-
-MUNICIPAL SAFEGUARDS AND PUBLIC HEARINGS
-
-Many city councils have responded by passing municipal ordinances that require public hearings, impact assessments, and strict bans on facial recognition or predictive tracking before local police departments can purchase surveillance software. By reviewing local policies and participating in city council simulations, students learn how local communities govern emerging systems.`,
-            discussionQuestions: [
-              'If a predictive map only directs officers to neighborhoods where arrests already occurred, does it predict crime or recreate patrol patterns?',
-              'How should a city council weigh police efficiency claims against resident privacy concerns?'
-            ],
+            instructionalExplanation: 'Municipal surveillance ordinances establish guidelines for public technologies, requiring city council hearings, audits, and data retention boundaries.',
+            discussionQuestions: ['Should city departments publish a list of all surveillance tools?'],
             interactiveActivities: [
               {
-                title: 'Ordinance Review Lab',
-                instructions: 'Students read a real-world municipal surveillance ordinance draft (e.g., Seattle or Oakland surveillance laws). They work in small groups to identify the accountability gaps (e.g., lack of independent auditor, missing public comment periods) and write specific line edits to correct the text.',
+                title: 'Surveillance Ordinance Mock Hearing',
+                instructions: 'Simulate a city council hearing debating surveillance updates. Testify as legal counsels, civil rights advocates, and police officials.',
                 duration: '45 minutes'
               }
             ],
             caseStudies: [
               {
-                title: 'The PredPol Oakland Simulation (2016)',
-                description: 'Researchers applied a predictive policing algorithm to historical drug arrest data in Oakland, California. The algorithm directed patrols almost exclusively to minority neighborhoods, even though public health data showed drug use was equal across the city.',
-                discussionPrompt: 'Why did the algorithm focus on minority areas, and what does this teach us about the difference between real-world drug use and arrest data?'
+                title: 'The Seattle Surveillance Ordinance',
+                description: 'Seattle passed a surveillance ordinance requiring department audits, but transparency advocates noted compliance gaps.',
+                discussionPrompt: 'What penalties should be included in an ordinance to ensure city departments submit audits on time?'
               }
             ],
-            realWorldExamples: [
-              'A city using automated software to predict property crime risk corridors.',
-              'Local police using mobile license plate readers to log car movements in public streets.'
-            ],
-            debatePrompts: [
-              'Should predictive policing software be banned entirely, or can it be regulated with transparent public audits?'
-            ],
-            reflectionQuestions: [
-              'How does the presence of automated surveillance tools in your neighborhood impact your sense of privacy and safety?'
-            ],
+            realWorldExamples: ['Oakland city council holding public comment hearings on police drone regulations.'],
+            debatePrompts: ['Should city councils completely ban facial tracking in public areas?'],
+            reflectionQuestions: ['How does camera presence on public transport change your sense of ease?'],
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: Civic Ordinance Review Matrix',
-                rubric: 'Assess student matrices for: (1) Technical critique of how predictive algorithms create feedback loops. (2) Line-by-line critique of the selected municipal ordinance. (3) Inclusion of specific, actionable drafting edits that mandate independent audit reports and public comment hearings.'
+                question: 'Submit line-by-line amendments to a mock surveillance ordinance.',
+                rubric: 'Check for: (1) Specific line references. (2) Strong rationale for audit updates.'
               }
             ],
-            instructorGuidance: 'Maintain a neutral, analytical environment. Focus on statutory construction, civil rights precedents, and democratic processes of local government.',
-            commonMisconceptions: [
-              'Myth: Algorithms ignore human prejudice and only evaluate facts. Fact: Algorithms process data generated by humans, meaning they reflect and codify historical human bias.'
-            ],
-            accessibilityConsiderations: 'Provide simplified summaries of ordinance drafts alongside the full legal texts to support diverse reading levels.',
-            extensionActivities: [
-              'Research whether your municipal government or police department has a public policy regarding automated database tools or surveillance software.'
-            ],
-            materialsRequired: [
-              'Oakland/Seattle ordinance copies',
-              'Ordinance review matrix worksheets'
-            ],
-            supportingResources: [
-              'Human Rights Watch reports on predictive policing bias',
-              'City council municipal policy guides'
-            ]
+            instructorGuidance: 'Guide students to focus on statutory text and city council procedures.',
+            commonMisconceptions: ['Myth: Federal agencies manage all cameras. Fact: Municipal agencies manage most local street cameras.'],
+            accessibilityConsiderations: 'Provide side-by-side legal text translations.',
+            extensionActivities: ['Check if your local city has a surveillance transparency ordinance.'],
+            materialsRequired: ['Mock ordinance texts', 'Testimony cards'],
+            supportingResources: ['ACLU municipal policy tools'],
+            instructionalFormat: 'mock legislative hearings',
+            portfolioArtifactName: 'Ordinance Critique Brief',
+            portfolioArtifactDescription: 'A formal critique brief analyzing a municipal surveillance ordinance draft, offering specific statutory amendments to establish public oversight and audit mandates.',
+            instructorScript: 'Welcome, council members and public speakers. Today we convene a mock hearing on the City Surveillance Ordinance. We are evaluating rules that dictate when and how local police can track license plates. Let\'s hear the testimonies.',
+            facilitationGuidance: '0-20m: Core lecture on local municipal code. 20-70m: Mock legislative hearing. 70-90m: Ordinance critique drafting.',
+            classroomManagement: 'Coordinate testimonies strictly, keeping a speaker clock of 2 minutes to mirror local council hearings.',
+            studentWorksheet: 'Speaker Role:\nArgument for/against ordinance:\nSpecific code section challenged:\nProposed amendment:',
+            expectedStudentResponses: 'Speaker Role: ACLU Advocate. Argument: Section 4 lacks independent audits. Challenge: Section 4, line 12. Amendment: Mandate yearly third-party auditing.',
+            interdisciplinaryConnections: ['Civic Education: Municipal law', 'English: Argumentation'],
+            localAdaptation: 'Use the surveillance ordinance draft of your closest metropolitan city.'
           }
         ]
       }
@@ -787,7 +1139,7 @@ Many city councils have responded by passing municipal ordinances that require p
   {
     id: 'c-2',
     programId: 'p-1',
-    name: 'The Algorithmic Justice & Governance Clinic (University & Professional)',
+    name: 'The Algorithmic Justice & Governance Clinic (University)',
     description: 'A rigorous public policy, law, and systems analysis curriculum for university students, preparing them to produce consulting briefs, testimony, and frameworks for real-world policymakers.',
     targetAudience: 'University students',
     version: '1.0.0-official',
@@ -798,245 +1150,79 @@ Many city councils have responded by passing municipal ordinances that require p
       {
         id: 'u-u1',
         curriculumId: 'c-2',
-        title: 'Unit 1: Legislative Policy and Public Procurement Governance',
-        description: 'Analyzing high-stakes regulatory architectures, federal algorithmic accountability, and municipal procurement constraints.',
+        title: 'Unit 1: High-Stakes Hiring Audits & Federal Accountability',
+        description: 'Analyzing regulatory architectures, federal accountability, and hiring audits. Culminates in a legislative policy brief.',
         order: 1,
         lessons: [
           {
             id: 'l-u1',
             unitId: 'u-u1',
-            title: 'Auditing Automated Hiring Systems and the Algorithmic Accountability Act',
+            title: 'Auditing Automated Hiring Tools under the Algorithmic Accountability Act',
             order: 1,
             version: '1.0.0',
             status: 'approved',
-            internalNotes: 'Focuses on the Action Plan: Investigate & Present. Quietly integrates the Safeguards, Accountability, and Equity principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lu1-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
+            internalNotes: 'Focuses on federal policy. Format: Regulatory Evaluation.',
+            revisionHistory: [],
             tags: ['Federal Policy', 'Hiring Algorithms', 'Independent Audits'],
             competencies: ['Understanding governance and accountability', 'Recognizing bias and limitations', 'Reasoning about ethical tradeoffs'],
             learningObjectives: {
-              knowledge: [
-                'Analyze the federal regulatory landscape for Automated Decision Systems, focusing on the proposed Algorithmic Accountability Act.',
-                'Explain the statutory requirements for independent third-party algorithmic audits in hiring.'
-              ],
-              skills: [
-                'Draft a professional, evidence-based 2-page Legislative Policy Brief.',
-                'Design a hiring software audit protocol with specific disparity ratio metrics.'
-              ],
-              judgment: [
-                'Critique the balance between commercial trade secrets and regulatory oversight.',
-                'Assess how proxy variables (e.g., gap years, word choices) hide discrimination in screening algorithms.'
-              ],
-              application: [
-                'Formulate a risk classification matrix for automated hiring screening tools.'
-              ],
-              reflection: [
-                'Reflect on the ethical implications of using automated scoring models to determine employment access.'
-              ]
+              knowledge: ['Analyze the federal regulatory landscape for Automated Decision Systems, focusing on the proposed Algorithmic Accountability Act.', 'Explain the statutory requirements for independent third-party audits.'],
+              skills: ['Draft a professional, evidence-based 2-page Legislative Policy Brief.', 'Design a hiring software audit protocol.'],
+              judgment: ['Critique the balance between commercial trade secrets and regulatory oversight.', 'Assess how proxy variables hide discrimination.'],
+              application: ['Formulate a risk classification matrix for automated hiring screening tools.'],
+              reflection: ['Reflect on the ethical implications of using automated scoring models to determine employment access.']
             },
             targetAgeGroup: '18-22 years',
-            educationalLevel: 'University students',
-            difficulty: 'Advanced',
-            format: 'Seminar',
             estimatedDuration: '120 minutes',
             requiredPriorKnowledge: 'Familiarity with employment non-discrimination law (Title VII) and basic regression statistics.',
             keyConcepts: ['Algorithmic Accountability Act', 'Third-Party Audit', 'Title VII Compliance', 'Proxy Variable', 'Disparate Impact'],
-            essentialQuestions: [
-              'How should federal policy regulate automated hiring tools to protect applicant rights?',
-              'Why is proprietary opacity an obstacle to regulatory compliance?',
-              'What specific legislative recommendations will improve algorithmic accountability?'
-            ],
+            essentialQuestions: ['How should federal policy regulate automated hiring tools to protect applicant rights?', 'Why is proprietary opacity an obstacle to regulatory compliance?'],
             vocabulary: [
               { word: 'Algorithmic Accountability Act', definition: 'Proposed federal legislation requiring corporations to perform impact assessments and independent audits of high-risk automated decision systems.' },
-              { word: 'Disparate Impact', definition: 'A legal doctrine under Title VII where an employer practice (including an algorithm) disproportionately screens out protected groups, unless business necessity is proven.' },
-              { word: 'Proxy Variable', definition: 'An seemingly neutral data point (e.g., zip code or extracurricular sports) that correlates strongly with a protected status (e.g., race or disability), leading to indirect discrimination.' }
+              { word: 'Disparate Impact', definition: 'A legal doctrine under Title VII where an employer practice disproportionately screens out protected groups, unless business necessity is proven.' },
+              { word: 'Proxy Variable', definition: 'An seemingly neutral data point that correlates strongly with a protected status, leading to indirect discrimination.' }
             ],
-            instructionalExplanation: `REGULATING EMPLOYMENT AUTOMATION
-
-Large corporations increasingly rely on Automated Hiring Systems (AHS) to parse resumes, analyze webcam video interviews, and grade cognitive assessment tests. These models process candidate profiles and output compatibility ranks. However, civil rights organizations have documented instances where screening tools disproportionately eliminated female and minority applicants. For instance, Amazon abandoned an internal resume screening tool in 2018 after discovering it penalized resumes containing the word womens because it was trained on historical hires who were predominantly male.
-
-THE LEGAL FRAMEWORK OF ALGORITHMIC DISCRIMINATION
-
-Under Title VII of the Civil Rights Act, employment tools that produce a disparate impact are illegal unless the employer can prove the tool is job-related and consistent with business necessity. Proving this in court is difficult when vendor companies refuse to reveal their source code, citing trade secret protections. The proposed federal Algorithmic Accountability Act seeks to address this by mandating that companies deploy third-party audits to evaluate bias, accuracy, and security before launch.
-
-DRAFTING POLICY INTERVENTIONS
-
-As policy analysts, university students must be capable of critiquing existing legislative proposals and drafting actionable recommendations. A professional policy brief must balance business innovation with applicant rights, offering clear enforcement mechanisms, risk thresholds, and disclosure standards suitable for congressional legislative offices.`,
-            discussionQuestions: [
-              'How does an algorithm\'s use of proxy variables challenge existing Title VII non-discrimination laws?',
-              'Should hiring algorithm audits be public, or should results be restricted to regulatory agencies?'
-            ],
+            instructionalExplanation: 'Corporations increasingly rely on Automated Hiring Systems (AHS) to parse resumes and grade webcam interviews. Civil rights audits documented instances where screening tools penalized resumes containing the word "women\'s" because they were trained on historical male-dominated hiring records. Under Title VII, systems producing disparate impact are illegal unless consistent with business necessity, which is difficult to verify due to trade secret claims. The proposed federal Algorithmic Accountability Act mandates third-party audits to evaluate bias.',
+            discussionQuestions: ['How does an algorithm\'s use of proxy variables challenge Title VII non-discrimination laws?', 'Should hiring algorithm audits be public?'],
             interactiveActivities: [
               {
                 title: 'Regulatory Drafting Workshop',
-                instructions: 'Students review the text of the proposed Algorithmic Accountability Act or a local equivalent (e.g., New York City Local Law 144 on Automated Employment Decision Tools). Working in teams of two, they draft specific policy amendments defining: (1) what constitutes a high-risk system, (2) specific mathematical thresholds for disparate impact, and (3) penalties for non-compliance.',
+                instructions: 'Review the text of the proposed Algorithmic Accountability Act or a local equivalent (e.g. New York City Local Law 144). Draft specific amendments defining high-risk systems, disparate impact thresholds, and non-compliance penalties.',
                 duration: '50 minutes'
               }
             ],
             caseStudies: [
               {
                 title: 'The Amazon Automated Resume Bias (2018)',
-                description: 'Amazon engineers built an algorithm to rate applicants from one to five stars. The model was trained on resumes submitted to the company over a 10-year period. Because the tech industry was male-dominated, the model taught itself that male candidates were preferred, penalizing resume words associated with women.',
+                description: 'Amazon engineers built an algorithm to rate applicants. The model was trained on resumes submitted over a 10-year period. Because the tech industry was male-dominated, the model taught itself that male candidates were preferred, penalizing resume words associated with women.',
                 discussionPrompt: 'How did historical hiring patterns warp the training database, and what metrics should developers monitor to detect bias?'
               }
             ],
-            realWorldExamples: [
-              'Video interview tools tracking candidate facial movements and vocal tones to predict corporate fit.',
-              'Online job boards automatically filtering out resumes that lack specific keyword combinations.'
-            ],
-            debatePrompts: [
-              'Should candidates have a legal right to bypass AI resume screening and request an initial manual review by a human resources professional?'
-            ],
-            reflectionQuestions: [
-              'How does automated screening affect the diversity of workplaces and the way candidates format their profiles?'
-            ],
+            realWorldExamples: ['Video interview tools tracking candidate facial movements and vocal tones to predict corporate fit.'],
+            debatePrompts: ['Should candidates have a legal right to bypass AI resume screening and request an initial manual review?'],
+            reflectionQuestions: ['How does automated screening affect the diversity of workplaces and the way candidates format their profiles?'],
             assessmentQuestions: [
               {
-                question: 'Portfolio Deliverable: Two-Page Legislative Policy Brief',
-                rubric: 'Evaluate student briefs against graduate-level public policy standards: (1) Inclusion of a concise executive summary. (2) Analytical critique of NYC LL144 or the federal Algorithmic Accountability Act. (3) Concrete, evidence-based recommendations regarding audit standards, proxy variables, and enforcement. (4) Clean formatting using professional policy tables.'
+                question: 'Submit a two-page legislative policy brief.',
+                rubric: 'Evaluate student briefs against graduate-level public policy standards: (1) Concise executive summary. (2) Analytical critique of audit standards. (3) Concrete recommendations.'
               }
             ],
-            instructorGuidance: 'Structure the lesson as a professional consulting clinic. Students should write in a neutral, objective, and analytical policy tone, relying on legal precedents and statistical data.',
-            commonMisconceptions: [
-              'Myth: Standard statistical audits automatically eliminate bias. Fact: Auditing only measures disparities against predefined targets; it cannot evaluate the underlying justice of the criteria.'
-            ],
-            accessibilityConsiderations: 'Ensure all regulatory texts are screen-reader accessible. Provide analytical frameworks for policy briefs.',
-            extensionActivities: [
-              'Obtain a public audit report from an employer currently using automated tools and evaluate whether it satisfies NYC Local Law 144 compliance.'
-            ],
-            materialsRequired: [
-              'Federal AAA bill draft excerpts',
-              'NYC LL144 audit guidelines'
-            ],
-            supportingResources: [
-              'Congressional Research Service policy summaries',
-              'Legal journals on Title VII and algorithmic disparate impact'
-            ]
-          },
-          {
-            id: 'l-u2',
-            unitId: 'u-u1',
-            title: 'Municipal AI Procurement and Risk Management Frameworks',
-            order: 2,
-            version: '1.0.0',
-            status: 'approved',
-            internalNotes: 'Addresses municipal procurement constraints and risk assessment models. Quietly integrates the Safeguards, Precision, and Resilience principles of the TRANSPARENT Framework.',
-            revisionHistory: [
-              {
-                id: 'rev-lu2-1',
-                timestamp: '2026-07-21T08:00:00Z',
-                author: 'TruthInTech Curriculum Committee',
-                changeDescription: 'Initial release of official flagship curriculum.',
-                version: '1.0.0'
-              }
-            ],
-            tags: ['Procurement Policy', 'Risk Mitigation', 'Municipal Government'],
-            competencies: ['Understanding governance and accountability', 'Understanding privacy and data', 'Communicating about technology responsibly'],
-            learningObjectives: {
-              knowledge: [
-                'Analyze the procurement procedures municipal governments use to acquire software.',
-                'Formulate risk management frameworks categorized by severity levels.'
-              ],
-              skills: [
-                'Draft a formal Legislative Testimony for a municipal public hearing.',
-                'Construct a Risk Mitigation Matrix for city-level automated services.'
-              ],
-              judgment: [
-                'Evaluate the fiscal and social impacts of vendor indemnity clauses in technology contracts.',
-                'Critique municipal algorithms used for resource distribution, such as housing or school scheduling.'
-              ],
-              application: [
-                'Create a standard procurement questionnaire for city departments seeking algorithmic services.'
-              ],
-              reflection: [
-                'Reflect on how public trust is altered when public services are outsourced to private software corporations.'
-              ]
-            },
-            targetAgeGroup: '18-22 years',
-            educationalLevel: 'University students',
-            difficulty: 'Advanced',
-            format: 'Seminar',
-            estimatedDuration: '120 minutes',
-            requiredPriorKnowledge: 'Lesson 1 (Auditing Automated Hiring Systems).',
-            keyConcepts: ['Software Procurement', 'Risk Mitigation Matrix', 'Indemnity Clause', 'Legislative Testimony'],
-            essentialQuestions: [
-              'How can municipal governments protect public values when buying private technology?',
-              'Why do procurement rules represent the most effective point of algorithmic intervention?',
-              'What specific procurement guidelines will protect privacy and ensure public oversight?'
-            ],
-            vocabulary: [
-              { word: 'Software Procurement', definition: 'The formal administrative and legal process public agencies use to request proposals, evaluate bids, and contract with private tech vendors.' },
-              { word: 'Risk Mitigation Matrix', definition: 'A management tool that identifies potential system failures, assesses their probability and impact, and outlines specific safeguards to counter them.' },
-              { word: 'Indemnity Clause', definition: 'A contractual provision where one party agrees to assume liability and cover legal costs for damages, often used by tech vendors to shift lawsuit risks onto cities.' }
-            ],
-            instructionalExplanation: `PROCUREMENT AS GOVERNANCE
-
-While federal regulation often moves slowly, municipal governments hold a powerful leverage point for technology governance: their purchasing power. Every year, cities buy millions of dollars in software to manage water distribution, route public transit, screen public housing applicants, and calculate benefit eligibility. By writing algorithmic accountability standards directly into procurement requirements, municipal agencies can force tech vendors to comply with public standards or lose lucrative government contracts.
-
-CONTRACTUAL ROADBLOCKS TO ACCOUNTABILITY
-
-A major obstacle in public technology acquisition is the standard vendor agreement. Private corporations often include clauses shielding their software from independent audits, asserting that code and training data are proprietary trade secrets. Furthermore, vendor indemnity clauses often shift all legal liability onto the city if the software is sued for discrimination. As a result, municipal taxpayers cover the cost of lawsuits arising from private algorithm errors, creating a significant public accountability gap.
-
-DEVELOPING PROCUREMENT STANDARDS
-
-To protect public interests, university researchers and policy leaders advise cities to adopt standard procurement guidelines. These frameworks require vendors to complete risk assessments, deliver diverse training databases, and accept audit access as a condition of bid submission. By drafting legislative testimony and risk matrices, students learn how to structure contracts to protect public rights.`,
-            discussionQuestions: [
-              'If a city uses proprietary software to allocate public housing, who is legally accountable if the software discriminates?',
-              'How should city contracts balance proprietary intellectual property rights with the public\'s right to audit?'
-            ],
-            interactiveActivities: [
-              {
-                title: 'Procurement Negotiation Simulation',
-                instructions: 'Students assume roles as city legal counsels, public housing administrators, and private technology sales representatives. They review a software contract bid for an automated housing allocation system. They negotiate clauses regarding source code escrow, audit rights, and legal indemnity, drafting a corrected final contract draft.',
-                duration: '50 minutes'
-              }
-            ],
-            caseStudies: [
-              {
-                title: 'The MiDAS Fraud System in Michigan (2015)',
-                description: 'The Michigan Unemployment Agency purchased an automated fraud detection system. The software falsely accused over 40,000 claimants of fraud based on algorithmic mismatching, leading to asset seizures and bankruptcies before human reviews were restored.',
-                discussionPrompt: 'Why did the procurement process fail to prevent the deployment of unverified fraud algorithms, and what contract terms would have prevented this disaster?'
-              }
-            ],
-            realWorldExamples: [
-              'Cities deploying automated transit scheduling algorithms that inadvertently reduce bus frequency in lower-income areas.',
-              'Municipal housing agencies using private databases to screen renter eligibility.'
-            ],
-            debatePrompts: [
-              'Should municipal governments be legally prohibited from signing technology contracts containing trade secret clauses that block public code audits?'
-            ],
-            reflectionQuestions: [
-              'How does outsourcing public administrative choices to private vendors impact community faith in local democracy?'
-            ],
-            assessmentQuestions: [
-              {
-                question: 'Portfolio Deliverable: Legislative Testimony & Risk Mitigation Matrix',
-                rubric: 'Evaluate student portfolios against professional governance standards: (1) Written Legislative Testimony suitable for a 3-minute public city council hearing. (2) Objectivity and command of administrative law. (3) A detailed Risk Mitigation Matrix analyzing algorithmic risks, probability weights, impact ranks, and specific oversight controls.'
-              }
-            ],
-            instructorGuidance: 'Emphasize the mechanics of contract law and public administration. Guide students to design specific, legally-enforceable contract clauses rather than abstract recommendations.',
-            commonMisconceptions: [
-              'Myth: Municipal IT acquisitions only involve technical parameters. Fact: Software procurement is a civic policymaking choice that defines who has access to public resources.'
-            ],
-            accessibilityConsiderations: 'Provide standard risk assessment templates. Allow students to present their testimony orally or in structured transcripts.',
-            extensionActivities: [
-              'Locate and audit the software request-for-proposal guidelines for your local municipal transit or school agency, checking if they contain algorithm reviews.'
-            ],
-            materialsRequired: [
-              'Software vendor contract draft',
-              'Risk mitigation matrix sheets'
-            ],
-            supportingResources: [
-              'Michigan MiDAS lawsuit documentation',
-              'Municipal technology procurement templates'
-            ]
+            instructorGuidance: 'Structure the lesson as a professional consulting clinic. Students should write in an objective, analytical policy tone.',
+            commonMisconceptions: ['Myth: Standard statistical audits automatically eliminate bias. Fact: Audits only measure disparities against predefined targets; they cannot evaluate the underlying justice of the criteria.'],
+            accessibilityConsiderations: 'Ensure all regulatory texts are screen-reader accessible.',
+            extensionActivities: ['Obtain a public audit report from an employer currently using automated tools and evaluate whether it satisfies compliance.'],
+            materialsRequired: ['Federal AAA bill draft excerpts', 'NYC LL144 audit guidelines'],
+            supportingResources: ['Congressional Research Service policy summaries'],
+            instructionalFormat: 'policy laboratories',
+            portfolioArtifactName: 'Two-Page Legislative Policy Brief',
+            portfolioArtifactDescription: 'A formal legislative policy brief evaluating NYC LL144 or the federal Algorithmic Accountability Act, offering recommendations for third-party auditing standards, penalty adjustments, and applicant disclosure rights.',
+            instructorScript: 'Welcome, colleagues. Today we act as policy advisors to the Senate Commerce Committee. We are evaluating draft text for the Algorithmic Accountability Act. The core tension is between proprietary trade secrets and civil rights transparency. Let\'s outline the statutory balance.',
+            facilitationGuidance: '0-30m: Briefing on Title VII and algorithmic disparate impact. 30-80m: Draft amendment workshop. 80-110m: Policy brief structure and writing clinic. 110-120m: Peer debrief.',
+            classroomManagement: 'Organize students into pairs representing corporate compliance officers and civil rights attorneys to model real-world regulatory negotiations.',
+            studentWorksheet: 'Statutory Section Checked:\nProposed Amendment Text:\nLegal rationale under Title VII:\nFiscal impact on vendor compliance:',
+            expectedStudentResponses: 'Statutory Section: Section 4(b). Proposed Amendment: Mandate public registry of all audit outcomes. Legal Rationale: Under Title VII, claimants cannot identify disparate impact without audit access. Fiscal Impact: Low operational cost for registry maintenance, but high legal scrutiny on vendors.',
+            interdisciplinaryConnections: ['Administrative Law: Regulatory enforcement', 'Statistics: Disparity ratios and sample sizes'],
+            localAdaptation: 'If in New York, focus specifically on NYC Local Law 144 compliance data.'
           }
         ]
       }

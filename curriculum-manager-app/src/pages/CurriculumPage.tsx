@@ -95,6 +95,7 @@ export default function CurriculumPage() {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [showPresenterNotes, setShowPresenterNotes] = useState(false);
 
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -159,6 +160,8 @@ export default function CurriculumPage() {
   const [newReflectionPrompt, setNewReflectionPrompt] = useState('');
   const [newMisconception, setNewMisconception] = useState('');
   const [newExtension, setNewExtension] = useState('');
+  const [newEnrichment, setNewEnrichment] = useState('');
+  const [newConnection, setNewConnection] = useState('');
   
   // Interactive Activity Form
   const [newActTitle, setNewActTitle] = useState('');
@@ -400,7 +403,17 @@ export default function CurriculumPage() {
       });
     }
 
-    // Slide 7: Outro
+    // Slide 7: Portfolio Artifact
+    if (lesson.portfolioArtifactName) {
+      slides.push({
+        type: 'portfolio',
+        artifactName: lesson.portfolioArtifactName,
+        artifactDescription: lesson.portfolioArtifactDescription,
+        format: lesson.instructionalFormat
+      });
+    }
+
+    // Slide 8: Outro
     slides.push({
       type: 'outro',
       reflections: lesson.reflectionQuestions || [],
@@ -1478,6 +1491,7 @@ export default function CurriculumPage() {
                                 <TabsTrigger value="activities" className="data-[state=active]:bg-primary data-[state=active]:text-white text-xs">3. Activities</TabsTrigger>
                                 <TabsTrigger value="assessments" className="data-[state=active]:bg-primary data-[state=active]:text-white text-xs">4. Evaluation</TabsTrigger>
                                 <TabsTrigger value="instructor" className="data-[state=active]:bg-primary data-[state=active]:text-white text-xs">5. Instructor</TabsTrigger>
+                                <TabsTrigger value="flagship" className="data-[state=active]:bg-primary data-[state=active]:text-white text-xs">6. Flagship</TabsTrigger>
                               </TabsList>
 
                               {/* TAB 1: STRUCTURED LEARNING TARGETS */}
@@ -2088,6 +2102,151 @@ export default function CurriculumPage() {
                                   </div>
                                 </div>
                               </TabsContent>
+
+                              {/* TAB 6: FLAGSHIP EDUCATIONAL program PARAMETERS */}
+                              <TabsContent value="flagship" className="space-y-6 focus:outline-none">
+                                <div className="p-4 rounded-xl border border-white/5 bg-black/40 text-xs text-muted-foreground mb-4">
+                                  <p className="font-bold text-white mb-1">Flagship Program Customization</p>
+                                  Define advanced lesson parameters: classroom scripts, rotational activities, facilitation guidance, expected outcomes, and regional adaptations.
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  <div className="space-y-1">
+                                    <label className="text-xs text-muted-foreground font-mono">Instructional Format Rotation</label>
+                                    <Input 
+                                      value={editingLesson.instructionalFormat || ''}
+                                      onChange={(e) => setEditingLesson({ ...editingLesson, instructionalFormat: e.target.value })}
+                                      className="bg-white/5 border-white/10 text-white"
+                                      placeholder="e.g. design thinking workshop, mock legislative hearing..."
+                                    />
+                                  </div>
+                                  <div className="space-y-1">
+                                    <label className="text-xs text-muted-foreground font-mono">Portfolio Artifact Name</label>
+                                    <Input 
+                                      value={editingLesson.portfolioArtifactName || ''}
+                                      onChange={(e) => setEditingLesson({ ...editingLesson, portfolioArtifactName: e.target.value })}
+                                      className="bg-white/5 border-white/10 text-white"
+                                      placeholder="e.g. Two-Page Legislative Policy Brief..."
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Portfolio Artifact Guidelines</label>
+                                  <Textarea 
+                                    value={editingLesson.portfolioArtifactDescription || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, portfolioArtifactDescription: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[80px]"
+                                    placeholder="Detail how students should compile this final deliverable..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Instructor Script</label>
+                                  <Textarea 
+                                    value={editingLesson.instructorScript || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, instructorScript: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[120px] font-sans"
+                                    placeholder="Complete script for facilitators..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Facilitation Guidance</label>
+                                  <Textarea 
+                                    value={editingLesson.facilitationGuidance || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, facilitationGuidance: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[100px]"
+                                    placeholder="Guidance on transitions, timekeeping, and pacing..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Classroom Management</label>
+                                  <Textarea 
+                                    value={editingLesson.classroomManagement || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, classroomManagement: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[80px]"
+                                    placeholder="Strategies for role-play management or group organization..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Printable Student Worksheet</label>
+                                  <Textarea 
+                                    value={editingLesson.studentWorksheet || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, studentWorksheet: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[100px]"
+                                    placeholder="Questions and blank lines for student recording..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Expected Student Responses / Exemplars</label>
+                                  <Textarea 
+                                    value={editingLesson.expectedStudentResponses || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, expectedStudentResponses: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[80px]"
+                                    placeholder="Examples of correct answers or satisfying project outcomes..."
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <label className="text-sm font-bold text-white">Local Adaptation Guidelines</label>
+                                  <Textarea 
+                                    value={editingLesson.localAdaptation || ''}
+                                    onChange={(e) => setEditingLesson({ ...editingLesson, localAdaptation: e.target.value })}
+                                    className="bg-white/5 border-white/10 text-white min-h-[80px]"
+                                    placeholder="How to adapt this to school budgets, regional legal frameworks, or local tech hubs..."
+                                  />
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  {/* Enrichment Activities */}
+                                  <div className="space-y-3">
+                                    <label className="text-sm font-bold text-white">Enrichment & Advanced Challenges</label>
+                                    <div className="flex gap-2">
+                                      <Input 
+                                        value={newEnrichment} 
+                                        onChange={(e) => setNewEnrichment(e.target.value)}
+                                        className="bg-white/5 border-white/10 text-white flex-1"
+                                        placeholder="Add enrichment path..."
+                                      />
+                                      <Button onClick={() => appendToStringArrayField('enrichmentActivities', newEnrichment, setNewEnrichment)} className="bg-primary text-white">Add</Button>
+                                    </div>
+                                    <div className="space-y-1">
+                                      {editingLesson.enrichmentActivities?.map((act, i) => (
+                                        <div key={i} className="flex justify-between items-center text-xs p-1.5 rounded bg-white/5">
+                                          <span className="text-white/80">{act}</span>
+                                          <Button variant="ghost" size="icon" className="h-5 w-5 text-red-400" onClick={() => removeFromArrayField('enrichmentActivities', i)}>x</Button>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  {/* Interdisciplinary Connections */}
+                                  <div className="space-y-3">
+                                    <label className="text-sm font-bold text-white">Interdisciplinary Connections</label>
+                                    <div className="flex gap-2">
+                                      <Input 
+                                        value={newConnection} 
+                                        onChange={(e) => setNewConnection(e.target.value)}
+                                        className="bg-white/5 border-white/10 text-white flex-1"
+                                        placeholder="Add history, math, civics connections..."
+                                      />
+                                      <Button onClick={() => appendToStringArrayField('interdisciplinaryConnections', newConnection, setNewConnection)} className="bg-primary text-white">Add</Button>
+                                    </div>
+                                    <div className="space-y-1">
+                                      {editingLesson.interdisciplinaryConnections?.map((conn, i) => (
+                                        <div key={i} className="flex justify-between items-center text-xs p-1.5 rounded bg-white/5">
+                                          <span className="text-white/80">{conn}</span>
+                                          <Button variant="ghost" size="icon" className="h-5 w-5 text-red-400" onClick={() => removeFromArrayField('interdisciplinaryConnections', i)}>x</Button>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                              </TabsContent>
                             </Tabs>
                           </GlassCard>
 
@@ -2183,6 +2342,11 @@ export default function CurriculumPage() {
                               <Badge className="bg-purple-500/10 border-purple-500/30 text-purple-400 uppercase tracking-widest text-[10px] font-mono rounded">
                                 {editingLesson.format || 'Lecture'}
                               </Badge>
+                              {editingLesson.instructionalFormat && (
+                                <Badge className="bg-amber-500/10 border-amber-500/30 text-amber-400 uppercase tracking-widest text-[10px] font-mono rounded">
+                                  Format: {editingLesson.instructionalFormat}
+                                </Badge>
+                              )}
                               <span className="text-xs text-zinc-500 font-mono">Age: {editingLesson.targetAgeGroup}</span>
                               <span className="text-xs text-zinc-500 font-mono">| Duration: {editingLesson.estimatedDuration}</span>
                             </div>
@@ -2294,6 +2458,24 @@ export default function CurriculumPage() {
                               </div>
                             )}
                           </div>
+
+                          {/* Cumulative Portfolio Artifact Block */}
+                          {editingLesson.portfolioArtifactName && (
+                            <div className="bg-gradient-to-r from-emerald-950/20 to-blue-950/20 border border-emerald-500/20 p-6 rounded-xl space-y-3 relative overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                              <div className="absolute top-0 right-0 p-3 text-emerald-500/10 select-none pointer-events-none">
+                                <Award className="w-24 h-24 stroke-[1]" />
+                              </div>
+                              <h3 className="font-bold text-amber-400 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                                <Award className="w-4 h-4" /> Flagship Portfolio Artifact Deliverable
+                              </h3>
+                              <div>
+                                <h4 className="text-base font-extrabold text-white">{editingLesson.portfolioArtifactName}</h4>
+                                <p className="text-xs text-zinc-300 mt-2 leading-relaxed whitespace-pre-wrap">
+                                  {editingLesson.portfolioArtifactDescription}
+                                </p>
+                              </div>
+                            </div>
+                          )}
 
                           {/* Vocabulary Section */}
                           {editingLesson.vocabulary && editingLesson.vocabulary.length > 0 && (
@@ -2432,6 +2614,24 @@ export default function CurriculumPage() {
                             </div>
                           )}
 
+                          {/* Student Worksheet & Expected Responses */}
+                          {editingLesson.studentWorksheet && (
+                            <div className="space-y-4 border-t border-zinc-900 pt-8">
+                              <h3 className="text-lg font-bold text-white border-b border-zinc-800 pb-2 uppercase tracking-wide text-xs">Printable Student Worksheet</h3>
+                              <div className="p-6 bg-zinc-900/40 border border-zinc-800 rounded-xl space-y-4">
+                                <div className="text-xs text-zinc-300 whitespace-pre-wrap leading-relaxed">
+                                  {editingLesson.studentWorksheet}
+                                </div>
+                                {editingLesson.expectedStudentResponses && (
+                                  <div className="mt-4 p-4 bg-emerald-950/10 border border-emerald-500/10 rounded text-xs">
+                                    <strong className="text-emerald-400 block mb-1">Expected Student Responses & Exemplars:</strong>
+                                    <div className="text-zinc-400 whitespace-pre-wrap font-light">{editingLesson.expectedStudentResponses}</div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          )}
+
                           {/* Instructor Guidance & Misconceptions Tab (Restricted) */}
                           <div className="border-t border-emerald-950 border-dashed pt-8 space-y-6 bg-emerald-950/5 p-6 rounded-2xl">
                             <div className="text-xs uppercase font-mono tracking-widest text-emerald-400 font-semibold flex items-center gap-1.5">
@@ -2471,6 +2671,66 @@ export default function CurriculumPage() {
                                 <ul className="list-disc pl-5 space-y-1 text-xs text-zinc-400">
                                   {editingLesson.extensionActivities.map((ext, idx) => (
                                     <li key={idx}>{ext}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {editingLesson.instructorScript && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white flex items-center gap-1.5 text-amber-400">
+                                  <Sparkles className="w-3.5 h-3.5" /> Complete Instructor Script
+                                </h4>
+                                <div className="text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap font-serif italic bg-black/30 p-4 rounded-xl border border-white/5 select-text">
+                                  {editingLesson.instructorScript}
+                                </div>
+                              </div>
+                            )}
+
+                            {editingLesson.facilitationGuidance && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white">Facilitation Guidance & Pacing</h4>
+                                <div className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap font-light">
+                                  {editingLesson.facilitationGuidance}
+                                </div>
+                              </div>
+                            )}
+
+                            {editingLesson.classroomManagement && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white">Classroom Management Strategy</h4>
+                                <div className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap font-light">
+                                  {editingLesson.classroomManagement}
+                                </div>
+                              </div>
+                            )}
+
+                            {editingLesson.localAdaptation && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white">Local Adaptability & Contextual Customization</h4>
+                                <div className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap font-light">
+                                  {editingLesson.localAdaptation}
+                                </div>
+                              </div>
+                            )}
+
+                            {editingLesson.interdisciplinaryConnections && editingLesson.interdisciplinaryConnections.length > 0 && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white">Interdisciplinary Connections</h4>
+                                <ul className="list-disc pl-5 space-y-1 text-xs text-zinc-400">
+                                  {editingLesson.interdisciplinaryConnections.map((conn, idx) => (
+                                    <li key={idx}>{conn}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {editingLesson.enrichmentActivities && editingLesson.enrichmentActivities.length > 0 && (
+                              <div className="space-y-2 border-t border-zinc-900/50 pt-4">
+                                <h4 className="text-xs font-bold text-white">Enrichment & Advanced Pathways</h4>
+                                <ul className="list-disc pl-5 space-y-1 text-xs text-zinc-400">
+                                  {editingLesson.enrichmentActivities.map((act, idx) => (
+                                    <li key={idx}>{act}</li>
                                   ))}
                                 </ul>
                               </div>
@@ -3021,6 +3281,55 @@ export default function CurriculumPage() {
                   </ul>
                 </div>
               )}
+
+              {editingLesson.portfolioArtifactName && (
+                <div className="border-t border-gray-250 pt-2 mt-2">
+                  <h3 className="font-bold text-xs uppercase mb-1">Portfolio Artifact: {editingLesson.portfolioArtifactName}</h3>
+                  <p className="text-xs whitespace-pre-wrap">{editingLesson.portfolioArtifactDescription}</p>
+                </div>
+              )}
+
+              {editingLesson.instructorScript && (
+                <div className="border-t border-gray-250 pt-2 mt-2">
+                  <h3 className="font-bold text-xs uppercase mb-1">Facilitator Script Notes</h3>
+                  <p className="text-xs whitespace-pre-wrap italic font-serif bg-gray-50 p-2 border rounded">{editingLesson.instructorScript}</p>
+                </div>
+              )}
+
+              {editingLesson.facilitationGuidance && (
+                <div>
+                  <h3 className="font-bold text-xs uppercase mb-1">Facilitation Guidance & Pacing</h3>
+                  <p className="text-xs whitespace-pre-wrap">{editingLesson.facilitationGuidance}</p>
+                </div>
+              )}
+
+              {editingLesson.classroomManagement && (
+                <div>
+                  <h3 className="font-bold text-xs uppercase mb-1">Classroom Management Strategy</h3>
+                  <p className="text-xs whitespace-pre-wrap">{editingLesson.classroomManagement}</p>
+                </div>
+              )}
+
+              {editingLesson.studentWorksheet && (
+                <div className="border-t border-gray-250 pt-2 mt-2">
+                  <h3 className="font-bold text-xs uppercase mb-1">Printable Student Worksheet</h3>
+                  <p className="text-xs whitespace-pre-wrap bg-gray-50 p-2 border rounded font-mono">{editingLesson.studentWorksheet}</p>
+                </div>
+              )}
+
+              {editingLesson.expectedStudentResponses && (
+                <div>
+                  <h3 className="font-bold text-xs uppercase mb-1">Expected Student Responses & Exemplars</h3>
+                  <p className="text-xs whitespace-pre-wrap">{editingLesson.expectedStudentResponses}</p>
+                </div>
+              )}
+
+              {editingLesson.localAdaptation && (
+                <div>
+                  <h3 className="font-bold text-xs uppercase mb-1">Local Adaptation Guidelines</h3>
+                  <p className="text-xs whitespace-pre-wrap">{editingLesson.localAdaptation}</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -3430,6 +3739,43 @@ export default function CurriculumPage() {
                   );
                 })()}
 
+                {/* Portfolio Artifact Slide */}
+                {currentSlide?.type === 'portfolio' && (
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-amber-500/10 border-amber-500/30 text-amber-400 font-mono text-[10px] uppercase">
+                          Cumulative Portfolio Artifact
+                        </Badge>
+                        {currentSlide.format && (
+                          <Badge className="bg-blue-500/10 border-blue-500/30 text-blue-400 font-mono text-[10px] uppercase">
+                            Format: {currentSlide.format}
+                          </Badge>
+                        )}
+                      </div>
+                      <h2 className="text-3xl md:text-4xl font-extrabold text-white">{currentSlide.artifactName}</h2>
+                    </div>
+                    <GlassCard className="p-6 md:p-8 border-emerald-500/10 bg-emerald-950/5 space-y-6">
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono mb-2">Portfolio Deliverable Guidelines</h4>
+                        <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-wrap">
+                          {currentSlide.artifactDescription}
+                        </p>
+                      </div>
+                      
+                      <div className="border-t border-zinc-900 pt-4 space-y-3">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 font-mono">Civic Action Pathway Progression</h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] text-zinc-400 text-center font-mono">
+                          <div className="p-2 rounded bg-black/40 border border-zinc-900">1. Observe & Understand</div>
+                          <div className="p-2 rounded bg-black/40 border border-zinc-900">2. Gather Evidence</div>
+                          <div className="p-2 rounded bg-black/40 border border-zinc-900">3. Analyze Stakeholders</div>
+                          <div className="p-2 rounded bg-black/40 border border-zinc-900">4. Formulate Policy</div>
+                        </div>
+                      </div>
+                    </GlassCard>
+                  </div>
+                )}
+
                 {/* Outro / Congratulations Slide */}
                 {currentSlide?.type === 'outro' && (
                   <div className="space-y-8 text-center py-6">
@@ -3505,21 +3851,38 @@ export default function CurriculumPage() {
                 ))}
               </div>
 
-              {currentSlideIndex < slides.length - 1 ? (
-                <Button
-                  onClick={() => setCurrentSlideIndex(prev => prev + 1)}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
-                >
-                  Next <ArrowRight className="w-4 h-4" />
-                </Button>
-              ) : (
-                <Button
-                  onClick={() => setIsSlideshowActive(false)}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
-                >
-                  Finish <Check className="w-4 h-4" />
-                </Button>
-              )}
+              <div className="flex items-center gap-2">
+                {editingLesson.instructorScript && (
+                  <Button 
+                    onClick={() => setShowPresenterNotes(prev => !prev)}
+                    variant="outline"
+                    size="sm"
+                    className={`text-xs border-zinc-850 rounded-lg flex items-center gap-1.5 transition-colors ${
+                      showPresenterNotes 
+                        ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' 
+                        : 'text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10'
+                    }`}
+                  >
+                    <Lock className="w-3.5 h-3.5" /> {showPresenterNotes ? 'Hide Script' : 'Show Script'}
+                  </Button>
+                )}
+
+                {currentSlideIndex < slides.length - 1 ? (
+                  <Button
+                    onClick={() => setCurrentSlideIndex(prev => prev + 1)}
+                    className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
+                  >
+                    Next <ArrowRight className="w-4 h-4" />
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={() => setIsSlideshowActive(false)}
+                    className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
+                  >
+                    Finish <Check className="w-4 h-4" />
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
         );

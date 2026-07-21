@@ -299,7 +299,19 @@ export function useCurriculumData() {
       accessibilityConsiderations: '',
       extensionActivities: [],
       materialsRequired: [],
-      supportingResources: []
+      supportingResources: [],
+      instructionalFormat: '',
+      instructorScript: '',
+      facilitationGuidance: '',
+      timingBreakdown: [],
+      classroomManagement: '',
+      studentWorksheet: '',
+      expectedStudentResponses: '',
+      enrichmentActivities: [],
+      interdisciplinaryConnections: [],
+      localAdaptation: '',
+      portfolioArtifactName: '',
+      portfolioArtifactDescription: ''
     };
   };
 
@@ -762,6 +774,36 @@ export function useCurriculumData() {
       });
     } else {
       md += `*No supporting resources specified.*\n`;
+    }
+    md += `\n`;
+
+    md += `## Flagship Program Extensions\n\n`;
+    md += `### Instructional Format\n${lesson.instructionalFormat || 'Not specified.'}\n\n`;
+    md += `### Instructor Script\n${lesson.instructorScript || 'Not specified.'}\n\n`;
+    md += `### Facilitation Guidance\n${lesson.facilitationGuidance || 'Not specified.'}\n\n`;
+    md += `### Classroom Management\n${lesson.classroomManagement || 'Not specified.'}\n\n`;
+    md += `### Student Worksheet\n${lesson.studentWorksheet || 'Not specified.'}\n\n`;
+    md += `### Expected Student Responses\n${lesson.expectedStudentResponses || 'Not specified.'}\n\n`;
+    md += `### Local Adaptation Guidance\n${lesson.localAdaptation || 'Not specified.'}\n\n`;
+    md += `### Portfolio Artifact: ${lesson.portfolioArtifactName || 'Not specified.'}\n${lesson.portfolioArtifactDescription || 'Not specified.'}\n\n`;
+
+    md += `### Enrichment Activities\n`;
+    if (lesson.enrichmentActivities && lesson.enrichmentActivities.length > 0) {
+      lesson.enrichmentActivities.forEach(act => {
+        md += `- ${act}\n`;
+      });
+    } else {
+      md += `*None specified.*\n`;
+    }
+    md += `\n`;
+
+    md += `### Interdisciplinary Connections\n`;
+    if (lesson.interdisciplinaryConnections && lesson.interdisciplinaryConnections.length > 0) {
+      lesson.interdisciplinaryConnections.forEach(conn => {
+        md += `- ${conn}\n`;
+      });
+    } else {
+      md += `*None specified.*\n`;
     }
 
     return md;

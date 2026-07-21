@@ -103,6 +103,20 @@ export interface Lesson {
   extensionActivities: string[];
   materialsRequired: string[];
   supportingResources: string[];
+  
+  // Flagship Educational Program Expansion Fields
+  instructionalFormat?: string;
+  instructorScript?: string;
+  facilitationGuidance?: string;
+  timingBreakdown?: { phase: string; duration: string; description: string }[];
+  classroomManagement?: string;
+  studentWorksheet?: string;
+  expectedStudentResponses?: string;
+  enrichmentActivities?: string[];
+  interdisciplinaryConnections?: string[];
+  localAdaptation?: string;
+  portfolioArtifactName?: string;
+  portfolioArtifactDescription?: string;
 }
 
 export interface Unit {
