@@ -3331,89 +3331,104 @@ export default function CurriculumPage() {
                 )}
 
                 {/* Quiz Slide */}
-                {currentSlide?.type === 'quiz' && (
-                  <div className="space-y-8">
-                    <div className="border-b border-zinc-900 pb-4 flex justify-between items-end">
-                      <div>
-                        <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Lesson Assessment</h2>
-                        <h1 className="text-3xl font-extrabold text-white">Classroom Comprehension</h1>
-                      </div>
-                      {quizSubmitted && (() => {
-                        let score = 0;
-                        currentSlide.questions.forEach((q: any, idx: number) => {
-                          if (selectedAnswers[idx] === q.correctAnswer) score++;
-                        });
-                        return (
-                          <span className="font-mono text-sm bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded text-emerald-400">
-                            Score: {score}/{currentSlide.questions.length}
-                          </span>
-                        );
-                      })()}
-                    </div>
+                {currentSlide?.type === 'quiz' && (() => {
+                  const hasMultipleChoice = currentSlide.questions.some((q: any) => q.answers && q.answers.length > 0);
+                  let score = 0;
+                  if (quizSubmitted && hasMultipleChoice) {
+                    currentSlide.questions.forEach((q: any, idx: number) => {
+                      if (q.answers && q.answers.length > 0 && selectedAnswers[idx] === q.correctAnswer) score++;
+                    });
+                  }
 
-                    <div className="space-y-8">
-                      {currentSlide.questions.map((q: AssessmentQuestion, qIdx: number) => (
-                        <div key={qIdx} className="p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl space-y-4">
-                          <h3 className="font-bold text-white text-base md:text-lg">{qIdx + 1}. {q.question}</h3>
-                          
-                          <div className="grid grid-cols-1 gap-2.5">
-                            {q.answers.map((answer: string, aIdx: number) => {
-                              const isSelected = selectedAnswers[qIdx] === answer;
-                              const isCorrect = answer === q.correctAnswer;
-                              
-                              let optionStyle = "bg-zinc-900 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/80 text-zinc-300";
-                              if (isSelected && !quizSubmitted) {
-                                optionStyle = "bg-emerald-500/10 border-emerald-500/50 text-emerald-400";
-                              } else if (quizSubmitted) {
-                                if (isCorrect) {
-                                  optionStyle = "bg-emerald-950/20 border-emerald-505 border-emerald-500 text-emerald-400";
-                                } else if (isSelected) {
-                                  optionStyle = "bg-red-950/20 border-red-500 text-red-400";
-                                }
-                              }
-
-                              return (
-                                <button
-                                  key={aIdx}
-                                  disabled={quizSubmitted}
-                                  onClick={() => {
-                                    setSelectedAnswers(prev => ({
-                                      ...prev,
-                                      [qIdx]: answer
-                                    }));
-                                  }}
-                                  className={`p-4 border text-left rounded-xl text-sm transition-all flex items-center justify-between ${optionStyle}`}
-                                >
-                                  <span>{answer}</span>
-                                  {isSelected && !quizSubmitted && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
-                                  {quizSubmitted && isCorrect && <span className="text-emerald-400 font-bold font-mono text-xs">Correct</span>}
-                                  {quizSubmitted && isSelected && !isCorrect && <span className="text-red-400 font-bold font-mono text-xs">Incorrect</span>}
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          {quizSubmitted && (
-                            <div className="p-4 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-zinc-400 leading-relaxed">
-                              <strong className="text-zinc-300 uppercase font-mono tracking-wider block mb-1">Pedagogical Rubric Justification</strong>
-                              {q.rubric}
-                            </div>
-                          )}
+                  return (
+                    <div className="space-y-8 animate-fade-in">
+                      <div className="border-b border-zinc-900 pb-4 flex justify-between items-end">
+                        <div>
+                          <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Lesson Assessment</h2>
+                          <h1 className="text-3xl font-extrabold text-white">
+                            {hasMultipleChoice ? "Classroom Comprehension" : "Performance Task & Portfolio Assessment"}
+                          </h1>
                         </div>
-                      ))}
-                    </div>
+                        {quizSubmitted && hasMultipleChoice && (
+                          <span className="font-mono text-sm bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded text-emerald-400">
+                            Score: {score}/{currentSlide.questions.filter((q: any) => q.answers && q.answers.length > 0).length}
+                          </span>
+                        )}
+                      </div>
 
-                    {!quizSubmitted && (
-                      <Button
-                        onClick={() => setQuizSubmitted(true)}
-                        disabled={Object.keys(selectedAnswers).length < currentSlide.questions.length}
-                        className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.15)] disabled:opacity-50"
-                      >
-                        Submit Answers
-                      </Button>
-                    )}
-                  </div>
-                )}
+                      <div className="space-y-8">
+                        {currentSlide.questions.map((q: AssessmentQuestion, qIdx: number) => (
+                          <div key={qIdx} className="p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl space-y-4">
+                            <h3 className="font-bold text-white text-base md:text-lg">{qIdx + 1}. {q.question}</h3>
+                            
+                            {q.answers && q.answers.length > 0 ? (
+                              <div className="grid grid-cols-1 gap-2.5">
+                                {q.answers.map((answer: string, aIdx: number) => {
+                                  const isSelected = selectedAnswers[qIdx] === answer;
+                                  const isCorrect = answer === q.correctAnswer;
+                                  
+                                  let optionStyle = "bg-zinc-900 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/80 text-zinc-300";
+                                  if (isSelected && !quizSubmitted) {
+                                    optionStyle = "bg-emerald-500/10 border-emerald-500/50 text-emerald-400";
+                                  } else if (quizSubmitted) {
+                                    if (isCorrect) {
+                                      optionStyle = "bg-emerald-950/20 border-emerald-500 text-emerald-400";
+                                    } else if (isSelected) {
+                                      optionStyle = "bg-red-950/20 border-red-500 text-red-400";
+                                    }
+                                  }
+
+                                  return (
+                                    <button
+                                      key={aIdx}
+                                      disabled={quizSubmitted}
+                                      onClick={() => {
+                                        setSelectedAnswers(prev => ({
+                                          ...prev,
+                                          [qIdx]: answer
+                                        }));
+                                      }}
+                                      className={`p-4 border text-left rounded-xl text-sm transition-all flex items-center justify-between ${optionStyle}`}
+                                    >
+                                      <span>{answer}</span>
+                                      {isSelected && !quizSubmitted && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
+                                      {quizSubmitted && isCorrect && <span className="text-emerald-400 font-bold font-mono text-xs">Correct</span>}
+                                      {quizSubmitted && isSelected && !isCorrect && <span className="text-red-400 font-bold font-mono text-xs">Incorrect</span>}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="p-4 bg-zinc-950/60 border border-zinc-900 rounded-xl text-sm text-zinc-300 space-y-1">
+                                <span className="text-[10px] uppercase font-mono tracking-widest text-emerald-400 font-bold block">Portfolio Deliverable</span>
+                                <p className="text-xs text-zinc-400 font-light leading-relaxed">Students formulate this artifact independently or in teams to submit for program certification.</p>
+                              </div>
+                            )}
+
+                            {((quizSubmitted && q.answers && q.answers.length > 0) || (!q.answers || q.answers.length === 0)) && q.rubric && (
+                              <div className="p-4 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-zinc-400 leading-relaxed">
+                                <strong className="text-zinc-300 uppercase font-mono tracking-wider block mb-1">
+                                  {!q.answers || q.answers.length === 0 ? "Evaluation Rubric & Standards" : "Pedagogical Rubric Justification"}
+                                </strong>
+                                {q.rubric}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+
+                      {hasMultipleChoice && !quizSubmitted && (
+                        <Button
+                          onClick={() => setQuizSubmitted(true)}
+                          disabled={Object.keys(selectedAnswers).length < currentSlide.questions.filter((q: any) => q.answers && q.answers.length > 0).length}
+                          className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.15)] disabled:opacity-50"
+                        >
+                          Submit Answers
+                        </Button>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Outro / Congratulations Slide */}
                 {currentSlide?.type === 'outro' && (
