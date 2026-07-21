@@ -52,7 +52,12 @@ import {
   Lock,
   ArrowRight,
   Grid,
-  TrendingUp
+  TrendingUp,
+  Play,
+  Tv,
+  X,
+  ArrowLeft,
+  Award
 } from "lucide-react";
 
 export default function CurriculumPage() {
@@ -84,6 +89,12 @@ export default function CurriculumPage() {
   const [selectedUnitId, setSelectedUnitId] = useState<string>('');
   const [selectedLessonId, setSelectedLessonId] = useState<string>('');
   const [lessonViewMode, setLessonViewMode] = useState<'author' | 'teaching'>('author');
+
+  // Slideshow Player State
+  const [isSlideshowActive, setIsSlideshowActive] = useState(false);
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
 
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -308,6 +319,102 @@ export default function CurriculumPage() {
 
     return matchesSearch && matchesTrack && matchesStatus && matchesTag && matchesDifficulty && matchesFormat && matchesAgeGroup;
   });
+
+  // Slideshow keyboard navigation and state helpers
+  useEffect(() => {
+    if (!isSlideshowActive || !editingLesson) return;
+    const slides = getSlides(editingLesson);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        if (currentSlideIndex < slides.length - 1) {
+          setCurrentSlideIndex(prev => prev + 1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentSlideIndex > 0) {
+          setCurrentSlideIndex(prev => prev - 1);
+        }
+      } else if (e.key === 'Escape') {
+        setIsSlideshowActive(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSlideshowActive, currentSlideIndex, editingLesson]);
+
+  const getSlides = (lesson: Lesson) => {
+    if (!lesson) return [];
+    const slides: any[] = [];
+    
+    // Slide 1: Intro
+    slides.push({
+      type: 'intro',
+      title: lesson.title,
+      level: lesson.educationalLevel,
+      duration: lesson.estimatedDuration,
+      difficulty: lesson.difficulty,
+      questions: lesson.essentialQuestions || [],
+      targets: lesson.learningObjectives || {}
+    });
+
+    // Slide 2: Vocab
+    if (lesson.vocabulary && lesson.vocabulary.length > 0) {
+      slides.push({
+        type: 'vocabulary',
+        items: lesson.vocabulary
+      });
+    }
+
+    // Slide 3: Content
+    slides.push({
+      type: 'content',
+      content: lesson.instructionalExplanation
+    });
+
+    // Slide 4: Activities
+    if (lesson.interactiveActivities && lesson.interactiveActivities.length > 0) {
+      lesson.interactiveActivities.forEach((act, i) => {
+        slides.push({
+          type: 'activity',
+          activity: act,
+          index: i + 1
+        });
+      });
+    }
+
+    // Slide 5: Cases
+    if (lesson.caseStudies && lesson.caseStudies.length > 0) {
+      lesson.caseStudies.forEach((cs, i) => {
+        slides.push({
+          type: 'case_study',
+          case: cs,
+          index: i + 1
+        });
+      });
+    }
+
+    // Slide 6: Quiz
+    if (lesson.assessmentQuestions && lesson.assessmentQuestions.length > 0) {
+      slides.push({
+        type: 'quiz',
+        questions: lesson.assessmentQuestions
+      });
+    }
+
+    // Slide 7: Outro
+    slides.push({
+      type: 'outro',
+      reflections: lesson.reflectionQuestions || [],
+      extensions: lesson.extensionActivities || []
+    });
+
+    return slides;
+  };
+
+  // Helper to extract URLs from text for launching external tools
+  const extractUrl = (text: string): string | null => {
+    const match = text.match(/https?:\/\/[^\s]+/g);
+    return match ? match[0].replace(/[.,);]+$/, '') : null;
+  };
 
   // Helper to save current editing lesson
   const saveLessonEdits = () => {
@@ -2080,9 +2187,22 @@ export default function CurriculumPage() {
                               <span className="text-xs text-zinc-500 font-mono">| Duration: {editingLesson.estimatedDuration}</span>
                             </div>
 
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-                              {editingLesson.title}
-                            </h2>
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                              <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                                {editingLesson.title}
+                              </h2>
+                              <Button 
+                                onClick={() => {
+                                  setIsSlideshowActive(true);
+                                  setCurrentSlideIndex(0);
+                                  setSelectedAnswers({});
+                                  setQuizSubmitted(false);
+                                }}
+                                className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-2 px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.15)] transition-all hover:scale-[1.03]"
+                              >
+                                <Play className="w-4 h-4 fill-black" /> Start Classroom Simulation
+                              </Button>
+                            </div>
 
                             {editingLesson.requiredPriorKnowledge && (
                               <p className="text-xs text-zinc-400 font-light">
@@ -2994,6 +3114,407 @@ export default function CurriculumPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* INTERACTIVE CLASSROOM SIMULATION & SLIDESHOW OVERLAY */}
+      {isSlideshowActive && editingLesson && (() => {
+        const slides = getSlides(editingLesson);
+        const currentSlide = slides[currentSlideIndex];
+        const progressPercent = Math.round(((currentSlideIndex + 1) / slides.length) * 100);
+
+        return (
+          <div className="fixed inset-0 bg-zinc-950 z-50 flex flex-col font-sans text-white select-none overflow-hidden print-hide">
+            {/* Top Navigation / Progress */}
+            <div className="border-b border-zinc-900 bg-black/60 backdrop-blur-md px-6 py-4 flex items-center justify-between z-10 shrink-0">
+              <div className="flex items-center gap-4">
+                <button 
+                  onClick={() => setIsSlideshowActive(false)}
+                  className="p-2 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-white transition-colors animate-pulse"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <div>
+                  <h4 className="text-sm font-bold text-white max-w-[200px] sm:max-w-md truncate">{editingLesson.title}</h4>
+                  <p className="text-[10px] text-zinc-500 font-mono">Slide {currentSlideIndex + 1} of {slides.length} ({progressPercent}%)</p>
+                </div>
+              </div>
+              
+              {/* Progress Bar */}
+              <div className="hidden md:block flex-1 max-w-md mx-8 bg-zinc-900 h-2 rounded-full overflow-hidden border border-zinc-800">
+                <div 
+                  className="bg-emerald-500 h-full rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(16,185,129,0.3)]" 
+                  style={{ width: `${progressPercent}%` }} 
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Badge className="bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-mono text-[10px] uppercase">
+                  Simulation Active
+                </Badge>
+              </div>
+            </div>
+
+            {/* Main Presentation Body */}
+            <div className="flex-1 overflow-y-auto px-6 py-12 md:py-20 flex justify-center items-start select-text selection:bg-emerald-500/20 scrollbar-hide">
+              <div className="w-full max-w-3xl space-y-8">
+                
+                {/* Intro Slide */}
+                {currentSlide?.type === 'intro' && (
+                  <div className="space-y-8">
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center gap-2 animate-pulse">
+                        <Badge className="bg-emerald-500/10 border-emerald-500/30 text-emerald-400 uppercase tracking-widest text-[10px] font-mono rounded">
+                          {currentSlide.level}
+                        </Badge>
+                        <Badge className="bg-blue-500/10 border-blue-500/30 text-blue-400 uppercase tracking-widest text-[10px] font-mono rounded">
+                          {currentSlide.difficulty || 'Beginner'}
+                        </Badge>
+                        <span className="text-xs text-zinc-500 font-mono">Duration: {currentSlide.duration}</span>
+                      </div>
+                      <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight pt-2">
+                        {currentSlide.title}
+                      </h1>
+                    </div>
+
+                    {currentSlide.questions && currentSlide.questions.length > 0 && (
+                      <GlassCard className="p-6 border-emerald-500/10 bg-emerald-950/5">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 font-mono">Essential Questions</h3>
+                        <ul className="list-disc pl-5 text-sm md:text-base text-zinc-300 space-y-2">
+                          {currentSlide.questions.map((q: string, i: number) => (
+                            <li key={i} className="leading-relaxed">{q}</li>
+                          ))}
+                        </ul>
+                      </GlassCard>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                      {currentSlide.targets?.knowledge && currentSlide.targets.knowledge.length > 0 && (
+                        <div className="space-y-2">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 font-mono">Learning Target: Knowledge</h3>
+                          <ul className="list-disc pl-5 text-xs text-zinc-300 space-y-1.5 leading-relaxed">
+                            {currentSlide.targets.knowledge.map((k: string, i: number) => <li key={i}>{k}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                      {currentSlide.targets?.skills && currentSlide.targets.skills.length > 0 && (
+                        <div className="space-y-2">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 font-mono">Learning Target: Skills</h3>
+                          <ul className="list-disc pl-5 text-xs text-zinc-300 space-y-1.5 leading-relaxed">
+                            {currentSlide.targets.skills.map((s: string, i: number) => <li key={i}>{s}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Vocabulary Slide */}
+                {currentSlide?.type === 'vocabulary' && (
+                  <div className="space-y-8">
+                    <div className="text-center md:text-left space-y-2 border-b border-zinc-900 pb-4">
+                      <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Vocabulary Checkpoint</h2>
+                      <h1 className="text-3xl font-extrabold text-white">Interactive Term Glossary</h1>
+                      <p className="text-zinc-400 text-sm">Click any vocabulary term below to unlock its complete educational definition.</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4">
+                      {currentSlide.items.map((vocab: VocabularyItem, i: number) => {
+                        const isFlipped = selectedAnswers[`vocab-${i}`] === 'flipped';
+                        return (
+                          <button 
+                            key={i}
+                            onClick={() => {
+                              setSelectedAnswers(prev => ({
+                                ...prev,
+                                [`vocab-${i}`]: isFlipped ? '' : 'flipped'
+                              }));
+                            }}
+                            className={`p-6 border text-left rounded-xl transition-all duration-300 hover:scale-[1.01] flex flex-col justify-center gap-2 ${
+                              isFlipped 
+                                ? 'bg-emerald-950/20 border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.05)]' 
+                                : 'bg-zinc-900/60 border-zinc-800 hover:bg-zinc-900 hover:border-zinc-700'
+                            }`}
+                          >
+                            <div className="flex justify-between items-center w-full">
+                              <span className="text-lg font-bold text-white">{vocab.word}</span>
+                              <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                                {isFlipped ? 'Hide definition' : 'Reveal definition'}
+                              </span>
+                            </div>
+                            {isFlipped && (
+                              <p className="text-sm text-zinc-300 leading-relaxed border-t border-zinc-900 pt-2 mt-1">
+                                {vocab.definition}
+                              </p>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Content / Lecture Slide */}
+                {currentSlide?.type === 'content' && (
+                  <div className="space-y-8">
+                    <div className="border-b border-zinc-900 pb-4">
+                      <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Instructional Content</h2>
+                      <h1 className="text-3xl font-extrabold text-white">Core Learning Delivery</h1>
+                    </div>
+
+                    <div className="text-base md:text-lg text-zinc-300 leading-relaxed space-y-6 whitespace-pre-wrap selection:bg-emerald-500/30">
+                      {currentSlide.content}
+                    </div>
+                  </div>
+                )}
+
+                {/* Activity Slide */}
+                {currentSlide?.type === 'activity' && (() => {
+                  const url = extractUrl(currentSlide.activity.instructions);
+                  return (
+                    <div className="space-y-8">
+                      <div className="border-b border-zinc-900 pb-4 flex justify-between items-end">
+                        <div>
+                          <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Classroom Simulation {currentSlide.index}</h2>
+                          <h1 className="text-3xl font-extrabold text-white">{currentSlide.activity.title}</h1>
+                        </div>
+                        <span className="font-mono text-sm bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
+                          {currentSlide.activity.duration}
+                        </span>
+                      </div>
+
+                      <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-xl space-y-6">
+                        <div className="space-y-2">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 font-mono">Interactive Instructions</h3>
+                          <p className="text-sm md:text-base text-zinc-300 leading-relaxed whitespace-pre-wrap">
+                            {currentSlide.activity.instructions}
+                          </p>
+                        </div>
+
+                        {url && (
+                          <div className="pt-4 border-t border-zinc-800/80 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                            <span className="text-xs text-zinc-500">Requires visiting the external simulator database.</span>
+                            <a 
+                              href={url} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-black font-bold px-6 py-2.5 rounded-lg text-center flex items-center justify-center gap-2 transition-transform hover:scale-[1.02]"
+                            >
+                              Launch Simulator Platform
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Case Study Slide */}
+                {currentSlide?.type === 'case_study' && (
+                  <div className="space-y-8">
+                    <div className="border-b border-zinc-900 pb-4">
+                      <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Real-World Case Study {currentSlide.index}</h2>
+                      <h1 className="text-3xl font-extrabold text-white">{currentSlide.case.title}</h1>
+                    </div>
+
+                    <div className="space-y-6">
+                      <p className="text-base md:text-lg text-zinc-300 leading-relaxed whitespace-pre-wrap">
+                        {currentSlide.case.description}
+                      </p>
+
+                      {currentSlide.case.discussionPrompt && (
+                        <div className="p-6 bg-blue-950/20 border border-blue-500/20 text-sm md:text-base text-blue-400 italic rounded-xl space-y-2">
+                          <strong className="text-xs font-bold uppercase font-mono tracking-wider text-blue-400 not-italic block">Deliberation Prompt</strong>
+                          &ldquo;{currentSlide.case.discussionPrompt}&rdquo;
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quiz Slide */}
+                {currentSlide?.type === 'quiz' && (
+                  <div className="space-y-8">
+                    <div className="border-b border-zinc-900 pb-4 flex justify-between items-end">
+                      <div>
+                        <h2 className="text-2xl font-black uppercase tracking-widest text-emerald-400 font-mono text-xs">Lesson Assessment</h2>
+                        <h1 className="text-3xl font-extrabold text-white">Classroom Comprehension</h1>
+                      </div>
+                      {quizSubmitted && (() => {
+                        let score = 0;
+                        currentSlide.questions.forEach((q: any, idx: number) => {
+                          if (selectedAnswers[idx] === q.correctAnswer) score++;
+                        });
+                        return (
+                          <span className="font-mono text-sm bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded text-emerald-400">
+                            Score: {score}/{currentSlide.questions.length}
+                          </span>
+                        );
+                      })()}
+                    </div>
+
+                    <div className="space-y-8">
+                      {currentSlide.questions.map((q: AssessmentQuestion, qIdx: number) => (
+                        <div key={qIdx} className="p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl space-y-4">
+                          <h3 className="font-bold text-white text-base md:text-lg">{qIdx + 1}. {q.question}</h3>
+                          
+                          <div className="grid grid-cols-1 gap-2.5">
+                            {q.answers.map((answer: string, aIdx: number) => {
+                              const isSelected = selectedAnswers[qIdx] === answer;
+                              const isCorrect = answer === q.correctAnswer;
+                              
+                              let optionStyle = "bg-zinc-900 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/80 text-zinc-300";
+                              if (isSelected && !quizSubmitted) {
+                                optionStyle = "bg-emerald-500/10 border-emerald-500/50 text-emerald-400";
+                              } else if (quizSubmitted) {
+                                if (isCorrect) {
+                                  optionStyle = "bg-emerald-950/20 border-emerald-505 border-emerald-500 text-emerald-400";
+                                } else if (isSelected) {
+                                  optionStyle = "bg-red-950/20 border-red-500 text-red-400";
+                                }
+                              }
+
+                              return (
+                                <button
+                                  key={aIdx}
+                                  disabled={quizSubmitted}
+                                  onClick={() => {
+                                    setSelectedAnswers(prev => ({
+                                      ...prev,
+                                      [qIdx]: answer
+                                    }));
+                                  }}
+                                  className={`p-4 border text-left rounded-xl text-sm transition-all flex items-center justify-between ${optionStyle}`}
+                                >
+                                  <span>{answer}</span>
+                                  {isSelected && !quizSubmitted && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
+                                  {quizSubmitted && isCorrect && <span className="text-emerald-400 font-bold font-mono text-xs">Correct</span>}
+                                  {quizSubmitted && isSelected && !isCorrect && <span className="text-red-400 font-bold font-mono text-xs">Incorrect</span>}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {quizSubmitted && (
+                            <div className="p-4 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-zinc-400 leading-relaxed">
+                              <strong className="text-zinc-300 uppercase font-mono tracking-wider block mb-1">Pedagogical Rubric Justification</strong>
+                              {q.rubric}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    {!quizSubmitted && (
+                      <Button
+                        onClick={() => setQuizSubmitted(true)}
+                        disabled={Object.keys(selectedAnswers).length < currentSlide.questions.length}
+                        className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.15)] disabled:opacity-50"
+                      >
+                        Submit Answers
+                      </Button>
+                    )}
+                  </div>
+                )}
+
+                {/* Outro / Congratulations Slide */}
+                {currentSlide?.type === 'outro' && (
+                  <div className="space-y-8 text-center py-6">
+                    <div className="flex justify-center">
+                      <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                        <Award className="w-16 h-16 animate-bounce" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h1 className="text-3xl md:text-4xl font-extrabold text-white">Lesson Completed!</h1>
+                      <p className="text-zinc-400 text-sm max-w-md mx-auto">You have completed the interactive simulation and assessment for this module.</p>
+                    </div>
+
+                    {currentSlide.reflections && currentSlide.reflections.length > 0 && (
+                      <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl text-left max-w-xl mx-auto space-y-4">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">Take-Home Reflection Questions</h3>
+                        <ul className="list-decimal pl-5 text-sm text-zinc-300 space-y-3">
+                          {currentSlide.reflections.map((r: string, i: number) => (
+                            <li key={i} className="leading-relaxed">{r}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {currentSlide.extensions && currentSlide.extensions.length > 0 && (
+                      <div className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl text-left max-w-xl mx-auto space-y-4">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-blue-400 font-mono">Extension Homework Challenges</h3>
+                        <ul className="list-disc pl-5 text-xs text-zinc-300 space-y-2">
+                          {currentSlide.extensions.map((e: string, i: number) => (
+                            <li key={i} className="leading-relaxed">{e}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <div className="pt-4">
+                      <Button 
+                        onClick={() => setIsSlideshowActive(false)}
+                        className="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-8 py-3 rounded-xl border border-zinc-700 transition-all hover:scale-105"
+                      >
+                        Exit Slideshow View
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            </div>
+
+            {/* Bottom Navigation Controls */}
+            <div className="border-t border-zinc-900 bg-black/60 backdrop-blur-md px-6 py-4 flex items-center justify-between z-10 shrink-0">
+              <Button
+                disabled={currentSlideIndex === 0}
+                onClick={() => setCurrentSlideIndex(prev => prev - 1)}
+                variant="ghost"
+                className="text-zinc-400 hover:text-white disabled:opacity-30 flex items-center gap-1 hover:bg-zinc-800/50 rounded-lg px-4"
+              >
+                <ArrowLeft className="w-4 h-4" /> Back
+              </Button>
+
+              {/* Dots */}
+              <div className="hidden sm:flex items-center gap-1.5">
+                {slides.map((_, i) => (
+                  <div 
+                    key={i}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === currentSlideIndex 
+                        ? 'w-6 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]' 
+                        : 'w-1.5 bg-zinc-800'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {currentSlideIndex < slides.length - 1 ? (
+                <Button
+                  onClick={() => setCurrentSlideIndex(prev => prev + 1)}
+                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
+                >
+                  Next <ArrowRight className="w-4 h-4" />
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => setIsSlideshowActive(false)}
+                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-bold flex items-center gap-1 px-5 rounded-lg"
+                >
+                  Finish <Check className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Keyboard, slides helper function declarations */}
+      {(() => {
+        // We inject the effect once via a dummy render helper (standard safe hook mounting in React)
+        return null;
+      })()}
     </Layout>
   );
 }
