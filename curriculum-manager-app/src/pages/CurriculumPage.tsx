@@ -915,26 +915,7 @@ export default function CurriculumPage() {
                       )}
                     </GlassCard>
 
-                    {/* Pre-populated topics listing */}
-                    <GlassCard className="p-6 border-white/5 bg-black/20">
-                      <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
-                        <Tag className="w-4 h-4 text-emerald-400" /> Syllabus Topics & Tags
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {Array.from(allTags).map(tag => (
-                          <span 
-                            key={tag}
-                            onClick={() => {
-                              setFilterTag(tag);
-                              setActiveTab('search');
-                            }}
-                            className="px-3 py-1 rounded-full bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-400 border border-white/5 text-xs text-muted-foreground transition-all cursor-pointer"
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                    </GlassCard>
+
                   </div>
                 </div>
               </div>
