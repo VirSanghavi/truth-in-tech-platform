@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Framework for Algorithmic Accountability: The Houston Municipal AI Governance Proposal</title>
+    <meta name="description" content="TruthInTech flagship policy publication for youth-led AI governance, evidence-based policymaking, and democratic accountability in the City of Houston.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide icons from CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-title"><span>TruthInTech</span></div>
+                <div class="brand-subtitle">Policy Institute</div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="exec-summary">
+                    <span class="nav-num">I</span>
+                    <span>Executive Summary</span>
+                </a>
+                <a href="#" class="nav-link" data-target="the-problem">
+                    <span class="nav-num">II</span>
+                    <span>The Problem</span>
+                </a>
+                <a href="#" class="nav-link" data-target="policy-analysis">
+                    <span class="nav-num">III</span>
+                    <span>Policy Analysis</span>
+                </a>
+                <a href="#" class="nav-link" data-target="municipal-landscape">
+                    <span class="nav-num">IV</span>
+                    <span>Houston AI Landscape</span>
+                </a>
+                <a href="#" class="nav-link" data-target="draft-ordinance">
+                    <span class="nav-num">V</span>
+                    <span>Draft Ordinance</span>
+                </a>
+                <a href="#" class="nav-link" data-target="section-commentary">
+                    <span class="nav-num">VI</span>
+                    <span>Ordinance Commentary</span>
+                </a>
+                <a href="#" class="nav-link" data-target="fiscal-impact">
+                    <span class="nav-num">VII</span>
+                    <span>Fiscal Impact Statement</span>
+                </a>
+                <a href="#" class="nav-link" data-target="legal-memo">
+                    <span class="nav-num">VIII</span>
+                    <span>Legal Memorandum</span>
+                </a>
+                <a href="#" class="nav-link" data-target="procurement-standards">
+                    <span class="nav-num">IX</span>
+                    <span>Procurement Standards</span>
+                </a>
+                <a href="#" class="nav-link" data-target="governance-framework">
+                    <span class="nav-num">X</span>
+                    <span>TRANSPARENT Standard</span>
+                </a>
+                <a href="#" class="nav-link" data-target="stakeholder-engagement">
+                    <span class="nav-num">XI</span>
+                    <span>Stakeholder Engagement</span>
+                </a>
+                <a href="#" class="nav-link" data-target="implementation-roadmap">
+                    <span class="nav-num">XII</span>
+                    <span>Implementation Roadmap</span>
+                </a>
+                <a href="#" class="nav-link" data-target="performance-metrics">
+                    <span class="nav-num">XIII</span>
+                    <span>Performance Metrics</span>
+                </a>
+                <a href="#" class="nav-link" data-target="appendices">
+                    <span class="nav-num">XIV</span>
+                    <span>Appendices</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="footer-btn" id="print-proposal-btn">
+                    <i data-lucide="download"></i>
+                    <span>Export Proposal PDF</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="main-content">
+            
+            <!-- Mobile Top Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle-btn" id="menu-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="brand-title" style="font-size: 1.15rem;"><span>TruthInTech</span></div>
+                <div id="current-section-title" style="font-size: 0.85rem; font-weight: 600; color: var(--primary-glow);">Executive Summary</div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- PART I: EXECUTIVE SUMMARY -->
+                <section id="exec-summary" class="content-section active" data-title="Executive Summary">
+                    <span class="policy-badge">Part I — Executive Summary</span>
+                    <h1>A Framework for Algorithmic Accountability</h1>
+                    <p class="brand-subtitle" style="margin-bottom: 2.5rem; letter-spacing: 0.05em; font-size: 0.85rem;">The Houston Municipal AI Governance Proposal</p>
+                    
+                    <div class="policy-card">
+                        <p>As the fourth-largest city in the United States, the City of Houston stands at a critical technological crossroads. Artificial intelligence (AI) and automated decision systems (ADS) are actively shaping the delivery of municipal services, public safety operations, infrastructure management, and administrative workflows. From predictive traffic routing and automated permit screening to automated resume filtering and police surveillance technologies, algorithmic systems are quietly reforming local government.</p>
+                        <p>While these technologies promise unprecedented efficiency gains, they also introduce profound risks. Unchecked algorithmic systems can perpetuate historical discrimination, compromise personal privacy, violate constitutional due process, create fiscal vulnerabilities through vendor lock-in, and erode public trust in municipal institutions. In the absence of a unified local regulatory framework, the City of Houston risks ad-hoc, siloed technological adoption that leaves the municipality vulnerable to litigation, operational failures, and public backlash.</p>
+                        <p>This proposal—developed by <strong>TruthInTech</strong>—presents a comprehensive, evidence-based, and legally defensible municipal AI governance framework tailored specifically to the unique legal, administrative, and economic landscape of Houston.</p>
+                    </div>
+
+                    <p>The centerpiece of this package is the <strong>Houston Algorithmic Transparency and Procurement Ordinance (HATPO)</strong>. Drafted in accordance with professional legislative standards, this ordinance establishes:</p>
+                    <ul>
+                        <li><strong>Administrative Oversight:</strong> Establishes the position of <strong>Chief AI Officer (CAIO)</strong> within Houston Information Technology Services (HITS) to centralize compliance, risk management, and technical standards.</li>
+                        <li><strong>Algorithmic Transparency Registry:</strong> Mandates a public-facing inventory of all municipal automated systems, providing Houstonians with visibility into the tools affecting their daily lives.</li>
+                        <li><strong>Algorithmic Impact Assessments (AIAs):</strong> Requires departments to conduct structured assessments of a system's fairness, privacy, security, and equity risks before acquisition or deployment.</li>
+                        <li><strong>Procurement Standards:</strong> Integrates strict bias testing, security auditing, human-in-the-loop safeguards, and incident reporting directly into the city's contracting processes.</li>
+                        <li><strong>Democratic Accountability:</strong> Establishes the <strong>Community Advisory Board on Algorithmic Systems (CABAS)</strong> to ensure that residents, youth, accessibility advocates, and technical experts have a formal voice in technology governance.</li>
+                    </ul>
+
+                    <p>Under Texas law, the City of Houston possesses the necessary Home-Rule authority to govern its internal operations, procurement, and contracting procedures. By framing this proposal strictly around <em>municipal management and procurement</em> rather than the regulation of private commerce, the ordinance remains entirely compliant with the Texas Constitution and insulated from preemption under recent state legislation (including House Bill 2127).</p>
+                    <p>Fiscally, the implementation of this framework is realistic and self-sustaining. While the initial staffing and operational costs are estimated at <strong>$485,000 annually</strong>, the framework mitigates millions of dollars in potential liabilities from civil rights litigation, avoids costly vendor lock-in through standardized data portability, and optimizes municipal operations. Funding is identified through municipal general funds, federal technology modernization grants, and targeted cost-recovery mechanisms.</p>
+                </section>
+
+                <!-- PART II: THE PROBLEM -->
+                <section id="the-problem" class="content-section" data-title="The Problem">
+                    <span class="policy-badge">Part II — The Problem</span>
+                    <h1>Algorithmic Harms in Municipal Administration</h1>
+                    
+                    <p>The adoption of AI and automated decision systems by municipal governments occurs within an administrative and regulatory vacuum. Unlike physical infrastructure—which is subject to strict engineering standards, safety inspections, and public reviews—digital infrastructure is frequently deployed with minimal oversight. In Houston, the decentralized procurement of software tools has created significant vulnerabilities across several key dimensions:</p>
+
+                    <div class="policy-card">
+                        <h3>1. Unregulated Procurement and Vendor Lock-in</h3>
+                        <p>Municipalities frequently acquire AI systems as commercial off-the-shelf (COTS) software or software-as-a-service (SaaS) platforms. These contracts often contain proprietary clauses that prevent the city from inspecting the underlying algorithms, auditing the training data, or understanding how decisions are reached. This creates a state of <strong>vendor lock-in</strong>, where the city becomes dependent on a single contractor for proprietary updates, cannot easily migrate historical public data, and faces escalating renewal fees. Fiscally, this reduces the city's negotiating power and exposes public funds to predatory pricing.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. Bias, Discrimination, and the Erosion of Civil Liberties</h3>
+                        <p>Algorithmic systems are trained on historical data. If the historical data reflects past systemic disparities, the algorithm will codify and automate those disparities. In municipal human resources, automated resume screening and candidate evaluation tools have been shown to systematically downgrade applications from women, older workers, and minority candidates. In public housing and social service eligibility assessments, automated underwriting tools can rely on proxy variables (such as ZIP codes or credit histories) that disproportionately exclude low-income families and communities of color from critical support systems, violating equal protection principles.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Public Surveillance, Facial Recognition, and Predictive Analytics</h3>
+                        <p>The deployment of algorithmic surveillance tools by law enforcement represents one of the most acute risks to civil liberties. Biometric facial recognition software exhibits documented higher error rates for individuals with darker skin tones, women, and youth, leading to a heightened risk of wrongful arrests. Predictive policing algorithms, which analyze historical arrest data to direct patrol resources, generate feedback loops: by sending more officers to historically over-policed neighborhoods, they inevitably generate more arrests in those areas, falsely validating the algorithm's initial bias and violating Fourth Amendment protections against unreasonable searches.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Generative AI, Misinformation, and Government Efficiency</h3>
+                        <p>The rapid rise of generative AI tools (such as large language models) presents unique operational challenges. City staff utilizing public generative AI interfaces to draft policy documents, translate public notices, or summarize public comments risk exposing sensitive or proprietary city data to commercial models, violating the Texas Public Information Act (TPIA) and state privacy regulations. Furthermore, generative AI is prone to "hallucinations"—fabricating facts, citations, or legal precedents—which can lead to administrative errors, legal vulnerabilities, and the dissemination of inaccurate information to the public.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>5. Transparency and the Trust Deficit</h3>
+                        <p>When a human administrative official makes a decision (e.g., denying a permit, rejecting a job application, or identifying a safety hazard), the affected individual is legally entitled to a clear explanation and an appeal path. Algorithmic decisions, by contrast, are frequently presented as a "black box," offering no explanation of the inputs, weights, or decision pathways. This lack of transparency undermines the constitutional guarantee of due process and fosters deep public distrust, particularly among youth and marginalized communities who historically bear the brunt of administrative inequities.</p>
+                    </div>
+                </section>
+
+                <!-- PART III: POLICY ANALYSIS -->
+                <section id="policy-analysis" class="content-section" data-title="Policy Analysis">
+                    <span class="policy-badge">Part III — Policy Analysis</span>
+                    <h1>Comparative Landscape & Literature Review</h1>
+
+                    <h3>1. Comparative Municipal Landscapes</h3>
+                    <p>To draft an optimal framework for Houston, we analyze the governance frameworks, registers, and ordinances implemented by pioneering municipalities:</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jurisdiction</th>
+                                    <th>Key Governance Tool</th>
+                                    <th>Core Strengths</th>
+                                    <th>Documented Limitations</th>
+                                    <th>Lessons for Houston</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>New York City</strong></td>
+                                    <td>GUARD Act & LL 144</td>
+                                    <td>Mandates public register; requires bias audits for hiring algorithms.</td>
+                                    <td>LL 144 has narrow definitions, allowing vendors to bypass audits.</td>
+                                    <td>Keep definitions broad; centralize enforcement under a Chief AI Officer (CAIO).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>San Jose, CA</strong></td>
+                                    <td>City AI Policy (1.7.12)</td>
+                                    <td>Prohibits high-risk uses (biometrics); fosters GovAI Coalition.</td>
+                                    <td>Voluntary policy framework rather than codified ordinance.</td>
+                                    <td>Codify prohibitions and registries into law to ensure durability across administrations.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Seattle, WA</strong></td>
+                                    <td>Surveillance Ordinance</td>
+                                    <td>Requires Council approval and Surveillance Impact Reports (SIRs).</td>
+                                    <td>Long backlog of reviews; bottlenecks municipal procurement.</td>
+                                    <td>Streamline reviews via a risk-tiered matrix; focus on rights-impacting systems.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Amsterdam</strong></td>
+                                    <td>Algorithm Register</td>
+                                    <td>Public-facing portal detailing data used, logic, and human oversight.</td>
+                                    <td>Participation was initially voluntary, leading to incomplete lists.</td>
+                                    <td>Registry listing must be a mandatory prerequisite for software funding.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2. Federal Guidance and International Frameworks</h3>
+                    <ul>
+                        <li><strong>NIST AI Risk Management Framework (AI RMF 1.0):</strong> NIST establishes four core functions: <em>Govern, Map, Measure, and Manage</em>. The Houston framework incorporates these functions by requiring departments to "map" system contexts and "measure" algorithmic performance prior to procurement.</li>
+                        <li><strong>OMB Memorandum M-24-10:</strong> Mandates federal agencies appoint Chief AI Officers, publish AI use case inventories, and enforce minimum risk management practices for rights-impacting and safety-impacting systems. This proposal adapts these federal mandates to a municipal scale.</li>
+                        <li><strong>EU AI Act:</strong> Establishes a risk-based classification system (Unacceptable, High, Limited, Minimal). Our proposal adopts this risk-tiered approach to ensure administrative resources are focused on high-risk, rights-impacting systems rather than low-risk administrative utilities.</li>
+                    </ul>
+
+                    <h3>3. Policy Tradeoffs and Competing Viewpoints</h3>
+                    <div class="policy-card">
+                        <strong>Innovation vs. Regulation:</strong>
+                        <p>Critics argue that strict governance slows down technology adoption and stifles municipal innovation. <em>Tradeoff Resolution:</em> The proposal utilizes a tiered risk matrix. Low-risk applications (e.g., spam filters, grammar checkers) are exempt from pre-procurement reviews, ensuring that routine administrative upgrades proceed without delay, while high-risk systems are subject to thorough vetting.</p>
+                    </div>
+                    <div class="policy-card">
+                        <strong>Centralization vs. Autonomy:</strong>
+                        <p>Centralizing authority under a Chief AI Officer (CAIO) ensures compliance but may create bureaucratic bottlenecks for individual departments. <em>Tradeoff Resolution:</em> The CAIO sets standards, templates, and performs audits, while individual departments maintain the authority to select vendors and execute programs, provided they complete the mandatory impact assessments.</p>
+                    </div>
+                    <div class="policy-card">
+                        <strong>Proprietary IP vs. Public Right-to-Know:</strong>
+                        <p>Software vendors fiercely guard their source code as trade secrets, whereas public transparency demands disclosure. <em>Tradeoff Resolution:</em> The ordinance does not require the public release of proprietary source code. Instead, it mandates the disclosure of "system behavior metadata"—including input variables, training data characteristics, validation metrics, and human override rates—protecting IP while ensuring accountability.</p>
+                    </div>
+                </section>
+
+                <!-- PART IV: HOUSTON AI LANDSCAPE -->
+                <section id="municipal-landscape" class="content-section" data-title="Houston AI Landscape">
+                    <span class="policy-badge">Part IV — Municipal AI Landscape</span>
+                    <h1>City of Houston Departmental Analysis</h1>
+                    <p>Every major administrative and public safety department in Houston is a potential user or current operator of algorithmic systems. Below is an analysis of potential AI applications, associated risks, and necessary safeguards:</p>
+
+                    <div class="policy-card">
+                        <h3>1. Houston Police Department (HPD)</h3>
+                        <p><strong>AI Applications:</strong> Facial recognition integration with traffic and surveillance cameras; predictive policing algorithms (allocating patrol units based on historical crime hot spots); automated license plate readers (ALPR); gunshot detection algorithmic systems.</p>
+                        <p><strong>Associated Risks:</strong> High rates of false positives for minority residents and youth; reinforcement of racial disparities in patrol allocation; unchecked expansion of warrantless public surveillance.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Strict prohibition of real-time biometric tracking; mandatory human verification of all algorithmic matches prior to warrant issuance or arrest; annual independent audits of patrol allocation metrics.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. Houston Fire Department (HFD)</h3>
+                        <p><strong>AI Applications:</strong> Predictive dispatch routing algorithms; emergency call volume prediction; optimization of station resource staging during extreme weather events.</p>
+                        <p><strong>Associated Risks:</strong> Algorithmic bias favoring higher-income neighborhoods with better digital reporting infrastructure, leading to slower response times in underserved communities.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Mandatory integration of socioeconomic equity metrics into routing optimization models; continuous override capacity for human dispatchers.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Houston 311</h3>
+                        <p><strong>AI Applications:</strong> Automated conversational AI agents (chatbots) for service requests; natural language processing (NLP) to categorize and route resident complaints.</p>
+                        <p><strong>Associated Risks:</strong> Failure of NLP models to interpret diverse linguistic dialects, accents, or languages other than English, effectively disenfranchising non-native English speakers.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Mandatory multi-language support (specifically Spanish, Vietnamese, Mandarin, and Arabic); fallback routing to human agents after any unsuccessful automated interaction.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Planning and Development Department</h3>
+                        <p><strong>AI Applications:</strong> GIS-based automated zoning compliance screening; urban density modeling; transit-oriented development impact simulations.</p>
+                        <p><strong>Associated Risks:</strong> Exclusion of historical displacement patterns from simulations, leading to automated zoning recommendations that accelerate gentrification and resident displacement.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Required incorporation of demographic stability, displacement risk indices, and community-defined metrics in urban planning models.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>5. Houston Public Works (HPW)</h3>
+                        <p><strong>AI Applications:</strong> Predictive maintenance modeling for water and sewer infrastructure; computer-vision-based pothole detection; automated water flow anomaly detection.</p>
+                        <p><strong>Associated Risks:</strong> Allocation of street repair resources to neighborhoods with higher vehicle ownership and reporting rates, leaving lower-income areas with neglected infrastructure.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Normalization of pothole reports against neighborhood transit density and demographic indices; public disclosure of infrastructure repair timelines.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>6. Housing and Community Development Department (HCDD)</h3>
+                        <p><strong>AI Applications:</strong> Automated screening for housing assistance programs; algorithmic risk scoring for federal grant distributions; automated tenant matching for affordable housing units.</p>
+                        <p><strong>Associated Risks:</strong> Algorithmic rejection of low-income applicants based on predatory data sources, such as history of utility disconnections or non-traditional credit scores.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Prohibition of fully automated benefit denials; mandatory manual review of all housing assistance rejections; strict limits on credit-history data inputs.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>7. Houston Public Library (HPL)</h3>
+                        <p><strong>AI Applications:</strong> Recommender systems for digital catalogs; automated categorization of archival local history documents; digital access filtering systems.</p>
+                        <p><strong>Associated Risks:</strong> Algorithmic over-filtering of educational, historical, or LGBTQ+ content under vague safety filters; privacy risks from library user reading profiles.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Opt-in recommender systems; absolute prohibition on sharing user reading metadata with external commercial entities; transparent content-filtering review board.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>8. Houston Health Department (HHD)</h3>
+                        <p><strong>AI Applications:</strong> Machine learning models for epidemiological outbreak tracking; automated scheduling and risk-prioritization for public vaccine distributions.</p>
+                        <p><strong>Associated Risks:</strong> Underestimating disease prevalence in neighborhoods with low medical access due to a lack of local diagnostic data, leading to unequal public health resource distribution.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Correction of health data models using representative demographic sampling; community health worker outreach to validate model predictions.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>9. Office of Emergency Management (OEM)</h3>
+                        <p><strong>AI Applications:</strong> Flood prediction and bayou rise modeling (critical for Houston's stormwater management); automated evacuation route planning; automated disaster response resource staging.</p>
+                        <p><strong>Associated Risks:</strong> Model failure during unprecedented weather anomalies; evacuation routes routing traffic into impassable corridors due to outdated elevation data.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Multi-model validation against historical flooding databases; manual overrides by hydrologists and safety officials; public distribution of low-tech, non-algorithmic maps.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>10. Houston Permitting Center (HPC)</h3>
+                        <p><strong>AI Applications:</strong> Automated structural plan review; automated building permit application screening; algorithmic scheduling of building inspectors.</p>
+                        <p><strong>Associated Risks:</strong> Systematic delays for non-standard or innovative sustainable building designs due to rigid algorithmic rules; potential for exploitation by sophisticated developers.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Standardized appeal path to human engineers; randomized auditing of approved and denied permit files.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>11. Finance Department</h3>
+                        <p><strong>AI Applications:</strong> Algorithmic tax audit risk scoring; automated municipal franchise fee auditing; predictive municipal revenue forecasting.</p>
+                        <p><strong>Associated Risks:</strong> Disproportionate targeting of small, minority-owned businesses for audits due to minor compliance errors, while large corporate entities escape detection.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Audit selection criteria must be reviewed by the City Controller; mandatory audit threshold controls to prevent discriminatory profiling.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>12. Human Resources Department (HR)</h3>
+                        <p><strong>AI Applications:</strong> Automated applicant tracking and resume screening; video interview sentiment analysis; employee attrition prediction models.</p>
+                        <p><strong>Associated Risks:</strong> Illegal screening based on disability, age, or gender; exclusion of qualified candidates with non-linear career paths; violation of employment privacy.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Complete prohibition on video sentiment analysis; mandatory validation of screening tools against Title VII disparate impact guidelines; human review of all resumes.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>13. Administration and Regulatory Affairs / Procurement</h3>
+                        <p><strong>AI Applications:</strong> Automated contract review and compliance checks; vendor risk profiling; automated monitoring of municipal purchasing card transactions.</p>
+                        <p><strong>Associated Risks:</strong> Automated exclusion of local, minority, and women-owned business enterprises (MWBEs) from bidding due to lack of historical contract data.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Explicit waiver of algorithmic risk scoring for MWBEs; mandatory manual review of vendor eligibility disqualifications.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>14. Mayor’s Office of Communications</h3>
+                        <p><strong>AI Applications:</strong> Automated translation of public documents; automated summarization of public comments; algorithmic distribution of public service announcements.</p>
+                        <p><strong>Associated Risks:</strong> Translation errors altering legal rights or safety instructions (e.g., hurricane warnings); automated echo-chamber effects in public sentiment analysis.</p>
+                        <p><strong>Existing/Proposed Safeguards:</strong> Mandatory human certification of all translations before release; open access to raw, un-summarized public comments.</p>
+                    </div>
+                </section>
+
+                <!-- PART V: DRAFT ORDINANCE -->
+                <section id="draft-ordinance" class="content-section" data-title="Draft Ordinance">
+                    <span class="policy-badge">Part V — Draft Ordinance</span>
+                    <h1>Houston Algorithmic Transparency and Procurement Ordinance (HATPO)</h1>
+                    <p class="brand-subtitle" style="margin-bottom: 2.5rem; letter-spacing: 0.05em; font-size: 0.85rem;">Draft Ordinance No. 2026-XXXX</p>
+
+                    <div class="alert-note">
+                        <div class="alert-title">Legislative Action Draft</div>
+                        An Ordinance establishing an algorithmic governance framework for the City of Houston; creating the Office of the Chief Artificial Intelligence Officer; mandating the establishment of an Algorithmic Systems Registry; requiring Algorithmic Impact Assessments for rights-impacting and safety-impacting systems; establishing municipal procurement standards for automated systems; creating a Community Advisory Board on Algorithmic Systems; and defining enforcement and penalties.
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 1. Short Title</div>
+                        <p>This Ordinance shall be known and may be cited as the <strong>"Houston Algorithmic Transparency and Procurement Ordinance" (HATPO)</strong>.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 2. Purpose and Policy</div>
+                        <p>The City of Houston finds that the deployment of automated decision systems (ADS) and artificial intelligence (AI) has a direct impact on the civil rights, liberties, privacy, safety, and financial resources of the residents of Houston. It is the policy of the City to ensure that all automated systems utilized by municipal departments are transparent, fair, secure, legally defensible, and subject to democratic oversight.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 3. Definitions</div>
+                        <p>For the purposes of this Ordinance, the following terms have the meanings ascribed to them:</p>
+                        <ul>
+                            <li><strong>"Automated Decision System" (ADS)</strong> means any software, algorithm, or system that uses data inputs to automate workflows, generate recommendations, or make decisions that influence the rights, safety, liberties, opportunities, or allocation of services to individuals.</li>
+                            <li><strong>"Rights-Impacting System"</strong> means an ADS that makes, informs, or facilitates decisions regarding an individual's access to public benefits, civil rights, employment, housing, education, liberty, or freedom from surveillance.</li>
+                            <li><strong>"Safety-Impacting System"</strong> means an ADS that controls or physically influences infrastructure, public transit, emergency response, or law enforcement deployment.</li>
+                            <li><strong>"Chief AI Officer" (CAIO)</strong> means the municipal official appointed under Section 6 of this Ordinance.</li>
+                            <li><strong>"Community Advisory Board on Algorithmic Systems" (CABAS)</strong> means the advisory board established under Section 11 of this Ordinance.</li>
+                            <li><strong>"Algorithmic Impact Assessment" (AIA)</strong> means the structured evaluation of a system's technical design, validation metrics, data practices, and potential risks, as set forth in Section 7.</li>
+                            <li><strong>"Algorithmic Registry"</strong> means the public inventory of municipal ADS established under Section 8.</li>
+                            <li><strong>"Vendor"</strong> means any contractor, supplier, developer, or provider of an ADS to the City of Houston.</li>
+                        </ul>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 4. Scope and Applicability</div>
+                        <p>1. This Ordinance applies to all municipal departments, offices, and agencies of the City of Houston.</p>
+                        <p>2. This Ordinance applies to any ADS that is acquired, licensed, developed, or operated by or on behalf of the City of Houston, or used by a third-party contractor pursuant to a city contract to perform a municipal function.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 5. Exemptions</div>
+                        <p>The following systems are exempt from the requirements of this Ordinance:</p>
+                        <p>1. Basic administrative utilities, including word processors, spreadsheet software without analytical extensions, standard email clients, database management software lacking predictive features, and search engines.</p>
+                        <p>2. Systems utilized solely for internal IT system diagnostic monitoring, network firewalls, and routine cybersecurity threat detection (excluding user behavioral surveillance).</p>
+                        <p>3. Systems where public disclosure would directly compromise ongoing active criminal investigations or national security operations, subject to a written exemption signed by the City Attorney.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 6. Chief AI Officer and Office of Algorithmic Systems</div>
+                        <p>1. There is hereby established the Office of Algorithmic Systems within Houston Information Technology Services (HITS).</p>
+                        <p>2. The Office shall be directed by the <strong>Chief AI Officer (CAIO)</strong>, who shall be appointed by the Mayor and confirmed by the City Council.</p>
+                        <p>3. The CAIO shall be responsible for enforcing compliance across all municipal departments, managing the Algorithmic Registry, reviewing and approving Algorithmic Impact Assessments, and advising the Procurement Division on technical specifications and vendor evaluations.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 7. Algorithmic Impact Assessments (AIAs)</div>
+                        <p>1. Prior to issuing a Request for Proposals (RFP), authorizing funding, or executing a contract for any Rights-Impacting or Safety-Impacting ADS, the sponsoring department, in coordination with the CAIO, must complete an Algorithmic Impact Assessment (AIA).</p>
+                        <p>2. The AIA shall evaluate: the system's technical architecture, intended use, and operational constraints; the source, characteristics, and quality of the training data; bias and disparate impact testing metrics, including gender and racial equity metrics; privacy risks, data storage, and compliance with the Texas Public Information Act; and procedures for human-in-the-loop oversight and administrative appeals.</p>
+                        <p>3. All completed AIAs must be signed by the department director and the CAIO, and submitted to the City Council.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 8. Algorithmic Registry and Public Notice</div>
+                        <p>1. The CAIO shall establish and maintain a public-facing, searchable online <strong>Houston Algorithmic Registry</strong>.</p>
+                        <p>2. For every ADS utilized by the City, the Registry shall display: the name of the system, vendor, and operating department; a plain-language description of the system's purpose and input data variables; the classification of risk (Low, Medium, High); the completed Algorithmic Impact Assessment (excluding protected trade secrets under Texas law); and the date of deployment and subsequent compliance audit reports.</p>
+                        <p>3. If a department utilizes an ADS to interact directly with the public or make decisions affecting an individual, the department must provide prominent public notice at the point of interaction (e.g., website, application portal, or physical office).</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 9. Procurement Standards and Vendor Obligations</div>
+                        <p>1. No contract for an ADS shall be awarded unless the vendor submits: an independent validation report verifying the model's accuracy and bias performance; a standardized Model Card documenting system parameters, training data, and performance limits; and a written disclosure of data sharing, storage, and cloud service dependencies.</p>
+                        <p>2. All city contracts for an ADS must contain standard clauses requiring compliance with municipal nondiscrimination and privacy policies; standardized data portability formats to prevent vendor lock-in; a perpetual right for the City to perform independent bias and security audits; and a source code escrow agreement in the event of vendor insolvency or default.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 10. Human-in-the-Loop and Appeal Mechanisms</div>
+                        <p>1. No Rights-Impacting System shall make a final, binding administrative decision regarding an individual's rights, benefits, or liberties without mandatory human review and authorization.</p>
+                        <p>2. Any resident who is the subject of an adverse municipal decision informed by an ADS has a right to: a plain-language explanation of the factors and data points used to generate the recommendation; and a formal appeal process conducted by a municipal human officer with the authority to override the system.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 11. Community Advisory Board on Algorithmic Systems (CABAS)</div>
+                        <p>1. There is hereby established the <strong>Community Advisory Board on Algorithmic Systems (CABAS)</strong>.</p>
+                        <p>2. The Board shall consist of eleven (11) members appointed by the Mayor and confirmed by the City Council. The membership must include: three representatives from local civil rights and privacy advocacy organizations; two technical experts in data science or AI ethics from local academic institutions; two representatives from youth-focused community organizations (under 25 years of age); one accessibility and disability rights advocate; and three resident representatives from diverse Super Neighborhoods.</p>
+                        <p>3. The Board shall review high-risk use cases and make public recommendations to the City Council, hold quarterly public hearings to gather community feedback on municipal technology use, and review the annual compliance report published by the CAIO.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 12. Annual Compliance Audits and Reporting</div>
+                        <p>1. The CAIO, in cooperation with the City Controller, shall conduct annual compliance audits of all deployed municipal ADS.</p>
+                        <p>2. The audit shall verify compliance with this Ordinance, model performance metrics, security controls, and human override rates.</p>
+                        <p>3. The CAIO shall publish the <strong>Annual Algorithmic Governance Report</strong> by October 31 of each year, presenting audit results and compliance scores for all departments.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 13. Enforcement and Penalties</div>
+                        <p>1. Any resident of the City of Houston who has suffered a violation of their rights under this Ordinance may file a formal complaint with the CAIO.</p>
+                        <p>2. If the CAIO determines a department is utilizing an ADS in violation of this Ordinance, the CAIO may issue a Cease and Desist Order to suspend the use of the system.</p>
+                        <p>3. City employees who knowingly deploy or operate an ADS in violation of this Ordinance may be subject to administrative disciplinary action up to and including termination.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 14. Sunset Review</div>
+                        <p>This Ordinance shall undergo a comprehensive legislative sunset review five (5) years from its effective date. The City Council must hold public hearings to evaluate the effectiveness, fiscal impact, and operational necessity of the framework, and vote on its reauthorization.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 15. Severability</div>
+                        <p>If any provision of this Ordinance or its application is held invalid, the invalidity does not affect other provisions or applications of the Ordinance that can be given effect without the invalid provision.</p>
+                    </div>
+
+                    <div class="legislative-block">
+                        <div class="legislative-title">Section 16. Effective Date</div>
+                        <p>This Ordinance shall take effect ninety (90) days following its passage and approval by the Mayor.</p>
+                    </div>
+                </section>
+
+                <!-- PART VI: SECTION-BY-SECTION COMMENTARY -->
+                <section id="section-commentary" class="content-section" data-title="Ordinance Commentary">
+                    <span class="policy-badge">Part VI — Section-by-Section Commentary</span>
+                    <h1>Legislative Intent and Commentary</h1>
+                    
+                    <div class="policy-card">
+                        <strong>Sections 1 & 2: Short Title and Purpose</strong>
+                        <p>Establishes the official legislative citation (HATPO) to facilitate legal indexing. Set forth the legislative intent. By identifying civil rights, public trust, and fiscal management as core motivations, it provides the judiciary with clear policy guidance in any future interpretive litigation.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 3: Definitions</strong>
+                        <p>Defines "Automated Decision System" broadly to prevent vendors from dodging compliance through semantic reclassification (e.g., claiming a tool is a "decision support system" rather than an AI). It separates systems into "Rights-Impacting" and "Safety-Impacting" to implement the risk-tiered governance model.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 4: Scope</strong>
+                        <p>Ensures applicability extends to third-party contractors. This prevents departments from bypassing transparency rules by outsourcing administrative services.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 5: Exemptions</strong>
+                        <p>Establishes narrow exemptions for simple tools (like MS Word) to avoid administrative gridlock, while keeping law enforcement exemptions subject to City Attorney review to prevent the unchecked expansion of surveillance.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 6: Chief AI Officer</strong>
+                        <p>Establishes the CAIO as a central authority. Placing this office within HITS provides the necessary technical infrastructure while separating regulatory oversight from operational departments.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 7: Algorithmic Impact Assessments (AIAs)</strong>
+                        <p>Establishes the mandatory pre-procurement vetting process. By forcing departments to perform this analysis before procurement, the city avoids spending public funds on non-compliant, biased systems.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 8: Algorithmic Registry</strong>
+                        <p>Establishes the public registry. This fulfills the democratic requirement of transparency, allowing citizens and researchers to inspect what systems are in use.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 9: Procurement Standards</strong>
+                        <p>Operationalizes technical requirements into contract terms. It establishes vendor compliance as a legal obligation, shielding the city from liability.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 10: Human-in-the-Loop</strong>
+                        <p>Establishes the constitutional baseline. Fully automated administrative actions are banned, preserving due process.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 11: Community Advisory Board (CABAS)</strong>
+                        <p>Ensures civic representation. Including youth, academic, and neighborhood representatives ensures that technology governance is democratically guided.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 12: Audits</strong>
+                        <p>Requires yearly reviews to detect "model drift"—where an algorithm's performance degrades or becomes biased over time as real-world data distributions change.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 13: Enforcement</strong>
+                        <p>Details administrative remedies. It creates an internal compliance mechanism (Cease and Desist) to rectify issues without immediately triggering external litigation.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Section 14: Sunset Review</strong>
+                        <p>Acknowledges the rapid pace of technological change. A mandatory 5-year sunset forces the City Council to update the ordinance as technology evolves.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <strong>Sections 15 & 16: Severability and Effective Date</strong>
+                        <p>Standard saving and implementation clauses. The 90-day delay gives HITS and the Procurement Division time to draft initial guidelines and train staff.</p>
+                    </div>
+                </section>
+
+                <!-- PART VII: FISCAL IMPACT STATEMENT -->
+                <section id="fiscal-impact" class="content-section" data-title="Fiscal Impact Statement">
+                    <span class="policy-badge">Part VII — Fiscal Impact Statement</span>
+                    <h1>Fiscal Impact Analysis</h1>
+
+                    <h3>1. Projected Implementation Costs</h3>
+                    <p>The financial impact of implementing HATPO is modeled over a 5-year lifecycle. The primary expenses consist of personnel, software hosting for the registry, and external audit services.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Expense Category</th>
+                                    <th>Role Description</th>
+                                    <th>Annual Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Chief AI Officer (1.0 FTE)</strong></td>
+                                    <td>Central program coordination, registry management, and policy compliance enforcement.</td>
+                                    <td>$165,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Senior Policy Analyst (1.0 FTE)</strong></td>
+                                    <td>Managing Algorithmic Impact Assessments, coordinating CABAS, and drafting public materials.</td>
+                                    <td>$110,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Algorithmic Systems Auditor (1.0 FTE)</strong></td>
+                                    <td>Technical testing of models for drift, bias metrics, and cybersecurity vulnerabilities.</td>
+                                    <td>$120,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Registry Platform Maintenance</strong></td>
+                                    <td>Cloud hosting, database management, and searchable public UI support.</td>
+                                    <td>$40,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>External Third-Party Audits</strong></td>
+                                    <td>Discretionary audits for highly complex, high-risk deep learning frameworks.</td>
+                                    <td>$50,000</td>
+                                </tr>
+                                <tr style="font-weight: 700; background-color: rgba(255,255,255,0.03);">
+                                    <td colspan="2">Total Annual Operating Budget</td>
+                                    <td>$485,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2. Identified Funding Sources</h3>
+                    <ul>
+                        <li><strong>Federal Technology Modernization Funds:</strong> Under the Infrastructure Investment and Jobs Act (IIJA), funds are allocated for municipal cybersecurity and digital service improvements.</li>
+                        <li><strong>State and Federal Grant Programs:</strong> FEMA's Hazard Mitigation Grant Program can fund OEM flood-modeling validation, while the Department of Justice (DOJ) offers grants for law enforcement technology oversight.</li>
+                        <li><strong>Municipal Cost-Recovery Fees:</strong> A nominal <strong>1.5% compliance verification fee</strong> will be assessed on the value of all municipal software and technology procurement contracts exceeding $100,000, off-setting administrative overhead.</li>
+                    </ul>
+
+                    <h3>3. Cost-Savings and Economic Benefits</h3>
+                    <p><strong>Litigation Avoidance:</strong> A single civil rights lawsuit challenging biased hiring algorithms or predictive policing programs can cost the city millions in legal fees and settlement payouts. Vetting tools beforehand reduces this risk.</p>
+                    <p><strong>Avoidance of Vendor Lock-in:</strong> By mandating open data standards and portability, the city avoids vendor extortion during contract renewals, saving an estimated <strong>15-20% on long-term software licensing fees</strong>.</p>
+                    <p><strong>Optimized Resource Allocation:</strong> Eliminating redundant, ineffective algorithmic tools across departments through centralized registry reviews prevents waste.</p>
+                </section>
+
+                <!-- PART VIII: LEGAL MEMORANDUM -->
+                <section id="legal-memo" class="content-section" data-title="Legal Memorandum">
+                    <span class="policy-badge">Part VIII — Legal Memorandum</span>
+                    <h1>Legal Memorandum</h1>
+                    <p class="brand-subtitle" style="margin-bottom: 2.5rem; letter-spacing: 0.05em; font-size: 0.85rem;">Address to City Attorney Arturo Michel</p>
+
+                    <div class="policy-card">
+                        <h3>I. Texas Municipal Home-Rule Authority and Preemption Analysis</h3>
+                        <p>The City of Houston is a home-rule municipality operating under Article XI, Section 5 of the Texas Constitution and the Houston City Charter. Home-rule cities possess broad, inherent self-governing authority to adopt local ordinances, provided they do not conflict with the Texas Constitution or state statutes.</p>
+                        <p><strong>Preemption under Texas House Bill 2127 (The "Death Star" Bill):</strong> House Bill 2127 preempts municipal regulations in eight specific fields (Agriculture, Business & Commerce, Finance, Insurance, Labor, Natural Resources, Occupations, and Property Codes) unless explicitly authorized by state statute.</p>
+                        <p><strong>Defensibility of HATPO:</strong> HATPO does not conflict with HB 2127. Under established Texas jurisprudence, a municipality acts in two distinct capacities: as a <strong>regulatory sovereign</strong> (exercising police power to regulate private citizens and private commerce) or as a <strong>market participant</strong> (managing its own internal affairs, public property, and procurement contracts).</p>
+                        <ul>
+                            <li>HATPO is drafted strictly as an <em>internal municipal operations and procurement framework</em>. It regulates <em>only</em> city departments and vendors who voluntarily enter into contracts with the City of Houston.</li>
+                            <li>The ordinance does not regulate private commerce, private labor, private employment algorithms, or private trade.</li>
+                            <li>Therefore, it falls squarely within the City's administrative management powers under the Houston Charter and is insulated from preemption challenges under HB 2127.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>II. Constitutional Protections: Due Process, Equal Protection, and the Fourth Amendment</h3>
+                        <p><strong>1. Procedural Due Process (U.S. Const. amend. XIV; Tex. Const. art. I, § 19):</strong> Under the Due Process clause, individuals are entitled to notice, a fair hearing, and a reasoned explanation before the government deprives them of a protected life, liberty, or property interest (e.g., public benefits, housing assistance, or employment).</p>
+                        <p>HATPO safeguards due process by prohibiting fully automated denials (Section 10(1)), establishing a statutory right to a plain-language explanation of algorithmic scores, and mandating a formal administrative appeal path to a human officer.</p>
+                        
+                        <p><strong>2. Equal Protection (U.S. Const. amend. XIV; Tex. Const. art. I, § 3):</strong> Algorithmic systems that utilize datasets containing demographic disparities can lead to disparate impact claims under civil rights laws.</p>
+                        <p>By mandating pre-procurement bias testing and annual algorithmic audits (Section 7 and Section 12), HATPO establishes a proactive compliance mechanism that identifies and mitigates discriminatory impacts, ensuring equal protection for all residents.</p>
+                        
+                        <p><strong>3. Fourth Amendment Protection Against Unreasonable Searches (U.S. Const. amend. IV):</strong> The integration of automated surveillance systems (ALPR, facial recognition) can constitute search mechanisms under the Fourth Amendment, particularly under the <em>Katz</em> expectation of privacy and the <em>Carpenter</em> tracking precedents.</p>
+                        <p>HATPO mitigates Fourth Amendment litigation risks by banning real-time biometric scanning and requiring independent human validation of all algorithmic law enforcement matches before a warrant or arrest is authorized.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>III. Texas Public Information Act (TPIA) and Trade Secrets (Tex. Gov't Code Chapter 552)</h3>
+                        <p>Software vendors routinely claim that their algorithmic models, source code, and training data represent proprietary trade secrets exempt from disclosure under Section 552.110 of the Texas Government Code.</p>
+                        <p>HATPO balances public transparency with statutory trade secret protections. The ordinance does <em>not</em> require the disclosure of proprietary source code or trade-secret code blocks. Instead, it mandates the disclosure of <strong>system behavior metadata</strong>—including accuracy rates, false-positive distributions across demographics, lists of input variables, and model cards—which are not proprietary secrets under Texas law and are routinely disclosed in scientific and commercial fields.</p>
+                    </div>
+                </section>
+
+                <!-- PART IX: PROCUREMENT STANDARDS -->
+                <section id="procurement-standards" class="content-section" data-title="Procurement Standards">
+                    <span class="policy-badge">Part IX — Procurement Standards</span>
+                    <h1>Municipal AI Procurement Rules</h1>
+
+                    <div class="policy-card">
+                        <h3>1. Mandatory Technical Disclosures</h3>
+                        <p>All bidders proposing an ADS must submit a completed <strong>Model Card</strong> (conforming to the NIST AI RMF standard) and answer the following disclosures:</p>
+                        <ul>
+                            <li><strong>Training Data Provenance:</strong> Detail the geographical, demographic, and temporal characteristics of the training datasets.</li>
+                            <li><strong>Model Accuracy Metrics:</strong> Provide overall accuracy, precision, recall, and F1 scores, as well as performance breakdown across demographic categories (race, gender, age).</li>
+                            <li><strong>Explainability Methods:</strong> Detail the mathematical techniques used to generate local and global explainability metrics (e.g., SHAP, LIME).</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. Algorithmic Bias Testing Standards</h3>
+                        <p>Vendors must provide evidence of bias testing utilizing standard statistical parity metrics.</p>
+                        <ul>
+                            <li><strong>Disparate Impact Ratio:</strong> The system's selection rate for protected groups must not fall below <strong>80% (four-fifths rule)</strong> of the selection rate for the majority group.</li>
+                            <li><strong>Parity in Error Rates:</strong> The system must demonstrate statistical parity (within a 5% margin) in false-positive and false-negative rates across demographic groups. For example, a facial recognition tool must not exhibit higher false-match rates for women or dark-skinned individuals than for white males.</li>
+                        </ul>
+                        <div style="font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 1px solid var(--border-color); text-align: center;">
+                            Impact Ratio = [Selection Rate for Protected Group] / [Selection Rate for Majority Group] >= 0.80 (Compliant)
+                        </div>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Model Security and Vulnerability Testing</h3>
+                        <p>Vendors must verify that the proposed system is resilient against common algorithmic vulnerabilities:</p>
+                        <ul>
+                            <li><strong>Adversarial Robustness:</strong> Protection against adversarial inputs designed to fool the classification model.</li>
+                            <li><strong>Data Poisoning Protections:</strong> Measures to secure training pipelines from malicious data injections.</li>
+                            <li><strong>Vulnerability Scanning:</strong> Verification that dependencies and libraries contain no critical CVEs.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Standard Contractual Clauses (Model Contract Language)</h3>
+                        <p>The City's Standard Contract Terms shall be amended to include the following provisions:</p>
+                        <p><strong>Indemnification for Algorithmic Harm:</strong> <em>"The Contractor shall indemnify, defend, and hold harmless the City of Houston against any and all claims, liabilities, or damages arising from discriminatory outcomes or civil rights violations generated by the licensed automated system."</em></p>
+                        <p><strong>Data Portability and Escrow:</strong> <em>"Upon contract termination, the Contractor shall provide the City with all public data, metadata, and historical transaction logs in an unencrypted, standardized format (e.g., CSV or JSON) within fifteen (15) business days, at no additional cost."</em></p>
+                        <p><strong>Compliance Audit Rights:</strong> <em>"The City of Houston, through the Chief AI Officer, reserves the right to conduct independent, third-party audits of the Contractor's algorithmic model performance and compliance with municipal safety standards upon ten (10) days' written notice."</em></p>
+                    </div>
+                </section>
+
+                <!-- PART X: HOUSTON AI GOVERNANCE FRAMEWORK -->
+                <section id="governance-framework" class="content-section" data-title="TRANSPARENT Standard">
+                    <span class="policy-badge">Part X — Houston AI Governance Framework</span>
+                    <h1>The TRANSPARENT Standard</h1>
+                    <p>To bridge the gap between abstract ethical values and practical municipal decision-making, TruthInTech presents the <strong>TRANSPARENT Standard</strong>. This framework is a structured, evidence-based methodology that city officials, auditors, and residents can use to evaluate any algorithmic system.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Letter</th>
+                                    <th>Core Dimension</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>T</strong></td><td>Truth</td><td>System integrity, data accuracy, and evidence-based performance validation.</td></tr>
+                                <tr><td><strong>R</strong></td><td>Representation</td><td>Inclusion of youth, marginalized groups, and diverse stakeholders in design and review.</td></tr>
+                                <tr><td><strong>A</strong></td><td>Access</td><td>Equitable distribution of system benefits and non-discriminatory service delivery.</td></tr>
+                                <tr><td><strong>N</strong></td><td>Networks</td><td>Multi-stakeholder collaboration among city staff, universities, and civil society.</td></tr>
+                                <tr><td><strong>S</strong></td><td>Safeguards</td><td>Strict data privacy, cybersecurity controls, and civil liberties protections.</td></tr>
+                                <tr><td><strong>P</strong></td><td>Precision</td><td>Clearly defined scope, target populations, and performance metrics.</td></tr>
+                                <tr><td><strong>A</strong></td><td>Accountability</td><td>Clear administrative ownership, audit trails, and human-in-the-loop structures.</td></tr>
+                                <tr><td><strong>R</strong></td><td>Resilience</td><td>Model durability, resistance to degradation (drift), and long-term stability.</td></tr>
+                                <tr><td><strong>E</strong></td><td>Equity</td><td>Direct algorithmic bias testing, mitigation of disparities, and fairness compliance.</td></tr>
+                                <tr><td><strong>N</strong></td><td>Innovation</td><td>Responsible technological development that supports public trust and progress.</td></tr>
+                                <tr><td><strong>T</strong></td><td>Trust</td><td>Continuous transparency, open registries, and administrative appeal paths.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Interactive System Risk Evaluator</h3>
+                    <p>Use the form below to score a municipal AI use-case. Score each of the 11 dimensions from 1 (poor/high risk) to 5 (exemplary/compliant).</p>
+
+                    <!-- CALCULATOR CONTAINER -->
+                    <div class="calculator-container">
+                        <form id="calculator-form" onsubmit="return false;">
+                            <div class="calc-grid">
+                                <!-- Truth -->
+                                <div class="calc-row">
+                                    <div class="calc-label">T — Truth (Validation & Data Accuracy)</div>
+                                    <div class="calc-desc">Has the model accuracy been verified independently using verified, representative datasets?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="truth" id="t1" value="1" required><label class="radio-label" for="t1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="truth" id="t2" value="2"><label class="radio-label" for="t2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="truth" id="t3" value="3"><label class="radio-label" for="t3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="truth" id="t4" value="4"><label class="radio-label" for="t4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="truth" id="t5" value="5"><label class="radio-label" for="t5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Representation -->
+                                <div class="calc-row">
+                                    <div class="calc-label">R — Representation (Stakeholder Inclusion)</div>
+                                    <div class="calc-desc">Were youth, neighborhood groups, and marginalized communities consulted during the design or procurement?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="rep" id="r1" value="1" required><label class="radio-label" for="r1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="rep" id="r2" value="2"><label class="radio-label" for="r2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="rep" id="r3" value="3"><label class="radio-label" for="r3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="rep" id="r4" value="4"><label class="radio-label" for="r4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="rep" id="r5" value="5"><label class="radio-label" for="r5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Access -->
+                                <div class="calc-row">
+                                    <div class="calc-label">A — Access (Equity of Benefits)</div>
+                                    <div class="calc-desc">Are the tool's benefits distributed equally without causing structural or digital access barriers?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="access" id="a1_d" value="1" required><label class="radio-label" for="a1_d">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="access" id="a2_d" value="2"><label class="radio-label" for="a2_d">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="access" id="a3_d" value="3"><label class="radio-label" for="a3_d">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="access" id="a4_d" value="4"><label class="radio-label" for="a4_d">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="access" id="a5_d" value="5"><label class="radio-label" for="a5_d">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Networks -->
+                                <div class="calc-row">
+                                    <div class="calc-label">N — Networks (Multi-Stakeholder)</div>
+                                    <div class="calc-desc">Is there an active partnership with local universities and technical organizations to review this tool?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="net" id="n1" value="1" required><label class="radio-label" for="n1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="net" id="n2" value="2"><label class="radio-label" for="n2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="net" id="n3" value="3"><label class="radio-label" for="n3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="net" id="n4" value="4"><label class="radio-label" for="n4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="net" id="n5" value="5"><label class="radio-label" for="n5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Safeguards -->
+                                <div class="calc-row">
+                                    <div class="calc-label">S — Safeguards (Privacy & Security)</div>
+                                    <div class="calc-desc">Are personal data protected with encryption, access control logs, and explicit compliance metrics?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="safe" id="s1" value="1" required><label class="radio-label" for="s1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="safe" id="s2" value="2"><label class="radio-label" for="s2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="safe" id="s3" value="3"><label class="radio-label" for="s3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="safe" id="s4" value="4"><label class="radio-label" for="s4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="safe" id="s5" value="5"><label class="radio-label" for="s5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Precision -->
+                                <div class="calc-row">
+                                    <div class="calc-label">P — Precision (Scope Definition)</div>
+                                    <div class="calc-desc">Does the tool operate with a clearly bounded purpose, target demographic, and set of objectives?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="prec" id="p1_d" value="1" required><label class="radio-label" for="p1_d">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="prec" id="p2_d" value="2"><label class="radio-label" for="p2_d">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="prec" id="p3_d" value="3"><label class="radio-label" for="p3_d">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="prec" id="p4_d" value="4"><label class="radio-label" for="p4_d">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="prec" id="p5_d" value="5"><label class="radio-label" for="p5_d">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Accountability -->
+                                <div class="calc-row">
+                                    <div class="calc-label">A — Accountability (Human Oversight)</div>
+                                    <div class="calc-desc">Is there a human-in-the-loop validation process and a clear administrative owner responsible for errors?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="acc" id="ac1" value="1" required><label class="radio-label" for="ac1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="acc" id="ac2" value="2"><label class="radio-label" for="ac2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="acc" id="ac3" value="3"><label class="radio-label" for="ac3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="acc" id="ac4" value="4"><label class="radio-label" for="ac4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="acc" id="ac5" value="5"><label class="radio-label" for="ac5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Resilience -->
+                                <div class="calc-row">
+                                    <div class="calc-label">R — Resilience (Stability & Drift)</div>
+                                    <div class="calc-desc">Is there an active monitoring protocol to identify and correct model performance drift over time?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="res" id="re1" value="1" required><label class="radio-label" for="re1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="res" id="re2" value="2"><label class="radio-label" for="re2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="res" id="re3" value="3"><label class="radio-label" for="re3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="res" id="re4" value="4"><label class="radio-label" for="re4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="res" id="re5" value="5"><label class="radio-label" for="re5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Equity -->
+                                <div class="calc-row">
+                                    <div class="calc-label">E — Equity (Bias Testing)</div>
+                                    <div class="calc-desc">Has the tool proven compliant with the 80% disparate impact ratio rule across demographic groups?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="eq" id="e1" value="1" required><label class="radio-label" for="e1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="eq" id="e2" value="2"><label class="radio-label" for="e2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="eq" id="e3" value="3"><label class="radio-label" for="e3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="eq" id="e4" value="4"><label class="radio-label" for="e4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="eq" id="e5" value="5"><label class="radio-label" for="e5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Innovation -->
+                                <div class="calc-row">
+                                    <div class="calc-label">I — Innovation (Responsible Progress)</div>
+                                    <div class="calc-desc">Does the tool deliver clear, non-redundant efficiency gains that rebuild and justify public trust?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="inn" id="i1" value="1" required><label class="radio-label" for="i1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="inn" id="i2" value="2"><label class="radio-label" for="i2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="inn" id="i3" value="3"><label class="radio-label" for="i3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="inn" id="i4" value="4"><label class="radio-label" for="i4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="inn" id="i5" value="5"><label class="radio-label" for="i5">5</label></div>
+                                    </div>
+                                </div>
+                                <!-- Trust -->
+                                <div class="calc-row">
+                                    <div class="calc-label">T — Trust (Transparency & Openness)</div>
+                                    <div class="calc-desc">Is the system registered in the public directory and configured with a simple, clear appeal path?</div>
+                                    <div class="radio-group">
+                                        <div class="radio-option"><input type="radio" name="trust" id="tr1" value="1" required><label class="radio-label" for="tr1">1</label></div>
+                                        <div class="radio-option"><input type="radio" name="trust" id="tr2" value="2"><label class="radio-label" for="tr2">2</label></div>
+                                        <div class="radio-option"><input type="radio" name="trust" id="tr3" value="3"><label class="radio-label" for="tr3">3</label></div>
+                                        <div class="radio-option"><input type="radio" name="trust" id="tr4" value="4"><label class="radio-label" for="tr4">4</label></div>
+                                        <div class="radio-option"><input type="radio" name="trust" id="tr5" value="5"><label class="radio-label" for="tr5">5</label></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- RESULT DISPLAY CARD -->
+                        <div id="calc-result-card" class="result-card">
+                            <div class="result-header">
+                                <div class="result-title">System Risk Assessment Result</div>
+                                <div class="score-display" id="calc-score-value">0 / 55</div>
+                            </div>
+                            <div class="result-status" id="calc-result-status">RED (High Risk)</div>
+                            <p id="calc-result-desc">Please complete the questionnaire to generate the system evaluation score.</p>
+                            <div class="mitigation-header">Required Actions / Mitigations:</div>
+                            <ul class="mitigation-list" id="calc-mitigation-tips">
+                                <li>Complete all questions above to calculate custom vendor guidelines.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PART XI: STAKEHOLDER ENGAGEMENT -->
+                <section id="stakeholder-engagement" class="content-section" data-title="Stakeholder Engagement">
+                    <span class="policy-badge">Part XI — Stakeholder Engagement</span>
+                    <h1>Community Consultation Procedures</h1>
+                    <p>Algorithmic systems affect different segments of the Houston community in different ways. The City shall implement the following targeted consultation procedures:</p>
+
+                    <div class="policy-card">
+                        <h3>1. Resident and Neighborhood Engagement via Super Neighborhoods</h3>
+                        <p>Houston's unique demographic composition is represented through its eighty-eight (88) Super Neighborhoods.</p>
+                        <p><strong>Procedural Mandate:</strong> The CABAS shall conduct quarterly public forums rotated across Super Neighborhood sectors.</p>
+                        <p><strong>Methods:</strong> For any high-risk system proposed for deployment in a specific geographic sector (e.g., predictive flooding models in Kingwood or public safety tools in Sunnyside), the operating department must host a public neighborhood presentation to gather feedback before the AIA is submitted.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. Academic Partnership (University of Houston, Rice, Texas Southern University)</h3>
+                        <p><strong>Procedural Mandate:</strong> The CAIO shall establish a <strong>Municipal Algorithmic Research Consortium (MARC)</strong> in collaboration with local universities.</p>
+                        <p><strong>Methods:</strong> Academic researchers shall be granted access to anonymized registry metadata to conduct independent research on bias, model drift, and administrative efficiency, providing the city with pro-bono expert analysis.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Youth Engagement via TruthInTech and Local Schools</h3>
+                        <p>As digital natives, youth are uniquely impacted by algorithmic systems in schools, public libraries, and employment platforms.</p>
+                        <p><strong>Procedural Mandate:</strong> The CABAS shall include two dedicated youth seats (aged 16-24).</p>
+                        <p><strong>Methods:</strong> The Office of Algorithmic Systems shall run annual "Algorithmic Literacy Workshops" in HISD high schools and local community centers, teaching students how to read model cards, understand algorithmic registry listings, and exercise their appeal rights.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Accessibility, Disability, and Privacy Advocacy</h3>
+                        <p><strong>Procedural Mandate:</strong> All public-facing automated systems (such as 311 portals and public library terminals) must be evaluated for accessibility compliance (WCAG 2.2 AA).</p>
+                        <p><strong>Methods:</strong> Accessibility advocates shall perform user-testing of automated interfaces to ensure that algorithmic decision systems do not introduce barriers for individuals with visual, cognitive, or physical impairments.</p>
+                    </div>
+                </section>
+
+                <!-- PART XII: IMPLEMENTATION ROADMAP -->
+                <section id="implementation-roadmap" class="content-section" data-title="Implementation Roadmap">
+                    <span class="policy-badge">Part XII — Implementation Roadmap</span>
+                    <h1>Phased Implementation Timeline</h1>
+                    <p>To avoid administrative disruption, HATPO implementation shall proceed in five distinct phases over a 5-year timeline:</p>
+
+                    <div class="policy-card">
+                        <h3>Phase 1: 30-Day Setup (Establishment of Infrastructure)</h3>
+                        <p><strong>Key Deliverable:</strong> Mayor John Whitmire nominates the Chief AI Officer (CAIO); City Council holds confirmation hearings.</p>
+                        <p><strong>Actions:</strong> Establish the Office of Algorithmic Systems within HITS; draft initial internal administrative regulations; set up the core database structure for the Algorithmic Registry.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Phase 2: 90-Day Execution (Transparency & Public Oversight)</h3>
+                        <p><strong>Key Deliverable:</strong> Launch of the public-facing Houston Algorithmic Registry; formation of the CABAS.</p>
+                        <p><strong>Actions:</strong> Departments register all current software systems; CABAS holds its first public organizational meeting; Procurement Division integrates the Vendor Questionnaire into all active RFPs.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Phase 3: 6-Month Threshold (Mandatory Vetting)</h3>
+                        <p><strong>Key Deliverable:</strong> Full implementation of Algorithmic Impact Assessments (AIAs) for all <em>new</em> software acquisitions.</p>
+                        <p><strong>Actions:</strong> Sponsoring departments begin submitting AIAs to the CAIO; training is provided to department managers, procurement officers, and city lawyers on HATPO compliance.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Phase 4: 1-Year Integration (Legacy System Audit)</h3>
+                        <p><strong>Key Deliverable:</strong> Completion of compliance reviews and audits for all <em>legacy</em> (pre-existing) municipal systems.</p>
+                        <p><strong>Actions:</strong> The CAIO publishes the first Annual Algorithmic Governance Report; systems scoring "Red" under the TRANSPARENT rubric are decommissioned or transitioned to manual operations; "Yellow" systems implement mandatory human-in-the-loop overrides.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Phase 5: 2-Year to 5-Year Maturation (Scale and Review)</h3>
+                        <p><strong>Key Deliverable:</strong> Regular annual audits; inter-municipal coordination (e.g., joining the GovAI Coalition); legislative Sunset Review at Year 5.</p>
+                        <p><strong>Actions:</strong> Continuous training updates; update procurement standards to address emerging AI modalities (e.g., generative agents and deepfake detection tools); execute the 5-year City Council evaluation.</p>
+                    </div>
+                </section>
+
+                <!-- PART XIII: PERFORMANCE METRICS -->
+                <section id="performance-metrics" class="content-section" data-title="Performance Metrics">
+                    <span class="policy-badge">Part XIII — Performance Metrics</span>
+                    <h1>Performance Metrics and Key Performance Indicators (KPIs)</h1>
+                    <p>The success of HATPO shall be measured against concrete, quantitative benchmarks evaluated annually by the CAIO and the City Controller:</p>
+
+                    <div class="policy-card">
+                        <h3>1. Compliance and Transparency KPIs</h3>
+                        <ul>
+                            <li><strong>Registry Coverage Rate:</strong> Percentage of operational municipal ADS listed in the public registry. <em>Target: 100% by Month 12.</em></li>
+                            <li><strong>Pre-Acquisition AIA Rate:</strong> Percentage of rights-impacting or safety-impacting systems that completed an AIA prior to procurement approval. <em>Target: 100% (ongoing).</em></li>
+                            <li><strong>Public Notification Compliance:</strong> Percentage of public-facing systems providing visible notice of algorithmic utilization. <em>Target: 100% by Month 6.</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. Bias and Equity KPIs</h3>
+                        <ul>
+                            <li><strong>Disparate Impact Resolution Rate:</strong> Percentage of systems demonstrating compliance with the four-fifths rule (selection ratio >= 0.80). <em>Target: 100% of deployed systems.</em></li>
+                            <li><strong>Demographic Error Parity:</strong> Percentage of biometric or classification systems displaying less than a 5% variance in error rates across race, gender, and age categories. <em>Target: 100% of deployed systems.</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Operational and Fiscal KPIs</h3>
+                        <ul>
+                            <li><strong>Average AIA Processing Time:</strong> Duration from AIA submission to CAIO determination. <em>Target: Less than 14 business days.</em></li>
+                            <li><strong>Human Override Rate:</strong> Percentage of automated decisions modified by human review. <em>Target: Tracked by department to identify model drift or excessive human complacency.</em></li>
+                            <li><strong>Litigation and Settlement Costs:</strong> Annual municipal expenditures resulting from civil rights lawsuits challenging algorithmic systems. <em>Target: $0 (ongoing).</em></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- PART XIV: APPENDICES -->
+                <section id="appendices" class="content-section" data-title="Appendices">
+                    <span class="policy-badge">Part XIV — Appendices</span>
+                    <h1>Templates, Lists & Checklists</h1>
+                    <p>Expand the panels below to view standard templates and procedural guides established under the HATPO framework:</p>
+
+                    <!-- App A -->
+                    <details>
+                        <summary>Appendix A: Model Procurement Checklist</summary>
+                        <div class="details-content">
+                            <p>This checklist must be completed by the department procurement officer and submitted to the Procurement Division before any RFP for an automated system is released:</p>
+                            <ul class="mitigation-list">
+                                <li><strong>Step 1: System Classification.</strong> Is the system Rights-Impacting or Safety-Impacting? (If Yes, proceed with this checklist. If No, document the exemption under Section 5).</li>
+                                <li><strong>Step 2: Vendor Disclosure Request.</strong> Include the mandatory Model Card and Vendor Questionnaire in the bidding package.</li>
+                                <li><strong>Step 3: Bias Testing Verification.</strong> Require bidders to submit independent bias audit reports demonstrating compliance with the 80% disparate impact ratio rule.</li>
+                                <li><strong>Step 4: Cybersecurity Standard Verification.</strong> Verify the vendor's adversarial robustness and vulnerability scanning compliance.</li>
+                                <li><strong>Step 5: Contract Language Review.</strong> Verify the inclusion of standard clauses for data portability, source code escrow, and City audit rights.</li>
+                                <li><strong>Step 6: AIA Initiation.</strong> Sponsoring department initiates the Algorithmic Impact Assessment in coordination with the CAIO.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- App B -->
+                    <details>
+                        <summary>Appendix B: Algorithmic Impact Assessment (AIA) Template</summary>
+                        <div class="details-content">
+                            <p><strong>Section A: General Information</strong></p>
+                            <ul>
+                                <li>Operating Department: _______________________</li>
+                                <li>System Name & Version: ____________________</li>
+                                <li>Vendor / Contractor: _______________________</li>
+                                <li>Estimated System Value: $____________________</li>
+                                <li>AIA Coordinator Name/Title: ________________</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Section B: System Purpose and Operations</strong></p>
+                            <ol>
+                                <li>Describe the system's intended use and specific administrative problem it solves.</li>
+                                <li>List all input data variables the system relies upon to make a recommendation.</li>
+                                <li>Identify the training dataset utilized to build this model (include geographic/demographic details).</li>
+                            </ol>
+                            <p style="margin-top: 1rem;"><strong>Section C: Risk & Equity Assessment</strong></p>
+                            <ol>
+                                <li>Explain potential biases in the training dataset and how the vendor has mitigated them.</li>
+                                <li>Detail the model's accuracy, false-positive, and false-negative metrics across demographic categories.</li>
+                                <li>Will the system make final decisions without human intervention? (Y/N) _____ <em>(If Yes, describe compliance with Section 10 human-in-the-loop requirements)</em>.</li>
+                                <li>Describe the data security, access logs, and storage protocols.</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                    <!-- App C -->
+                    <details>
+                        <summary>Appendix C: Risk Classification Matrix</summary>
+                        <div class="details-content">
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Risk Level</th>
+                                            <th>Characteristics / Examples</th>
+                                            <th>Requirements</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>UNACCEPTABLE</strong></td>
+                                            <td>Real-time public biometric scanning; social scoring; fully automated criminal sentencing tools.</td>
+                                            <td><strong style="color: var(--status-red);">PROHIBITED</strong> from procurement and use.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>HIGH</strong></td>
+                                            <td>Predictive policing; HR resume screening; automated benefits eligibility; flood risk routing.</td>
+                                            <td>Full pre-procurement <strong>AIA</strong>; listing in <strong>Registry</strong>; mandatory <strong>human-in-the-loop</strong>; annual <strong>audits</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MEDIUM</strong></td>
+                                            <td>Dynamic traffic signal routing; translation tools; municipal tax fraud risk scoring.</td>
+                                            <td>Short-form <strong>AIA</strong>; listing in <strong>Registry</strong>; bi-annual audit checks.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LOW</strong></td>
+                                            <td>Word processing; spell-checking; basic spreadsheet tools; database queries.</td>
+                                            <td>Exempt from registry and AIA. Standard IT security applies.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- App D -->
+                    <details>
+                        <summary>Appendix D: Public Disclosure Template</summary>
+                        <div class="details-content">
+                            <div class="alert-note" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-left: 4px solid var(--primary);">
+                                <div class="alert-title" style="color: var(--primary-glow); font-size: 1rem; margin-bottom: 0.75rem;">NOTICE OF ALGORITHMIC ASSISTED DECISION-MAKING</div>
+                                <p style="font-size: 0.9rem; color: var(--text-primary);"><strong>City of Houston — Department of Housing & Community Development</strong></p>
+                                <p style="font-size: 0.875rem;">Please be advised that the City of Houston utilizes an automated decision system (the <strong>"Housing Assistance Allocation Tool"</strong>) to assist in reviewing eligibility applications for local housing programs.</p>
+                                <p style="font-size: 0.875rem;"><strong>How It Works:</strong> This system analyzes inputs including applicant income, family size, household safety indices, and historical emergency indicators to recommend prioritization scores.</p>
+                                <p style="font-size: 0.875rem;"><strong>Your Rights:</strong></p>
+                                <ol style="padding-left: 1.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+                                    <li>You have a right to inspect the full entry for this system in the public Algorithmic Registry.</li>
+                                    <li>You have a right to request a plain-language explanation of the specific factors that led to your system prioritization rating.</li>
+                                    <li>You have a right to request a <strong>manual review and appeal</strong> of your prioritization score by a human housing program manager.</li>
+                                </ol>
+                                <p style="font-size: 0.85rem; margin-top: 1rem; color: var(--text-muted);">To exercise your rights or file a complaint, contact the Office of Algorithmic Systems at: hits.ai-compliance@houstontx.gov or call 311.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- App J -->
+                    <details>
+                        <summary>Appendix J: Frequently Asked Questions (FAQ)</summary>
+                        <div class="details-content">
+                            <p><strong>Q1: Does HATPO regulate private companies or local tech businesses?</strong><br>
+                            No. HATPO is an <em>internal administrative and public procurement</em> ordinance. It applies only to City of Houston departments, offices, and contractors who voluntarily enter into business contracts with the City. It does not regulate private businesses, private commerce, or residents.</p>
+                            
+                            <p><strong>Q2: Will this ordinance slow down the City’s technology acquisition and prevent innovation?</strong><br>
+                            No. By using a tiered risk matrix, low-risk tools (e.g., standard databases, word processors, translation apps, traffic lights) are exempt from pre-procurement assessments. Only high-risk systems require full impact assessments.</p>
+                            
+                            <p><strong>Q3: Why does Houston need its own AI ordinance if federal or state laws might be passed later?</strong><br>
+                            There are currently no federal or state laws governing municipal AI use. Waiting for state or federal action leaves Houston vulnerable to immediate litigation, vendor lock-in, and operational failures. HATPO provides a proactive, legally defensible framework that can be easily updated or aligned with future state/federal laws.</p>
+                            
+                            <p><strong>Q4: How does the ordinance protect proprietary code and vendor intellectual property?</strong><br>
+                            HATPO does not require the public release of vendor source code. Instead, it mandates the disclosure of <strong>system behavior metadata</strong> (such as accuracy rates, input variables, demographic error parity, and model cards) which are not proprietary secrets under Texas law.</p>
+                            
+                            <p><strong>Q5: Who enforces compliance under HATPO if a department fails to register a system?</strong><br>
+                            The Chief AI Officer (CAIO), stationed within HITS, holds enforcement authority. If a department is utilizing an unregistered or non-compliant automated decision system, the CAIO has the authority to issue a Cease and Desist Order to suspend the system's use. Residents can also file formal complaints with the CAIO.</p>
+                        </div>
+                    </details>
+                </section>
+                
+                <!-- Bottom Navigation Buttons -->
+                <nav class="bottom-nav">
+                    <button class="nav-btn prev" id="prev-section-btn">
+                        <span class="btn-label">Previous Part</span>
+                        <span class="btn-text">Executive Summary</span>
+                    </button>
+                    <button class="nav-btn next" id="next-section-btn">
+                        <span class="btn-label">Next Part</span>
+                        <span class="btn-text">The Problem</span>
+                    </button>
+                </nav>
+
+            </div>
+        </main>
+
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
