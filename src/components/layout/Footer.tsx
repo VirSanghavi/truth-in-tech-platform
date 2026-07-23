@@ -29,6 +29,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li><Link to="/framework" className="hover:text-emerald-400 transition-colors">The Framework</Link></li>
               <li><Link to="/events" className="hover:text-emerald-400 transition-colors">Global Events</Link></li>
+              <li><Link to="/proposal" className="hover:text-emerald-400 transition-colors">Houston AI Proposal</Link></li>
               <li><Link to="/about" className="hover:text-emerald-400 transition-colors">Our Mission</Link></li>
               <li><Link to="/curriculum" className="hover:text-emerald-400 transition-colors">Curriculum Dev</Link></li>
             </ul>
