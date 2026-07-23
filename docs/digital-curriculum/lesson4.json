@@ -1,0 +1,107 @@
+{
+  "id": "l-u1-4",
+  "unitId": "u-u1",
+  "title": "Lesson 4: Model Cards & Technical Metadata Analysis",
+  "order": 4,
+  "version": "1.0.0",
+  "status": "approved",
+  "tags": ["Metadata", "Model Cards", "NIST Framework", "Software Documentation", "System Auditing"],
+  "competencies": ["Understanding AI systems", "Communicating about technology responsibly", "Evaluating evidence"],
+  "targetAgeGroup": "18-24 years",
+  "educationalLevel": "University students",
+  "difficulty": "Advanced",
+  "format": "Workshop",
+  "estimatedDuration": "90 minutes",
+  "requiredPriorKnowledge": "Lesson 3",
+  "keyConcepts": ["Model Card", "NIST AI RMF", "System Telemetry", "Dataset Provenance", "Performance Drift"],
+  "essentialQuestions": [
+    "What technical metadata is required to verify a machine learning model's safety?",
+    "How do system disclosure cards protect against model performance drift?",
+    "What role does documentation play in public sector software procurement?"
+  ],
+  "learningObjectives": {
+    "knowledge": [
+      "Explain the structure and purpose of a Model Card in system documentation.",
+      "Identify system limitations, dataset provenance, and performance telemetry under the NIST standard framework."
+    ],
+    "skills": [
+      "Audit technical system telemetry logs to identify drift and data anomalies."
+    ],
+    "judgment": [
+      "Evaluate the adequacy of system disclosure cards for public transparency compliance."
+    ],
+    "application": [
+      "Compile a Model Card Vetting Brief for a municipal software deployment proposal."
+    ],
+    "reflection": [
+      "Consider how clear technical disclosures prevent institutional complacency."
+    ]
+  },
+  "vocabulary": [
+    {
+      "word": "Model Card",
+      "definition": "A short document providing structured, standardized info about a machine learning model's performance, datasets, and limitations."
+    },
+    {
+      "word": "NIST AI RMF",
+      "definition": "The National Institute of Standards and Technology AI Risk Management Framework, a voluntary system safety guideline."
+    },
+    {
+      "word": "Dataset Provenance",
+      "definition": "The origin history of a training library, including data collection methods, licensing terms, and target demographic details."
+    }
+  ],
+  "instructionalExplanation": "# Unit 1, Lesson 4: Model Cards and Technical Metadata Analysis\n\n## 1. Professional Lesson Introduction\n\n### Technical Transparency\n\nWhen a city purchases a fleet of police cars, we receive detailed manuals, safety crash ratings, and mechanical specifications. But when a city purchases a machine learning model to route school buses or schedule municipal courts, we often receive nothing but a sales brochure. This lack of documentation makes it impossible to verify system safety. To resolve this, tech pioneers have designed **Model Cards**—standardized technical labels that document model inputs, training data demographics, accuracy margins, and critical limitations.\n\n---\n\n## 2. Detailed Instructional Content: Standardized Model Metadata\n\n### The Structure of a Model Card\n\nOriginally proposed by Margaret Mitchell and Timnit Gebru, Model Cards standardize machine learning documentation. A complete card contains:\n1.  **Model Details:** Developer, date, version, and architecture type.\n2.  **Intended Use:** Allowed use cases and prohibited applications.\n3.  **Factors:** Relevant demographic groups and environmental conditions.\n4.  **Metrics:** Performance measures (e.g. false positive/negative rates).\n5.  **Training Data:** Dataset provenance, collection methods, and demographics.\n6.  **Ethical Considerations & Limitations:** Key risks and known biases.\n\n### The NIST Risk Management Framework\n\nThe NIST AI RMF structures risk management into four core functions:\n*   **Govern:** Establish a culture of risk management.\n*   **Map:** Identify contexts, limitations, and risks.\n*   **Measure:** Test and analyze system performance and bias metrics.\n*   **Manage:** Implement risk-mitigation safeguards and logs.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Model Card Editor\n*   **Type:** Structured Document Template Workspace.\n*   **Layout:** An interactive form split into cards matching the Model Card sections.\n*   **Interactivity:** The student reviews a mock computer vision model description and drags specific telemetry statements (e.g., 'Accuracy drops by 15% under direct low-angle sunlight') into the 'Limitations' card.\n\n---\n\n## 4. Interactive Learning Sections: Vetting the Metadata\n\n### Scenario Prompt\n\nYou are reviewing a vendor proposal for a student essay grading assistant. The vendor does not disclose the demographics of the writing training dataset.\n\n### Interactive Choice\n*   **Option A:** Accept the proposal. The vendor claims a 95% average accuracy rate in tests.\n*   **Option B:** Reject the proposal. The lack of dataset provenance and model card metrics makes it impossible to verify performance equity.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. An average accuracy claim is insufficient. Without demographic metadata, you cannot check if the model has high error rates for non-native English speakers or regional dialects.'\n*   *Feedback for Option B:* 'Correct. By demanding a complete Model Card, you ensure accountability. The vendor must document dataset demographics and performance equity across writing groups before purchase.'",
+  "discussionQuestions": [
+    "Should model cards be legally mandated for all public sector technology acquisitions?",
+    "How can a model card protect a developer from liability?"
+  ],
+  "interactiveActivities": [
+    {
+      "title": "Model Card Sandbox",
+      "instructions": "Build and audit a complete Model Card for a municipal traffic router. Identify missing dataset descriptors and log performance parameters.",
+      "duration": "30 minutes"
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "The GPT-4 System Card Vetting",
+      "description": "Upon launching GPT-4, OpenAI released a 90-page System Card documenting safety testing, red-teaming audits, risks (e.g., cyberattacks, bias), and implemented safeguards. This documentation set a standard for large language model disclosures, allowing researchers to study model behaviors and safety risks.",
+      "discussionPrompt": "What is the value of a system card to external security researchers, and what limitations does self-reporting introduce?"
+    }
+  ],
+  "realWorldExamples": [
+    "Google Model Card releases for Face Detection models (2020)."
+  ],
+  "debatePrompts": [
+    "Are voluntary frameworks like the NIST AI RMF sufficient to guarantee public safety without binding federal laws?"
+  ],
+  "reflectionQuestions": [
+    "What information would you want to see on a label for an AI model that grades your essays?"
+  ],
+  "assessmentQuestions": [
+    {
+      "question": "Which section of a Model Card documents the demographic makeup of the training data?",
+      "answers": [
+        "Intended Use",
+        "Metrics",
+        "Training Data"
+      ],
+      "correctAnswer": "Training Data",
+      "rubric": "Verify correct matching of model card components."
+    }
+  ],
+  "instructorGuidance": "# Facilitation Guidance: Documentation Vetting\n\n*   **Focus:** Emphasize that model cards must list *when the system fails* (limitations) just as clearly as they list accuracy rates.",
+  "commonMisconceptions": [
+    "Myth: A model card is a marketing brochure. Fact: A model card is a technical risk disclosure sheet; it must outline failure modes and boundaries."
+  ],
+  "accessibilityConsiderations": "The document builder form features keyboard shortcuts for quick navigation.",
+  "extensionActivities": [
+    "Review the Hugging Face model repository cards for active models."
+  ],
+  "materialsRequired": ["NIST AI RMF templates", "Sample model cards"],
+  "supportingResources": ["Hugging Face Model Card documentation guides"],
+  "instructionalFormat": "technical documentation audit",
+  "portfolioArtifactName": "Technical Model Card Vetting Brief",
+  "portfolioArtifactDescription": "A technical audit report reviewing a machine learning model's training data representation, accuracy metrics, and boundary constraints under NIST standards."
+}

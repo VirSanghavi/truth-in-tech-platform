@@ -1,0 +1,107 @@
+{
+  "id": "l-u1-3",
+  "unitId": "u-u1",
+  "title": "Lesson 3: Algorithmic Redlining & Underwriting Audits",
+  "order": 3,
+  "version": "1.0.0",
+  "status": "approved",
+  "tags": ["Lending", "Disparate Impact", "Underwriting", "Financial Equity", "Consumer Protection"],
+  "competencies": ["Understanding AI systems", "Recognizing bias and limitations", "Reasoning about ethical tradeoffs"],
+  "targetAgeGroup": "18-24 years",
+  "educationalLevel": "University students",
+  "difficulty": "Advanced",
+  "format": "Lab",
+  "estimatedDuration": "90 minutes",
+  "requiredPriorKnowledge": "Lesson 2",
+  "keyConcepts": ["Disparate Impact", "Proxy Variable", "Algorithmic Redlining", "Four-Fifths Rule", "Credit Underwriting"],
+  "essentialQuestions": [
+    "How do historical lending patterns bias modern credit models?",
+    "How can a zip code act as an illegal proxy for race in financial algorithms?",
+    "What metrics do regulators use to identify disparate impact in automated underwriting?"
+  ],
+  "learningObjectives": {
+    "knowledge": [
+      "Explain disparate impact and the four-fifths rule in credit underwriting.",
+      "Identify how proxy variables (like zip codes) perpetuate historic redlining."
+    ],
+    "skills": [
+      "Calculate disparate impact ratios on credit underwriting datasets."
+    ],
+    "judgment": [
+      "Evaluate the fairness tradeoffs between loan default prediction accuracy and historical equity."
+    ],
+    "application": [
+      "Compile a Consumer Pricing Equity Assessment reviewing algorithmic lending models."
+    ],
+    "reflection": [
+      "Consider how credit exclusions affect generational family wealth."
+    ]
+  },
+  "vocabulary": [
+    {
+      "word": "Disparate Impact",
+      "definition": "A legal doctrine referring to practices in employment or housing that are facially neutral but disproportionately exclude protected groups."
+    },
+    {
+      "word": "Proxy Variable",
+      "definition": "A data point that acts as a substitute for another variable (e.g. using zip code to predict race due to segregated neighborhoods)."
+    },
+    {
+      "word": "Redlining",
+      "definition": "The discriminatory practice of denying loans or services to residents of certain areas based on racial or ethnic demographics."
+    }
+  ],
+  "instructionalExplanation": "# Unit 1, Lesson 3: Algorithmic Redlining and Underwriting Audits\n\n## 1. Professional Lesson Introduction\n\n### Digital Redlining\n\nFor generations, banks utilized physical maps marked with red ink to exclude minority neighborhoods from mortgages. Today, this practice—called redlining—is illegal. But while physical red ink is gone, algorithmic red ink has taken its place. Financial lending models process thousands of consumer variables to predict default risk. If these models utilize variables that correlate strongly with race or income (such as zip codes, university histories, or subprime store card patterns), the algorithm will generate disparate outcomes, blocking minority communities from capital.\n\n---\n\n## 2. Detailed Instructional Content: The Math of Fairness\n\n### The Four-Fifths Rule\n\nIn fair lending audits, regulators utilize the **Four-Fifths Rule** to identify disparate impact. The rule states that the selection rate for a protected demographic group (e.g., Black loan applicants) must be at least 80% (four-fifths) of the selection rate for the group with the highest selection rate (e.g., white loan applicants). If the ratio falls below 0.80, the system exhibits disparate impact, requiring legal justification or mitigation.\n\n$$\\text{Selection Ratio} = \\frac{\\text{Selection Rate of Protected Group}}{\\text{Selection Rate of Majority Group}} \\ge 0.80$$\n\n### Proxy Variables\n\nAlgorithms are designed to find correlations. If we delete direct race labels from a lending model, the model will find other variables that co-occur with race. In segregated metropolitan areas, a zip code is a highly accurate proxy for race. If the model penalizes specific zip codes to reduce default risk, it is functionally replicating racial redlining under the guise of neutral geography.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Disparate Impact Calculator\n*   **Type:** Interactive Data Dashboard.\n*   **Layout:** A spreadsheet containing 1,000 applicant profiles. The student can filter by race and view approval rates. A central gauge display shows the 'Disparate Impact Ratio.'\n*   **Interactivity:** The student can toggle different variables (e.g., 'Delete Zip Codes', 'Include Subprime Card History') and watch the gauge needle move between the red 'Non-Compliant' zone and the green 'Compliant' zone.\n\n---\n\n## 4. Interactive Learning Sections: The Lending Audit\n\n### Scenario Prompt\n\nA mortgage algorithm approves 60% of Black applicants and 80% of white applicants.\n\n### Interactive Choice\n*   **Option A:** Approve the model. The variance is based on credit scores, not race inputs.\n*   **Option B:** Reject the model. The ratio is 0.75, which fails the four-fifths rule and exhibits illegal disparate impact.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Even if direct race inputs are excluded, the result (0.75 ratio) violates the 80% rule, making the model legally non-compliant.'\n*   *Feedback for Option B:* 'Correct. A 0.75 ratio fails the four-fifths standard. The system must be audited to remove proxy variables (such as ZIP codes) that drive this demographic disparity.'",
+  "discussionQuestions": [
+    "Can an algorithm be fair if the historical data it trains on is biased?",
+    "Who should set the acceptable risk threshold for lending models?"
+  ],
+  "interactiveActivities": [
+    {
+      "title": "Underwriting Disparate Impact Auditor",
+      "instructions": "Audit the mortgage database. Calculate selection ratios across demographic groups and remove proxy variables that violate the 80% rule.",
+      "duration": "30 minutes"
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "The Apple Card Credit Determination Investigation (2019)",
+      "description": "In 2019, users reported that the Apple Card algorithm (managed by Goldman Sachs) allocated significantly lower credit limits to women than to men with identical financial assets. While the bank stated that gender was not used as an input variable, audits revealed that the algorithm weighted secondary transaction variables that correlated with gendered spending patterns, producing disparate limits.",
+      "discussionPrompt": "How can a system generate gender-biased outcomes if developers do not explicitly include gender as an input variable?"
+    }
+  ],
+  "realWorldExamples": [
+    "The Princeton Review geographic dynamic pricing investigation (2015)."
+  ],
+  "debatePrompts": [
+    "Should banks be required to open-source all credit underwriting models for public audits?"
+  ],
+  "reflectionQuestions": [
+    "How would your family life change if you were denied a mortgage based on your neighborhood history?"
+  ],
+  "assessmentQuestions": [
+    {
+      "question": "A mortgage algorithm approves 60% of Black applicants and 80% of white applicants. Calculate the disparate impact ratio and determine compliance.",
+      "answers": [
+        "Ratio: 0.75. Non-compliant (fails the 80% rule).",
+        "Ratio: 1.33. Compliant.",
+        "Ratio: 0.80. Compliant."
+      ],
+      "correctAnswer": "Ratio: 0.75. Non-compliant (fails the 80% rule).",
+      "rubric": "Assess short answers for step-by-step ratio calculations."
+    }
+  ],
+  "instructorGuidance": "# Facilitation Guidance: Disparate Impact Math\n\n*   **Focus:** Ensure students write out the mathematical steps for the four-fifths calculation: divide the minority rate by the majority rate, then compare to 0.80.",
+  "commonMisconceptions": [
+    "Myth: Removing race data from a model prevents racial bias. Fact: Algorithms find proxies (zip codes, universities) that recreate racial disparities."
+  ],
+  "accessibilityConsiderations": "All math equations are formatted in clean text with audio descriptions.",
+  "extensionActivities": [
+    "Review the CFPB reports on credit scoring bias."
+  ],
+  "materialsRequired": ["Workforce demographics datasets", "Calculator templates"],
+  "supportingResources": ["Consumer Financial Protection Bureau (CFPB) credit reports"],
+  "instructionalFormat": "quantitative policy audit",
+  "portfolioArtifactName": "Consumer Pricing Equity Assessment",
+  "portfolioArtifactDescription": "An empirical audit document mapping demographic selection ratios, proxy correlation coefficients, and compliance with the 80% disparate impact rule."
+}

@@ -1,0 +1,107 @@
+{
+  "id": "l-u1-2",
+  "unitId": "u-u1",
+  "title": "Lesson 2: Biometric Surveillance & Constitutional Searches",
+  "order": 2,
+  "version": "1.0.0",
+  "status": "approved",
+  "tags": ["Biometrics", "Fourth Amendment", "Surveillance", "Constitutional Law", "Criminal Procedure"],
+  "competencies": ["Understanding governance and accountability", "Evaluating evidence", "Reasoning about ethical tradeoffs"],
+  "targetAgeGroup": "18-24 years",
+  "educationalLevel": "University students",
+  "difficulty": "Advanced",
+  "format": "Discussion",
+  "estimatedDuration": "90 minutes",
+  "requiredPriorKnowledge": "Lesson 1",
+  "keyConcepts": ["Fourth Amendment", "Surveillance", "Facial Recognition", "Carpenter Precedent", "Biometrics", "Third-Party Doctrine"],
+  "essentialQuestions": [
+    "Does continuous public facial recognition tracking constitute a search under the Fourth Amendment?",
+    "How does the Carpenter precedent apply to digital biometric tracking?",
+    "What legal mechanisms regulate public and private biometric databases?"
+  ],
+  "learningObjectives": {
+    "knowledge": [
+      "Explain how the Fourth Amendment applies to automated biometric tracking in public spaces.",
+      "Compare the reasonable expectation of privacy standard in physical spaces vs. continuous digital tracking."
+    ],
+    "skills": [
+      "Audit camera deployment plans against Fourth Amendment search warrant exceptions."
+    ],
+    "judgment": [
+      "Evaluate the security and civil liberties tradeoffs of municipal facial recognition systems."
+    ],
+    "application": [
+      "Draft a municipal surveillance ban ordinance regulating biometric database matching."
+    ],
+    "reflection": [
+      "Reflect on how public biometric logging impacts freedom of expression and assembly."
+    ]
+  },
+  "vocabulary": [
+    {
+      "word": "Third-Party Doctrine",
+      "definition": "A legal rule stating that individuals have no reasonable expectation of privacy in information they voluntarily share with third parties."
+    },
+    {
+      "word": "Carpenter Precedent",
+      "definition": "The Supreme Court ruling that continuous digital tracking of a person's movements over time requires a warrant."
+    },
+    {
+      "word": "Biometric Surveillance",
+      "definition": "The automated tracking of individuals based on unique physiological traits, such as face geometry or iris patterns."
+    }
+  ],
+  "instructionalExplanation": "# Unit 1, Lesson 2: Biometric Surveillance and Constitutional Searches\n\n## 1. Professional Lesson Introduction\n\n### The Algorithmic Panopticon\n\nHistorically, the law of public spaces was simple: if a police officer walked down a public street and saw you, that was not a search. You had no reasonable expectation of privacy in public spaces because anyone could see you. This 'plain view' doctrine meant that the government did not need a search warrant to observe citizens walking, shopping, or assembling in public corridors.\n\nBut does this rule hold up when municipal networks connect thousands of high-definition street cameras to central facial recognition databases? These systems convert your face into a unique vector map, comparing it in real time against databases, creating a searchable log of your daily life. This continuous digital tracking creates a permanent record of your personal, religious, and political associations.\n\n---\n\n## 2. Detailed Instructional Content: Biometrics and the Constitution\n\n### The Fourth Amendment in the Digital Age\n\nThe Fourth Amendment protects citizens against 'unreasonable searches and seizures.' Historically, a search required physical trespass into a home or papers. In *Katz v. United States* (1967), the Supreme Court expanded this, protecting areas where a person has a 'reasonable expectation of privacy.'\n\n### The Carpenter Standard\n\nIn *Carpenter v. United States* (2018), the court evaluated whether cell site location history (CSLH) logs required a warrant. The court held that because cell phones track movements continuously, location logs reveal an intimate map of a person's life, demanding a search warrant. Continuous biometric facial tracking in public spaces presents an identical risk, demanding similar legal guardrails.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Biometric Mesh Grid\n*   **Type:** Interactive Face Landmark Mesh.\n*   **Layout:** A wireframe avatar face. The student can click and drag slider controls to simulate camera resolutions. As the resolution increases, blue coordinate nodes lock onto facial landmarks (interpupillary distance, nose bridge, jawline). Pop-up annotations explain how these measurements are indexed into mathematical vector strings.\n\n---\n\n## 4. Interactive Learning Sections: Vetting the Camera Deployments\n\n### Scenario Prompt\n\nA municipal police department proposes integrating facial recognition with traffic cameras to search for individuals with outstanding warrants in real time.\n\n### Interactive Choice\n*   **Option A:** Approve the program. It enhances public safety and scans individuals in public view.\n*   **Option B:** Reject the program. Continuous, real-time public biometric tracking constitutes a search under Carpenter, requiring a warrant.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Public facial recognition does not constitute simple plain view observation; it acts as a continuous tracking net that logs movements, violating Fourth Amendment protections under Carpenter.'\n*   *Feedback for Option B:* 'Correct. By rejecting this program, you preserve the Fourth Amendment. Continuous biometric tracking requires a warrant based on probable cause.'",
+  "discussionQuestions": [
+    "Does public surveillance chill First Amendment speech?",
+    "Should municipal police be banned from using facial recognition?"
+  ],
+  "interactiveActivities": [
+    {
+      "title": "The Constitutional Shield Vetting Workspace",
+      "instructions": "Review police camera requests. Determine which deployments require search warrants under Carpenter and Katz.",
+      "duration": "30 minutes"
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "The Detroit Police Facial Recognition Lawsuits (2020-2023)",
+      "description": "Detroit Police utilized facial recognition software to identify a suspect in a shoplifting case, leading to the wrongful arrest of Robert Williams in front of his family. The algorithm matched his driver's license photo despite low-resolution surveillance footage. Following ACLU lawsuits, Detroit updated policies, restricting facial recognition to investigative leads rather than probable cause for arrests.",
+      "discussionPrompt": "Why did the investigators rely on the algorithm's output over the lack of supporting evidence, and how does this show automation bias?"
+    }
+  ],
+  "realWorldExamples": [
+    "The Portland private and public biometric bans (2020)."
+  ],
+  "debatePrompts": [
+    "Should municipal ordinances ban private businesses from using facial recognition on customers?"
+  ],
+  "reflectionQuestions": [
+    "How would you change your behavior in public if you knew every camera was logging your name?"
+  ],
+  "assessmentQuestions": [
+    {
+      "question": "Which legal precedent mandates a search warrant for continuous location tracking?",
+      "answers": [
+        "Katz v. United States",
+        "Carpenter v. United States",
+        "Mathews v. Eldridge"
+      ],
+      "correctAnswer": "Carpenter v. United States",
+      "rubric": "Check for correct identification of the Carpenter ruling."
+    }
+  ],
+  "instructorGuidance": "# Facilitation Guidance: Biometric Privacy\n\n*   **Focus:** Emphasize that the Fourth Amendment limits government surveillance; private database tracking requires municipal consumer privacy regulations.",
+  "commonMisconceptions": [
+    "Myth: The Fourth Amendment protects you from private store cameras. Fact: The Fourth Amendment only limits government actors; private businesses are regulated by consumer privacy codes."
+  ],
+  "accessibilityConsiderations": "All images have text alternatives for screen reader users.",
+  "extensionActivities": [
+    "Draft a public comment regarding local traffic camera surveillance policies."
+  ],
+  "materialsRequired": ["Carpenter v. United States case outlines", "Ordinance templates"],
+  "supportingResources": ["ACLU and Electronic Frontier Foundation surveillance reports"],
+  "instructionalFormat": "constitutional law analysis",
+  "portfolioArtifactName": "Municipal Biometric Regulation Ordinance Draft",
+  "portfolioArtifactDescription": "A complete municipal ordinance draft outlining restrictions on city department acquisitions of biometric and facial recognition software."
+}

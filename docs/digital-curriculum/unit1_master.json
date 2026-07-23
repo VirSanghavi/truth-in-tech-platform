@@ -6,76 +6,87 @@
     "order": 1,
     "version": "1.0.0",
     "status": "approved",
-    "internalNotes": "First lesson in the digital platform series. Focuses on procedural due process in welfare automation.",
-    "revisionHistory": [],
-    "tags": ["Administrative Law", "Due Process", "Welfare Automation"],
-    "competencies": ["Understanding governance and accountability", "Reasoning about ethical tradeoffs"],
-    "learningObjectives": {
-      "knowledge": [
-        "Define procedural due process under the 14th Amendment in the context of government benefits.",
-        "Apply the Mathews v. Eldridge balancing test to evaluate the legality of automated decision systems."
-      ],
-      "skills": [
-        "Audit government benefit workflows to identify missing notice and human-in-the-loop safeguards."
-      ],
-      "judgment": [
-        "Evaluate the ethical and constitutional tradeoffs between state administrative efficiency and individual property rights."
-      ],
-      "application": [
-        "Draft a formal Due Process Compliance Memorandum reviewing a municipal benefit distribution algorithm."
-      ],
-      "reflection": [
-        "Consider how automated denials of support impact low-income and vulnerable populations."
-      ]
-    },
+    "tags": ["Administrative Law", "Due Process", "Welfare Automation", "Constitutional Law", "Public Administration"],
+    "competencies": ["Understanding governance and accountability", "Reasoning about ethical tradeoffs", "Evaluating evidence"],
     "targetAgeGroup": "18-24 years",
     "educationalLevel": "University students",
     "difficulty": "Advanced",
     "format": "Seminar",
     "estimatedDuration": "90 minutes",
     "requiredPriorKnowledge": "None",
-    "keyConcepts": ["Procedural Due Process", "Mathews v. Eldridge Test", "Automated Decision System (ADS)", "Welfare Automation", "Property Interest"],
+    "keyConcepts": ["Procedural Due Process", "Property Interest", "Mathews v. Eldridge balancing test", "Automated Decision System (ADS)", "Welfare Automation", "Caseworker Delegation"],
     "essentialQuestions": [
       "How does the constitutional guarantee of due process restrict automated state actions?",
-      "Who holds liability when an administrative algorithm makes a systemic error?"
+      "What level of procedural protection is required before the government terminates an automated benefit?",
+      "Who holds legal liability when a government eligibility algorithm makes a systemic calculation error?"
     ],
+    "learningObjectives": {
+      "knowledge": [
+        "Explain the legal definition of public benefits as a 'statutory entitlement' and protected 'property interest' under the Fourteenth Amendment.",
+        "Apply the three-prong Mathews v. Eldridge balancing test to evaluate whether an automated government system satisfies constitutional due process."
+      ],
+      "skills": [
+        "Analyze and audit administrative workflow logs to identify due process violations, including lack of notice, inadequate explanations, and absent caseworker override paths."
+      ],
+      "judgment": [
+        "Evaluate the ethical and constitutional tradeoffs between state administrative efficiency (cost reduction) and individual property rights (survival needs)."
+      ],
+      "application": [
+        "Draft a formal Due Process Compliance Memorandum assessing a municipal benefit distribution algorithm and proposing legal remedies."
+      ],
+      "reflection": [
+        "Consider how automated denials of support impact low-income and vulnerable populations, and evaluate the role of public officials in protecting civic trust."
+      ]
+    },
     "vocabulary": [
       {
         "word": "Procedural Due Process",
-        "definition": "The constitutional requirement that the government must follow fair procedures before depriving a person of life, liberty, or property."
+        "definition": "The constitutional requirement under the Fifth and Fourteenth Amendments that the government must follow fair procedures before depriving an individual of life, liberty, or property."
+      },
+      {
+        "word": "Statutory Entitlement",
+        "definition": "A benefit created by legislation that cannot be denied or revoked without following established legal procedures, recognized as a form of property."
       },
       {
         "word": "Mathews v. Eldridge Test",
-        "definition": "A three-prong balancing test used by courts to determine how much procedural protection is required before a government deprivation occurs."
+        "definition": "The legal balancing test established by the Supreme Court in 1976 that weighs the private interest, the risk of erroneous deprivation, and the government's interest to determine the required level of procedural protection."
+      },
+      {
+        "word": "Property Interest",
+        "definition": "An individual's legitimate claim of entitlement to a benefit or asset, which is protected by the Constitution from arbitrary government deprivation."
+      },
+      {
+        "word": "Arbitrary and Capricious",
+        "definition": "A legal standard of review used by courts to invalidate agency actions that lack a rational basis or are not grounded in evidence."
       }
     ],
-    "instructionalExplanation": "# Lesson Introduction: The Rise of the Machine Caseworker\n\nImagine walking to your mailbox on a cold Tuesday afternoon. You open a letter from the state social services department. The letter does not list a caseworker's name or a phone number. Instead, a single computer-printed line states: 'Your monthly food assistance has been terminated due to an automated mismatch anomaly. You owe the state $4,500 in retroactive overpayments.' There is no explanation of what data was mismatched, no path to contact a human agent, and no direct appeal link.\n\nThis scenario is not a science fiction premise. Over the past two decades, state and municipal governments across the United States have outsourced their welfare, disability, and unemployment eligibility systems to automated decision systems (ADS). These automated systems crawl massive databases, match tax records, and flag eligibility status using complex predictive models. While these systems promise to reduce administrative overhead and accelerate processing times, they often bypass the foundational protections of the United States Constitution.\n\nAt the center of this legal challenge is the **Fourteenth Amendment**, which mandates that no state shall 'deprive any person of life, liberty, or property, without due process of law.' Under administrative law, public assistance is not a charitable gift; it is a protected **property interest**. Before a government agency can reduce or terminate a citizen's benefits, it must provide clear notice, a factual explanation, and an opportunity for a fair hearing. When we automate the caseworker, we risk automating the violation of civil rights.\n\n---\n\n# Detailed Instructional Content: Constitutional Limits of Automation\n\n### The 14th Amendment and the Property Interest\n\nIn the landmark case *Goldberg v. Kelly* (1970), the Supreme Court ruled that welfare benefits are a form of 'statutory entitlement' that constitutes property under the Due Process Clause. The court recognized that for a family living in poverty, the termination of benefits is a matters of basic survival. Therefore, due process requires a pre-termination evidentiary hearing where the recipient can confront witnesses and present evidence before an impartial decision-maker.\n\n### The Mathews v. Eldridge Balancing Test\n\nSix years later, the Supreme Court refined this standard in *Mathews v. Eldridge* (1976). Rather than requiring a full trial-like hearing for every administrative action, the court established a three-prong balancing test to determine the level of procedure required:\n\n1.  **The Private Interest:** The weight of the individual's interest affected by the official action (e.g., the severity of losing disability support).\n2.  **The Risk of Error:** The probability that the existing procedure will result in an incorrect decision, and the value of additional safeguards (e.g., the error rate of a database matching algorithm compared to a human audit).\n3.  **The Government's Interest:** The fiscal and administrative burden of providing additional procedures (e.g., the cost of hiring human caseworkers to check every algorithmic output).\n\nWhen a government agency deploys an automated decision system that terminates benefits without explanation or caseworker review, it severely skews this balance. The risk of error spikes because the 'black-box' nature of the system prevents applicants from identifying factual errors, while the private interest remains high.\n\n---\n\n# Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Mathews Balancing Scale\n*   **Type:** Interactive Coordinate Scale.\n*   **Layout:** A metallic balance scale centered on the student's screen. On the left pan sits a blue weight labeled 'Private Interest: Severity of Benefit Loss.' On the right pan sits a gray weight labeled 'State Burden: Caseworker Salaries.'\n*   **Interactivity:** The student can drag slider controls to increase the 'Algorithmic Error Rate.' As the slider moves from 1% to 15%, a red warning block representing 'Risk of Erroneous Deprivation' lands on the left pan, tilting the scale completely down. A pop-up box states: 'Constitutional Threshold Exceeded: The current procedural safeguards are legally insufficient under Mathews v. Eldridge.'\n\n---\n\n# Interactive Learning Sections: Vetting the Eligibility Flow\n\n### Scenario Prompt\n\nYou are a legal analyst reviewing a new automated eligibility system for the City of Houston's housing vouchers. The system logic is as follows:\n\n`IF applicant tax filing does not match landlord payment record, THEN flag as fraud AND terminate voucher.`\n\n### Interactive Choice\n*   **Option A:** Approve the workflow. The city saves $250,000 annually by automating fraud detection.\n*   **Option B:** Reject the workflow. The system violates due process by automating termination without providing a pre-termination notice and caseworker override.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. While Option A saves municipal funds, the automated termination without prior notice or a caseworker review window directly violates the Goldberg v. Kelly standard, leaving the city vulnerable to massive civil rights class-action lawsuits.'\n*   *Feedback for Option B:* 'Correct. By rejecting this workflow, you protect the applicants' property interests. Due process requires that the system generate a warning notice, allow 14 days for the tenant to upload records, and mandate a caseworker audit before any voucher is suspended.'",
+    "instructionalExplanation": "# Unit 1, Lesson 1: The Automated State and Due Process\n\n## 1. Professional Lesson Introduction\n\n### The Silent Transformation of Public Administration\n\nFor nearly a century, the delivery of public benefits in the United States relied on a decentralized network of human caseworkers. These caseworkers sat across desks from applicants, reviewed paper documents, asked clarifying questions, and exercised administrative discretion to evaluate eligibility for housing, disability, and nutritional support. While this process was often slow and bureaucratic, it possessed a critical feature: human agency. A caseworker could recognize a spelling error on a tax form, understand the context of a temporary job loss, and provide a direct path for applicants to clarify discrepancies.\n\nOver the past two decades, this system has undergone a silent, systemic transformation. To reduce backlogs, lower administrative costs, and eliminate fraud, state and municipal governments have turned to Automated Decision Systems (ADS). These systems crawl massive databases, match tax records, and flag eligibility status using complex predictive models. While these systems promise to reduce administrative overhead, they often bypass the foundational protections of the United States Constitution.\n\n### Goldberg v. Kelly and the Property Interest\n\nIn the landmark case Goldberg v. Kelly (1970), the Supreme Court ruled that welfare benefits are a form of 'statutory entitlement' that constitutes property under the Due Process Clause. The court recognized that for a family living in poverty, the termination of benefits is a matters of basic survival. Therefore, due process requires a pre-termination evidentiary hearing where the recipient can confront witnesses and present evidence before an impartial decision-maker.\n\n### The Mathews v. Eldridge Balancing Test\n\nSix years later, the Supreme Court refined this standard in Mathews v. Eldridge (1976). Rather than requiring a full trial-like hearing for every administrative action, the court established a three-prong balancing test to determine the level of procedure required:\n\n1.  The Private Interest: The weight of the individual's interest affected by the official action (e.g., the severity of losing disability support).\n2.  The Risk of Error: The probability that the existing procedure will result in an incorrect decision, and the value of additional safeguards (e.g., the error rate of a database matching algorithm compared to a human audit).\n3.  The Government's Interest: The fiscal and administrative burden of providing additional procedures (e.g., the cost of hiring human caseworkers to check every algorithmic output).\n\nWhen a government agency deploys an automated decision system that terminates benefits without explanation or caseworker review, it severely skews this balance. The risk of error spikes because the 'black-box' nature of the system prevents applicants from identifying factual errors, while the private interest remains high.\n\n---\n\n## 2. Detailed Instructional Content: Constitutional Limits of Automation\n\n### The 14th Amendment and the Property Interest\n\nIn the landmark case Goldberg v. Kelly (1970), the Supreme Court ruled that welfare benefits are a form of 'statutory entitlement' that constitutes property under the Due Process Clause. The court recognized that for a family living in poverty, the termination of benefits is a matters of basic survival. Therefore, due process requires a pre-termination evidentiary hearing where the recipient can confront witnesses and present evidence before an impartial decision-maker.\n\n### The Mathews v. Eldridge Balancing Test\n\nSix years later, the Supreme Court refined this standard in Mathews v. Eldridge (1976). Rather than requiring a full trial-like hearing for every administrative action, the court established a three-prong balancing test to determine the level of procedure required:\n\n1.  The Private Interest: The weight of the individual's interest affected by the official action (e.g., the severity of losing disability support).\n2.  The Risk of Error: The probability that the existing procedure will result in an incorrect decision, and the value of additional safeguards (e.g., the error rate of a database matching algorithm compared to a human audit).\n3.  The Government's Interest: The fiscal and administrative burden of providing additional procedures (e.g., the cost of hiring human caseworkers to check every algorithmic output).\n\nWhen a government agency deploys an automated decision system that terminates benefits without explanation or caseworker review, it severely skews this balance. The risk of error spikes because the 'black-box' nature of the system prevents applicants from identifying factual errors, while the private interest remains high.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Mathews Balancing Scale\n*   **Type:** Interactive Coordinate Scale.\n*   **Layout:** A metallic balance scale centered on the student's screen. On the left pan sits a blue weight labeled 'Private Interest: Severity of Benefit Loss.' On the right pan sits a gray weight labeled 'State Burden: Caseworker Salaries.'\n*   **Interactivity:** The student can drag slider controls to increase the 'Algorithmic Error Rate.' As the slider moves from 1% to 15%, a red warning block representing 'Risk of Erroneous Deprivation' lands on the left pan, tilting the scale completely down. A pop-up box states: 'Constitutional Threshold Exceeded: The current procedural safeguards are legally insufficient under Mathews v. Eldridge.'\n\n---\n\n## 4. Interactive Learning Sections: Vetting the Eligibility Flow\n\n### Scenario Prompt\n\nYou are a legal analyst reviewing a new automated eligibility system for the City of Houston's housing vouchers. The system logic is as follows:\n\n`IF applicant tax filing does not match landlord payment record, THEN flag as fraud AND terminate voucher.`\n\n### Interactive Choice\n*   **Option A:** Approve the workflow. The city saves $250,000 annually by automating fraud detection.\n*   **Option B:** Reject the workflow. The system violates due process by automating termination without providing a pre-termination notice and caseworker override.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. While Option A saves municipal funds, the automated termination without prior notice or a caseworker review window directly violates the Goldberg v. Kelly standard, leaving the city vulnerable to massive civil rights class-action lawsuits.'\n*   *Feedback for Option B:* 'Correct. By rejecting this workflow, you protect the applicants' property interests. Due process requires that the system generate a warning notice, allow 14 days for the tenant to upload records, and mandate a caseworker audit before any voucher is suspended.'",
     "discussionQuestions": [
-      "Why did the Supreme Court define public benefits as a property interest?",
-      "How does vendor proprietary code conflict with public records acts?"
+      "Why did the Supreme Court define public benefits as a property interest rather than a privilege?",
+      "How does the delegation of administrative decisions to private software vendors impact democratic accountability?"
     ],
     "interactiveActivities": [
       {
         "title": "The Due Process Workflow Auditor",
-        "instructions": "Vet the automated municipal welfare system logs. Connect caseworker review overrides to the database matching steps to prevent unconstitutional benefit cutoffs.",
+        "instructions": "In this simulation, you are presented with an interactive workflow diagram of a municipal benefits distribution system. The diagram shows five sequential steps: Application Intake, Database Cross-Reference, Fraud Flagging, Automated Notification, and Benefit Termination.\n\nYour task is to identify and resolve due process compliance issues:\n1. Click on the 'Database Cross-Reference' node. Note that it flags errors based on simple spelling mismatches.\n2. Click the 'Caseworker Review Override' tool from your action menu and drag it between 'Fraud Flagging' and 'Automated Notification.'\n3. Select the 'Notification' node and toggle the setting from 'Immediate Cutoff' to '14-Day Notice with Document Upload Path.'\n4. Click 'Run Compliance Check' to verify that the system risk-of-error rating drops to compliant levels.",
         "duration": "30 minutes"
       }
     ],
     "caseStudies": [
       {
         "title": "The Michigan MiDAS System Failure (2013-2015)",
-        "description": "In 2013, the Michigan Unemployment Insurance Agency deployed the MiDAS system to automate fraud detection. The system crawled databases, flagged mismatches, sent notices to old online accounts, and automatically charged claimants with fraud if they did not respond. Garnishments and 400% interest rates were assessed without caseworker review. An audit later revealed that 93% of the 40,000 fraud determinations were incorrect, resulting in bankruptcies and home foreclosures.",
-        "discussionPrompt": "What specific prongs of the Mathews balancing test did the MiDAS system violate, and how would you redesign the automated alert system?"
+        "description": "In 2013, the Michigan Unemployment Insurance Agency deployed the Michigan Integrated Data Automated System (MiDAS), a custom software system designed to automate fraud detection. The system crawled databases, flagged mismatches between claimant filings and employer tax returns, sent automated questionnaires to the claimants' old online accounts, and automatically charged claimants with fraud if they did not respond within a tight window. Wage garnishments, tax refund seizures, and 400% interest rates were assessed without human caseworker review.\n\nAn independent audit later revealed that 93% of the 40,000 fraud determinations generated by the system were incorrect, resulting in bankruptcies, foreclosures, divorces, and multiple civil rights lawsuits. The State of Michigan eventually paid over $20 million in legal settlements and restructured its oversight protocols.",
+        "discussionPrompt": "Analyze the MiDAS system failure using the Mathews v. Eldridge three-prong test. Which specific prong represents the most severe failure of administrative design?"
       }
     ],
     "realWorldExamples": [
-      "The Indiana welfare automation initiative in partnership with IBM (2007)."
+      "The Indiana public benefits automation initiative in partnership with IBM (2007)."
     ],
     "debatePrompts": [
-      "Should public benefit systems be legally prohibited from using fully automated eligibility determinations?"
+      "Should public agencies be legally barred from using fully automated systems to deny or terminate social support benefits?"
     ],
     "reflectionQuestions": [
-      "If you were falsely accused of fraud by an algorithm, how would you document your appeal without human caseworkers?"
+      "If you were falsely accused of fraud by an algorithm, how would you document your appeal without access to a human caseworker?"
     ],
     "assessmentQuestions": [
       {
@@ -86,7 +97,7 @@
           "Prong 3: The government's interest overrides the individuals' claims."
         ],
         "correctAnswer": "Prong 2: The high error rate and lack of hotlines create an unconstitutional risk of erroneous deprivation.",
-        "rubric": "Grade short answers for (1) Identification of the Mathews balancing test prongs. (2) Logical application to database matching errors."
+        "rubric": "Grade short answers for: (1) Identification of the Mathews balancing test prongs. (2) Logical application to database matching errors. (3) Proposed technical mitigations."
       }
     ],
     "instructorGuidance": "# Facilitation Guidance: Mathews Test Application\n\n*   **Focus:** Guide students to calculate risk margins. Highlight that cost savings (Prong 3) never justify high error rates that deprive citizens of basic survival needs.",
@@ -110,10 +121,20 @@
     "order": 2,
     "version": "1.0.0",
     "status": "approved",
-    "internalNotes": "Focuses on public surveillance cameras, facial recognition, and the Fourth Amendment.",
-    "revisionHistory": [],
-    "tags": ["Biometrics", "Fourth Amendment", "Surveillance"],
-    "competencies": ["Understanding governance and accountability", "Evaluating evidence"],
+    "tags": ["Biometrics", "Fourth Amendment", "Surveillance", "Constitutional Law", "Criminal Procedure"],
+    "competencies": ["Understanding governance and accountability", "Evaluating evidence", "Reasoning about ethical tradeoffs"],
+    "targetAgeGroup": "18-24 years",
+    "educationalLevel": "University students",
+    "difficulty": "Advanced",
+    "format": "Discussion",
+    "estimatedDuration": "90 minutes",
+    "requiredPriorKnowledge": "Lesson 1",
+    "keyConcepts": ["Fourth Amendment", "Surveillance", "Facial Recognition", "Carpenter Precedent", "Biometrics", "Third-Party Doctrine"],
+    "essentialQuestions": [
+      "Does continuous public facial recognition tracking constitute a search under the Fourth Amendment?",
+      "How does the Carpenter precedent apply to digital biometric tracking?",
+      "What legal mechanisms regulate public and private biometric databases?"
+    ],
     "learningObjectives": {
       "knowledge": [
         "Explain how the Fourth Amendment applies to automated biometric tracking in public spaces.",
@@ -132,17 +153,6 @@
         "Reflect on how public biometric logging impacts freedom of expression and assembly."
       ]
     },
-    "targetAgeGroup": "18-24 years",
-    "educationalLevel": "University students",
-    "difficulty": "Advanced",
-    "format": "Discussion",
-    "estimatedDuration": "90 minutes",
-    "requiredPriorKnowledge": "Lesson 1",
-    "keyConcepts": ["Fourth Amendment", "Surveillance", "Facial Recognition", "Carpenter Precedent", "Biometrics"],
-    "essentialQuestions": [
-      "Does continuous public facial recognition tracking constitute a search under the Fourth Amendment?",
-      "How do local ordinances regulate private and public biometric databases?"
-    ],
     "vocabulary": [
       {
         "word": "Third-Party Doctrine",
@@ -151,9 +161,13 @@
       {
         "word": "Carpenter Precedent",
         "definition": "The Supreme Court ruling that continuous digital tracking of a person's movements over time requires a warrant."
+      },
+      {
+        "word": "Biometric Surveillance",
+        "definition": "The automated tracking of individuals based on unique physiological traits, such as face geometry or iris patterns."
       }
     ],
-    "instructionalExplanation": "# Lesson Introduction: The Algorithmic Panopticon\n\nWhen you walk down a public street, are you entitled to remain anonymous? Under traditional legal doctrines, police officers can watch you in public because you expose your movements to anyone. But does this rule hold up when municipal networks connect thousands of high-definition street cameras to central facial recognition databases? These systems convert your face into a unique vector map, comparing it in real time against mugshot, driver's license, and welfare databases. This continuous digital tracking creates a searchable log of your daily life, raising profound Fourth Amendment concerns.\n\n---\n\n# Detailed Instructional Content: Biometrics and the Constitution\n\n### The Fourth Amendment in the Digital Age\n\nThe Fourth Amendment protects citizens against 'unreasonable searches and seizures.' Historically, a search required physical trespass into a home or papers. In *Katz v. United States* (1967), the Supreme Court expanded this, protecting areas where a person has a 'reasonable expectation of privacy.'\n\n### The Carpenter Standard\n\nIn *Carpenter v. United States* (2018), the court evaluated whether gathering cell site location history (CSLH) over a 7-day period required a warrant. The court held that because cell phones track movements continuously, location logs reveal an intimate map of a person's life (family, religious, and medical visits). Therefore, the government must secure a search warrant before accessing this data. Continuous biometric facial tracking in public spaces presents an identical risk, demanding similar legal guardrails.\n\n---\n\n# Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Biometric Mesh Grid\n*   **Type:** Interactive Face Landmark Mesh.\n*   **Layout:** A wireframe avatar face. The student can click and drag slider controls to simulate camera resolutions. As the resolution increases, blue coordinate nodes lock onto facial landmarks (interpupillary distance, nose bridge, jawline). Pop-up annotations explain how these measurements are indexed into mathematical vector strings.",
+    "instructionalExplanation": "# Unit 1, Lesson 2: Biometric Surveillance and Constitutional Searches\n\n## 1. Professional Lesson Introduction\n\n### The Algorithmic Panopticon\n\nHistorically, the law of public spaces was simple: if a police officer walked down a public street and saw you, that was not a search. You had no reasonable expectation of privacy in public spaces because anyone could see you. This 'plain view' doctrine meant that the government did not need a search warrant to observe citizens walking, shopping, or assembling in public corridors.\n\nBut does this rule hold up when municipal networks connect thousands of high-definition street cameras to central facial recognition databases? These systems convert your face into a unique vector map, comparing it in real time against databases, creating a searchable log of your daily life. This continuous digital tracking creates a permanent record of your personal, religious, and political associations.\n\n---\n\n## 2. Detailed Instructional Content: Biometrics and the Constitution\n\n### The Fourth Amendment in the Digital Age\n\nThe Fourth Amendment protects citizens against 'unreasonable searches and seizures.' Historically, a search required physical trespass into a home or papers. In Katz v. United States (1967), the Supreme Court expanded this, protecting areas where a person has a 'reasonable expectation of privacy.'\n\n### The Carpenter Standard\n\nIn Carpenter v. United States (2018), the court evaluated whether cell site location history (CSLH) logs required a warrant. The court held that because cell phones track movements continuously, location logs reveal an intimate map of a person's life, demanding a search warrant. Continuous biometric facial tracking in public spaces presents an identical risk, demanding similar legal guardrails.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Biometric Mesh Grid\n*   **Type:** Interactive Face Landmark Mesh.\n*   **Layout:** A wireframe avatar face. The student can click and drag slider controls to simulate camera resolutions. As the resolution increases, blue coordinate nodes lock onto facial landmarks (interpupillary distance, nose bridge, jawline). Pop-up annotations explain how these measurements are indexed into mathematical vector strings.\n\n---\n\n## 4. Interactive Learning Sections: Vetting the Camera Deployments\n\n### Scenario Prompt\n\nA municipal police department proposes integrating facial recognition with traffic cameras to search for individuals with outstanding warrants in real time.\n\n### Interactive Choice\n*   **Option A:** Approve the program. It enhances public safety and scans individuals in public view.\n*   **Option B:** Reject the program. Continuous, real-time public biometric tracking constitutes a search under Carpenter, requiring a warrant.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Public facial recognition does not constitute simple plain view observation; it acts as a continuous tracking net that logs movements, violating Fourth Amendment protections under Carpenter.'\n*   *Feedback for Option B:* 'Correct. By rejecting this program, you preserve the Fourth Amendment. Continuous biometric tracking requires a warrant based on probable cause.'",
     "discussionQuestions": [
       "Does public surveillance chill First Amendment speech?",
       "Should municipal police be banned from using facial recognition?"
@@ -168,7 +182,7 @@
     "caseStudies": [
       {
         "title": "The Detroit Police Facial Recognition Lawsuits (2020-2023)",
-        "description": "Detroit Police utilized facial recognition software to identify a suspect in a shoplifting case, leading to the wrongful arrest of Robert Williams in front of his family. The algorithm matched his driver's license photo despite low-resolution surveillance footage and database representation gaps. Following ACLU lawsuits, Detroit updated policies, restricting facial recognition to investigative leads rather than probable cause for arrests.",
+        "description": "Detroit Police utilized facial recognition software to identify a suspect in a shoplifting case, leading to the wrongful arrest of Robert Williams in front of his family. The algorithm matched his driver's license photo despite low-resolution surveillance footage. Following ACLU lawsuits, Detroit updated policies, restricting facial recognition to investigative leads rather than probable cause for arrests.",
         "discussionPrompt": "Why did the investigators rely on the algorithm's output over the lack of supporting evidence, and how does this show automation bias?"
       }
     ],
@@ -214,10 +228,20 @@
     "order": 3,
     "version": "1.0.0",
     "status": "approved",
-    "internalNotes": "Focuses on financial lending algorithms, proxy variables, and credit auditing.",
-    "revisionHistory": [],
-    "tags": ["Lending", "Disparate Impact", "Underwriting"],
-    "competencies": ["Understanding AI systems", "Recognizing bias and limitations"],
+    "tags": ["Lending", "Disparate Impact", "Underwriting", "Financial Equity", "Consumer Protection"],
+    "competencies": ["Understanding AI systems", "Recognizing bias and limitations", "Reasoning about ethical tradeoffs"],
+    "targetAgeGroup": "18-24 years",
+    "educationalLevel": "University students",
+    "difficulty": "Advanced",
+    "format": "Lab",
+    "estimatedDuration": "90 minutes",
+    "requiredPriorKnowledge": "Lesson 2",
+    "keyConcepts": ["Disparate Impact", "Proxy Variable", "Algorithmic Redlining", "Four-Fifths Rule", "Credit Underwriting"],
+    "essentialQuestions": [
+      "How do historical lending patterns bias modern credit models?",
+      "How can a zip code act as an illegal proxy for race in financial algorithms?",
+      "What metrics do regulators use to identify disparate impact in automated underwriting?"
+    ],
     "learningObjectives": {
       "knowledge": [
         "Explain disparate impact and the four-fifths rule in credit underwriting.",
@@ -236,17 +260,6 @@
         "Consider how credit exclusions affect generational family wealth."
       ]
     },
-    "targetAgeGroup": "18-24 years",
-    "educationalLevel": "University students",
-    "difficulty": "Advanced",
-    "format": "Lab",
-    "estimatedDuration": "90 minutes",
-    "requiredPriorKnowledge": "Lesson 2",
-    "keyConcepts": ["Disparate Impact", "Proxy Variable", "Algorithmic Redlining", "Four-Fifths Rule", "Credit Underwriting"],
-    "essentialQuestions": [
-      "How do historical lending patterns bias modern credit models?",
-      "How can a zip code act as an illegal proxy for race in finance?"
-    ],
     "vocabulary": [
       {
         "word": "Disparate Impact",
@@ -255,9 +268,13 @@
       {
         "word": "Proxy Variable",
         "definition": "A data point that acts as a substitute for another variable (e.g. using zip code to predict race due to segregated neighborhoods)."
+      },
+      {
+        "word": "Redlining",
+        "definition": "The discriminatory practice of denying loans or services to residents of certain areas based on racial or ethnic demographics."
       }
     ],
-    "instructionalExplanation": "# Lesson Introduction: Digital Redlining\n\nFor generations, banks utilized physical maps marked with red ink to exclude minority neighborhoods from mortgages. Today, this practice—called redlining—is illegal. But while physical red ink is gone, algorithmic red ink has taken its place. Financial lending models process thousands of consumer variables to predict default risk. If these models utilize variables that correlate strongly with race or income (such as zip codes, university histories, or subprime store card patterns), the algorithm will generate disparate outcomes, blocking minority communities from capital.\n\n---\n\n# Detailed Instructional Content: The Math of Fairness\n\n### The Four-Fifths Rule\n\nIn fair lending audits, regulators utilize the **Four-Fifths Rule** to identify disparate impact. The rule states that the selection rate for a protected demographic group (e.g., Black loan applicants) must be at least 80% (four-fifths) of the selection rate for the group with the highest selection rate (e.g., white loan applicants). If the ratio falls below 0.80, the system exhibits disparate impact, requiring legal justification or mitigation.\n\n$$\\text{Selection Ratio} = \\frac{\\text{Selection Rate of Protected Group}}{\\text{Selection Rate of Majority Group}} \\ge 0.80$$\n\n### Proxy Variables\n\nAlgorithms are designed to find correlations. If we delete direct race labels from a lending model, the model will find other variables that co-occur with race. In segregated metropolitan areas, a zip code is a highly accurate proxy for race. If the model penalizes specific zip codes to reduce default risk, it is functionally replicating racial redlining under the guise of neutral geography.\n\n---\n\n# Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Disparate Impact Calculator\n*   **Type:** Interactive Data Dashboard.\n*   **Layout:** A spreadsheet containing 1,000 applicant profiles. The student can filter by race and view approval rates. A central gauge display shows the 'Disparate Impact Ratio.'\n*   **Interactivity:** The student can toggle different variables (e.g., 'Delete Zip Codes', 'Include Subprime Card History') and watch the gauge needle move between the red 'Non-Compliant' zone and the green 'Compliant' zone.",
+    "instructionalExplanation": "# Unit 1, Lesson 3: Algorithmic Redlining and Underwriting Audits\n\n## 1. Professional Lesson Introduction\n\n### Digital Redlining\n\nFor generations, banks utilized physical maps marked with red ink to exclude minority neighborhoods from mortgages. Today, this practice—called redlining—is illegal. But while physical red ink is gone, algorithmic red ink has taken its place. Financial lending models process thousands of consumer variables to predict default risk. If these models utilize variables that correlate strongly with race or income (such as zip codes, university histories, or subprime store card patterns), the algorithm will generate disparate outcomes, blocking minority communities from capital.\n\n---\n\n## 2. Detailed Instructional Content: The Math of Fairness\n\n### The Four-Fifths Rule\n\nIn fair lending audits, regulators utilize the Four-Fifths Rule to identify disparate impact. The rule states that the selection rate for a protected demographic group (e.g., Black loan applicants) must be at least 80% (four-fifths) of the selection rate for the group with the highest selection rate (e.g., white loan applicants). If the ratio falls below 0.80, the system exhibits disparate impact, requiring legal justification or mitigation.\n\n$$\\text{Selection Ratio} = \\frac{\\text{Selection Rate of Protected Group}}{\\text{Selection Rate of Majority Group}} \\ge 0.80$$\n\n### Proxy Variables\n\nAlgorithms are designed to find correlations. If we delete direct race labels from a lending model, the model will find other variables that co-occur with race. In segregated metropolitan areas, a zip code is a highly accurate proxy for race. If the model penalizes specific zip codes to reduce default risk, it is functionally replicating racial redlining under the guise of neutral geography.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Disparate Impact Calculator\n*   **Type:** Interactive Data Dashboard.\n*   **Layout:** A spreadsheet containing 1,000 applicant profiles. The student can filter by race and view approval rates. A central gauge display shows the 'Disparate Impact Ratio.'\n*   **Interactivity:** The student can toggle different variables (e.g., 'Delete Zip Codes', 'Include Subprime Card History') and watch the gauge needle move between the red 'Non-Compliant' zone and the green 'Compliant' zone.\n\n---\n\n## 4. Interactive Learning Sections: The Lending Audit\n\n### Scenario Prompt\n\nA mortgage algorithm approves 60% of Black applicants and 80% of white applicants.\n\n### Interactive Choice\n*   **Option A:** Approve the model. The variance is based on credit scores, not race inputs.\n*   **Option B:** Reject the model. The ratio is 0.75, which fails the four-fifths rule and exhibits illegal disparate impact.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Even if direct race inputs are excluded, the result (0.75 ratio) violates the 80% rule, making the model legally non-compliant.'\n*   *Feedback for Option B:* 'Correct. A 0.75 ratio fails the four-fifths standard. The system must be audited to remove proxy variables (such as ZIP codes) that drive this demographic disparity.'",
     "discussionQuestions": [
       "Can an algorithm be fair if the historical data it trains on is biased?",
       "Who should set the acceptable risk threshold for lending models?"
@@ -318,10 +335,20 @@
     "order": 4,
     "version": "1.0.0",
     "status": "approved",
-    "internalNotes": "Focuses on technical documentation, NIST standard frameworks, and system evaluation.",
-    "revisionHistory": [],
-    "tags": ["Metadata", "Model Cards", "NIST Framework"],
-    "competencies": ["Understanding AI systems", "Communicating about technology responsibly"],
+    "tags": ["Metadata", "Model Cards", "NIST Framework", "Software Documentation", "System Auditing"],
+    "competencies": ["Understanding AI systems", "Communicating about technology responsibly", "Evaluating evidence"],
+    "targetAgeGroup": "18-24 years",
+    "educationalLevel": "University students",
+    "difficulty": "Advanced",
+    "format": "Workshop",
+    "estimatedDuration": "90 minutes",
+    "requiredPriorKnowledge": "Lesson 3",
+    "keyConcepts": ["Model Card", "NIST AI RMF", "System Telemetry", "Dataset Provenance", "Performance Drift"],
+    "essentialQuestions": [
+      "What technical metadata is required to verify a machine learning model's safety?",
+      "How do system disclosure cards protect against model performance drift?",
+      "What role does documentation play in public sector software procurement?"
+    ],
     "learningObjectives": {
       "knowledge": [
         "Explain the structure and purpose of a Model Card in system documentation.",
@@ -340,17 +367,6 @@
         "Consider how clear technical disclosures prevent institutional complacency."
       ]
     },
-    "targetAgeGroup": "18-24 years",
-    "educationalLevel": "University students",
-    "difficulty": "Advanced",
-    "format": "Workshop",
-    "estimatedDuration": "90 minutes",
-    "requiredPriorKnowledge": "Lesson 3",
-    "keyConcepts": ["Model Card", "NIST AI RMF", "System Telemetry", "Dataset Provenance", "Performance Drift"],
-    "essentialQuestions": [
-      "What technical metadata is required to verify a system's safety?",
-      "How do system cards prevent the deployment of unvetted machine learning models?"
-    ],
     "vocabulary": [
       {
         "word": "Model Card",
@@ -359,9 +375,13 @@
       {
         "word": "NIST AI RMF",
         "definition": "The National Institute of Standards and Technology AI Risk Management Framework, a voluntary system safety guideline."
+      },
+      {
+        "word": "Dataset Provenance",
+        "definition": "The origin history of a training library, including data collection methods, licensing terms, and target demographic details."
       }
     ],
-    "instructionalExplanation": "# Lesson Introduction: Technical Transparency\n\nWhen a city purchases a fleet of police cars, we receive detailed manuals, safety crash ratings, and mechanical specifications. But when a city purchases a machine learning model to route school buses or schedule municipal courts, we often receive nothing but a sales brochure. This lack of documentation makes it impossible to verify system safety. To resolve this, tech pioneers have designed **Model Cards**—standardized technical labels that document model inputs, training data demographics, accuracy margins, and critical limitations.\n\n---\n\n# Detailed Instructional Content: Standardized Model Metadata\n\n### The Structure of a Model Card\n\nOriginally proposed by Margaret Mitchell and Timnit Gebru, Model Cards standardize machine learning documentation. A complete card contains:\n1.  **Model Details:** Developer, date, version, and architecture type.\n2.  **Intended Use:** Allowed use cases and prohibited applications.\n3.  **Factors:** Relevant demographic groups and environmental conditions.\n4.  **Metrics:** Performance measures (e.g. false positive/negative rates).\n5.  **Training Data:** Dataset provenance, collection methods, and demographics.\n6.  **Ethical Considerations & Limitations:** Key risks and known biases.\n\n### The NIST Risk Management Framework\n\nThe NIST AI RMF structures risk management into four core functions:\n*   **Govern:** Establish a culture of risk management.\n*   **Map:** Identify contexts, limitations, and risks.\n*   **Measure:** Test and analyze system performance and bias metrics.\n*   **Manage:** Implement risk-mitigation safeguards and logs.\n\n---\n\n# Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Model Card Editor\n*   **Type:** Structured Document Template Workspace.\n*   **Layout:** An interactive form split into cards matching the Model Card sections.\n*   **Interactivity:** The student reviews a mock computer vision model description and drags specific telemetry statements (e.g., 'Accuracy drops by 15% under direct low-angle sunlight') into the 'Limitations' card.",
+    "instructionalExplanation": "# Unit 1, Lesson 4: Model Cards and Technical Metadata Analysis\n\n## 1. Professional Lesson Introduction\n\n### Technical Transparency\n\nWhen a city purchases a fleet of police cars, we receive detailed manuals, safety crash ratings, and mechanical specifications. But when a city purchases a machine learning model to route school buses or schedule municipal courts, we often receive nothing but a sales brochure. This lack of documentation makes it impossible to verify system safety. To resolve this, tech pioneers have designed Model Cards—standardized technical labels that document model inputs, training data demographics, accuracy margins, and critical limitations.\n\n---\n\n## 2. Detailed Instructional Content: Standardized Model Metadata\n\n### The Structure of a Model Card\n\nOriginally proposed by Margaret Mitchell and Timnit Gebru, Model Cards standardize machine learning documentation. A complete card contains:\n1.  Model Details: Developer, date, version, and architecture type.\n2.  Intended Use: Allowed use cases and prohibited applications.\n3.  Factors: Relevant demographic groups and environmental conditions.\n4.  Metrics: Performance measures (e.g. false positive/negative rates).\n5.  Training Data: Dataset provenance, collection methods, and demographics.\n6.  Ethical Considerations & Limitations: Key risks and known biases.\n\n### The NIST Risk Management Framework\n\nThe NIST AI RMF structures risk management into four core functions:\n*   Govern: Establish a culture of risk management.\n*   Map: Identify contexts, limitations, and risks.\n*   Measure: Test and analyze system performance and bias metrics.\n*   Manage: Implement risk-mitigation safeguards and logs.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Model Card Editor\n*   **Type:** Structured Document Template Workspace.\n*   **Layout:** An interactive form split into cards matching the Model Card sections.\n*   **Interactivity:** The student reviews a mock computer vision model description and drags specific telemetry statements (e.g., 'Accuracy drops by 15% under direct low-angle sunlight') into the 'Limitations' card.\n\n---\n\n## 4. Interactive Learning Sections: Vetting the Metadata\n\n### Scenario Prompt\n\nYou are reviewing a vendor proposal for a student essay grading assistant. The vendor does not disclose the demographics of the writing training dataset.\n\n### Interactive Choice\n*   **Option A:** Accept the proposal. The vendor claims a 95% average accuracy rate in tests.\n*   **Option B:** Reject the proposal. The lack of dataset provenance and model card metrics makes it impossible to verify performance equity.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. An average accuracy claim is insufficient. Without demographic metadata, you cannot check if the model has high error rates for non-native English speakers or regional dialects.'\n*   *Feedback for Option B:* 'Correct. By demanding a complete Model Card, you ensure accountability. The vendor must document dataset demographics and performance equity across writing groups before purchase.'",
     "discussionQuestions": [
       "Should model cards be legally mandated for all public sector technology acquisitions?",
       "How can a model card protect a developer from liability?"
@@ -376,7 +396,7 @@
     "caseStudies": [
       {
         "title": "The GPT-4 System Card Vetting",
-        "description": "Upon launching GPT-4, OpenAI released a 90-page System Card documenting safety testing, red-teaming audits, risks (e.g., cyberattacks, bias), and implemented safeguards. This documentation set a standard for large language model disclosures, allowing researchers to study model behaviors and safety risks.",
+        "description": "Upon launching GPT-4, OpenAI released a 90-page System Card documenting safety testing, red-teaming audits, risks (e.g., cyberattacks, bias), and implemented safeguards. This documentation set a standard for large language model disclosures, allowing researchers to study model safety risks.",
         "discussionPrompt": "What is the value of a system card to external security researchers, and what limitations does self-reporting introduce?"
       }
     ],
@@ -401,9 +421,9 @@
         "rubric": "Verify correct matching of model card components."
       }
     ],
-    "instructorGuidance": "# Facilitation Guidance: Documentation Vetting\n\n*   **Focus:** Emphasize that model cards must list *when the system fails* (limitations) just as clearly as they list accuracy rates.",
+    "instructorGuidance": "# Facilitation Guidance: Documentation Vetting\n\n*   **Focus:** Emphasize that model cards must list when the system fails (limitations) just as clearly as they list accuracy rates.",
     "commonMisconceptions": [
-      "Myth: A model card is a marketing brochure. Fact: A model card is a technical risk disclosure sheet; it must outline failure modes and boundaries."
+      "Myth: A model card is a marketing brochure. Fact: A model card is a technical risk disclosure sheet; it must outline failure modes."
     ],
     "accessibilityConsiderations": "The document builder form features keyboard shortcuts for quick navigation.",
     "extensionActivities": [
@@ -422,10 +442,20 @@
     "order": 5,
     "version": "1.0.0",
     "status": "approved",
-    "internalNotes": "Final capstone lesson. Focuses on legislative drafting, public hearings, and civic advocacy.",
-    "revisionHistory": [],
-    "tags": ["Advocacy", "Legislative Drafting", "Public Comment"],
-    "competencies": ["Participating in informed public discussion", "Communicating about technology responsibly"],
+    "tags": ["Advocacy", "Legislative Drafting", "Public Comment", "Local Government", "Civic Organizing"],
+    "competencies": ["Participating in informed public discussion", "Communicating about technology responsibly", "Understanding governance and accountability"],
+    "targetAgeGroup": "18-24 years",
+    "educationalLevel": "University students",
+    "difficulty": "Advanced",
+    "format": "Seminar",
+    "estimatedDuration": "90 minutes",
+    "requiredPriorKnowledge": "Lesson 4",
+    "keyConcepts": ["Ordinance Structure", "Public Comment", "Civic Testimony", "Advocacy Brief", "Enacting Clause"],
+    "essentialQuestions": [
+      "How do local citizens translate tech concerns into binding municipal regulations?",
+      "What strategies ensure that public testimony influences elected officials?",
+      "What is the legislative structure of a municipal technology ordinance?"
+    ],
     "learningObjectives": {
       "knowledge": [
         "Explain the legislative structure of a municipal ordinance (title, scope, enforcement).",
@@ -444,28 +474,21 @@
         "Consider your role and agency as a civic participant in technology governance."
       ]
     },
-    "targetAgeGroup": "18-24 years",
-    "educationalLevel": "University students",
-    "difficulty": "Advanced",
-    "format": "Seminar",
-    "estimatedDuration": "90 minutes",
-    "requiredPriorKnowledge": "Lesson 4",
-    "keyConcepts": ["Ordinance Structure", "Public Comment", "Civic Testimony", "Advocacy Brief", "Enacting Clause"],
-    "essentialQuestions": [
-      "How do local citizens translate tech concerns into binding municipal regulations?",
-      "What strategies ensure that public testimony influences elected officials?"
-    ],
     "vocabulary": [
       {
         "word": "Enacting Clause",
-        "definition": "The formal phrase in a bill stating that the legislature authorizes the following text as law (e.g., 'Be it enacted by the City of Houston...')."
+        "definition": "The formal phrase in a bill stating that the legislature authorizes the following text as law."
       },
       {
         "word": "Public Comment",
-        "definition": "A designated period during public meetings where residents can address governing bodies directly regarding local policies."
+        "definition": "A designated period during public meetings where residents can address governing bodies directly."
+      },
+      {
+        "word": "Private Right of Action",
+        "definition": "A statutory provision that allows individual citizens to file lawsuits to enforce public laws."
       }
     ],
-    "instructionalExplanation": "# Lesson Introduction: Taking the Floor\n\nAll your work in this unit—auditing due process, analyzing biometrics, calculating disparate impact, and reviewing model cards—leads to this moment: civic action. In a democracy, technical expertise is meaningless if it remains locked in a lab. To protect public safety and civil rights, we must translate technical findings into binding laws and communicate them to elected officials. Today, we step into the halls of government, learning how to draft local ordinances and deliver testimonies that influence policy.\n\n---\n\n# Detailed Instructional Content: Civic Actions & Legislative Precision\n\n### The Anatomy of an Ordinance\n\nA municipal ordinance is local law. To be enforceable, it must follow a precise legislative structure:\n1.  **The Title:** A clear summary of the ordinance's content.\n2.  **Enacting Clause:** The formal authorization statement.\n3.  **Definitions:** Explicitly defining all technical terms to prevent legal loopholes.\n4.  **Prohibitions & Scope:** What actions or technologies are banned or regulated, and which agencies are subject to the rules.\n5.  **Enforcement & Remedies:** The penalties for violations and the paths for consumer recourse (e.g., private right of action).\n\n### Delivering Effective Testimony\n\nAt city council hearings, citizens are typically allocated exactly **two to three minutes** to deliver public comments. To influence lawmakers, your testimony must be structured:\n*   **The Hook:** State your name, residency, and position on the bill immediately.\n*   **The Data:** Reference empirical facts (e.g., 'Our audit of the city's housing algorithm revealed a 15% bias rate...').\n*   **The Story:** Highlight the human impact of the policy.\n*   **The Ask:** State the exact legislative action you demand (e.g., 'Vote yes on Ordinance 123').\n\n---\n\n# Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Public Testimony Teleprompter\n*   **Type:** Structured Speech Composer.\n*   **Layout:** A speech-writing workspace with a central text editor and a sidebar tracking 'Pacing', 'Word Count', and 'Key Claim Inclusions.'\n*   **Interactivity:** As the student writes their testimony, the tool highlights segments matching 'The Hook', 'The Data', and 'The Ask.' A 2-minute progress bar shows if the speech exceeds public comment time limits.",
+    "instructionalExplanation": "# Unit 1, Lesson 5: Legislative Drafting and Public Testimony\n\n## 1. Professional Lesson Introduction\n\n### Taking the Floor\n\nAll your work in this unit—auditing due process, analyzing biometrics, calculating disparate impact, and reviewing model cards—leads to this moment: civic action. In a democracy, technical expertise is meaningless if it remains locked in a lab. To protect public safety and civil rights, we must translate technical findings into binding laws and communicate them to elected officials. Today, we step into the halls of government, learning how to draft local ordinances and deliver testimonies that influence policy.\n\n---\n\n## 2. Detailed Instructional Content: Civic Actions & Legislative Precision\n\n### The Anatomy of an Ordinance\n\nA municipal ordinance is local law. To be enforceable, it must follow a precise legislative structure: Title, Enacting Clause, Definitions, Prohibitions, Scope, and Enforcement.\n\n### Delivering Effective Testimony\n\nAt city council hearings, citizens are typically allocated exactly two to three minutes to deliver public comments. To influence lawmakers, your testimony must have: The Hook, The Data, The Story, and The Ask.\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Public Testimony Teleprompter\n*   **Type:** Structured Speech Composer.\n*   **Layout:** A speech-writing workspace with a central text editor and a sidebar tracking 'Pacing', 'Word Count', and 'Key Claim Inclusions.'\n*   **Interactivity:** As the student writes their testimony, the tool highlights segments matching 'The Hook', 'The Data', and 'The Ask.' A 2-minute progress bar shows if the speech exceeds public comment time limits.\n\n---\n\n## 4. Interactive Learning Sections: The Testimony Pitch\n\n### Scenario Prompt\n\nYou are testifying before City Council on a bill to ban facial recognition. You have 30 seconds left. The chairperson asks if the city should study the issue for another year.\n\n### Interactive Choice\n*   **Option A:** Agree to the study. It builds a stronger consensus.\n*   **Option B:** Oppose the delay. Urge immediate vote because the algorithm is actively causing wrongful arrests.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Recommending a delay allows momentum to fade. Lawmakers often use 'studies' as political maneuvers to bury controversial bills.'\n*   *Feedback for Option B:* 'Correct. By opposing the study, you maintain urgency. You must highlight that delay means more residents risk wrongful arrest due to uncorrected algorithmic matching.'",
     "discussionQuestions": [
       "What makes local municipal policy more accessible than federal legislation?",
       "How can grassroots coalitions build technical auditing capacity?"

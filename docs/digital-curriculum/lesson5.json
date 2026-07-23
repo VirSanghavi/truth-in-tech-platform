@@ -1,0 +1,107 @@
+{
+  "id": "l-u1-5",
+  "unitId": "u-u1",
+  "title": "Lesson 5: Legislative Drafting & Public Testimony",
+  "order": 5,
+  "version": "1.0.0",
+  "status": "approved",
+  "tags": ["Advocacy", "Legislative Drafting", "Public Comment", "Local Government", "Civic Organizing"],
+  "competencies": ["Participating in informed public discussion", "Communicating about technology responsibly", "Understanding governance and accountability"],
+  "targetAgeGroup": "18-24 years",
+  "educationalLevel": "University students",
+  "difficulty": "Advanced",
+  "format": "Seminar",
+  "estimatedDuration": "90 minutes",
+  "requiredPriorKnowledge": "Lesson 4",
+  "keyConcepts": ["Ordinance Structure", "Public Comment", "Civic Testimony", "Advocacy Brief", "Enacting Clause"],
+  "essentialQuestions": [
+    "How do local citizens translate tech concerns into binding municipal regulations?",
+    "What strategies ensure that public testimony influences elected officials?",
+    "What is the legislative structure of a municipal technology ordinance?"
+  ],
+  "learningObjectives": {
+    "knowledge": [
+      "Explain the legislative structure of a municipal ordinance (title, scope, enforcement).",
+      "Describe the rules and time constraints of public comment procedures at city council hearings."
+    ],
+    "skills": [
+      "Draft legally precise regulatory clauses and public testimonies."
+    ],
+    "judgment": [
+      "Evaluate the effectiveness of different civic advocacy approaches (e.g. litigation, public education, direct testimony)."
+    ],
+    "application": [
+      "Draft a complete Written Public Testimony and policy pitch brief."
+    ],
+    "reflection": [
+      "Consider your role and agency as a civic participant in technology governance."
+    ]
+  },
+  "vocabulary": [
+    {
+      "word": "Enacting Clause",
+      "definition": "The formal phrase in a bill stating that the legislature authorizes the following text as law (e.g., 'Be it enacted by the City Council...')."
+    },
+    {
+      "word": "Public Comment",
+      "definition": "A designated period during public meetings where residents can address governing bodies directly regarding local policies."
+    },
+    {
+      "word": "Private Right of Action",
+      "definition": "A statutory provision that allows individual citizens to file lawsuits to enforce public laws."
+    }
+  ],
+  "instructionalExplanation": "# Unit 1, Lesson 5: Legislative Drafting and Public Testimony\n\n## 1. Professional Lesson Introduction\n\n### Taking the Floor\n\nAll your work in this unit—auditing due process, analyzing biometrics, calculating disparate impact, and reviewing model cards—leads to this moment: civic action. In a democracy, technical expertise is meaningless if it remains locked in a lab. To protect public safety and civil rights, we must translate technical findings into binding laws and communicate them to elected officials. Today, we step into the halls of government, learning how to draft local ordinances and deliver testimonies that influence policy.\n\n---\n\n## 2. Detailed Instructional Content: Civic Actions & Legislative Precision\n\n### The Anatomy of an Ordinance\n\nA municipal ordinance is local law. To be enforceable, it must follow a precise legislative structure:\n1.  **The Title:** A clear summary of the ordinance's content.\n2.  **Enacting Clause:** The formal authorization statement.\n3.  **Definitions:** Explicitly defining all technical terms to prevent legal loopholes.\n4.  **Prohibitions & Scope:** What actions or technologies are banned or regulated, and which agencies are subject to the rules.\n5.  **Enforcement & Remedies:** The penalties for violations and the paths for consumer recourse (e.g., private right of action).\n\n### Delivering Effective Testimony\n\nAt city council hearings, citizens are typically allocated exactly **two to three minutes** to deliver public comments. To influence lawmakers, your testimony must be structured:\n*   **The Hook:** State your name, residency, and position on the bill immediately.\n*   **The Data:** Reference empirical facts (e.g., 'Our audit of the city's housing algorithm revealed a 15% bias rate...').\n*   **The Story:** Highlight the human impact of the policy.\n*   **The Ask:** State the exact legislative action you demand (e.g., 'Vote yes on Ordinance 123').\n\n---\n\n## 3. Visual Callouts & Screen Descriptions\n\n### Screen Component 1: The Public Testimony Teleprompter\n*   **Type:** Structured Speech Composer.\n*   **Layout:** A speech-writing workspace with a central text editor and a sidebar tracking 'Pacing', 'Word Count', and 'Key Claim Inclusions.'\n*   **Interactivity:** As the student writes their testimony, the tool highlights segments matching 'The Hook', 'The Data', and 'The Ask.' A 2-minute progress bar shows if the speech exceeds public comment time limits.\n\n---\n\n## 4. Interactive Learning Sections: The Testimony Pitch\n\n### Scenario Prompt\n\nYou are testifying before City Council on a bill to ban facial recognition. You have 30 seconds left. The chairperson asks if the city should study the issue for another year.\n\n### Interactive Choice\n*   **Option A:** Agree to the study. It builds a stronger consensus.\n*   **Option B:** Oppose the delay. Urge immediate vote because the algorithm is actively causing wrongful arrests.\n\n### Immediate Feedback\n*   *Feedback for Option A:* 'Incorrect. Recommending a delay allows momentum to fade. Lawmakers often use 'studies' as political maneuvers to bury controversial bills.'\n*   *Feedback for Option B:* 'Correct. By opposing the study, you maintain urgency. You must highlight that delay means more residents risk wrongful arrest due to uncorrected algorithmic matching.'",
+  "discussionQuestions": [
+    "What makes local municipal policy more accessible than federal legislation?",
+    "How can grassroots coalitions build technical auditing capacity?"
+  ],
+  "interactiveActivities": [
+    {
+      "title": "Interactive Legislative Editor",
+      "instructions": "Draft and edit key clauses for a municipal algorithmic registry bill. Verify definition terms to close vendor loopholes.",
+      "duration": "30 minutes"
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "The Oakland Privacy Commission Ordinance (2019)",
+      "description": "In 2019, the Oakland Privacy Advisory Commission worked with local advocacy groups to draft a municipal ban on facial recognition. Grassroots organizers packed public hearings, delivered testimonies detailing database errors, and successfully secured a unanimous vote. The ordinance established a model for community-led technology oversight panels, showing the power of local civic advocacy.",
+      "discussionPrompt": "Why did local organizing succeed in passing this ban where federal legislation has stalled?"
+    }
+  ],
+  "realWorldExamples": [
+    "The Boston City Council public hearings on facial recognition bans (2020)."
+  ],
+  "debatePrompts": [
+    "Should public comment procedures be updated to allow virtual, pre-recorded video submissions at all council meetings?"
+  ],
+  "reflectionQuestions": [
+    "What local algorithmic issue in your city (e.g., traffic routing, housing) would you testify about?"
+  ],
+  "assessmentQuestions": [
+    {
+      "question": "Which component of an ordinance defines the specific penalties for system non-compliance?",
+      "answers": [
+        "Definitions",
+        "Enforcement & Remedies",
+        "Enacting Clause"
+      ],
+      "correctAnswer": "Enforcement & Remedies",
+      "rubric": "Verify understanding of legislative drafting structures."
+    }
+  ],
+  "instructorGuidance": "# Facilitation Guidance: Public Testimony Prep\n\n*   **Focus:** Force students to read their testimonies aloud with a timer. Help them edit filler phrases to keep the final speech under 120 seconds.",
+  "commonMisconceptions": [
+    "Myth: You must be a lawyer to draft local policy or testify. Fact: Local governments rely on testimonies from ordinary residents, students, and community advocates."
+  ],
+  "accessibilityConsiderations": "The speech editor supports voice-to-text input dictation for students with writing accommodations.",
+  "extensionActivities": [
+    "Review the public video records of your local City Council public comment hearings."
+  ],
+  "materialsRequired": ["City council comment guides", "Testimony draft sheets"],
+  "supportingResources": ["Oakland Privacy legislative templates and organizing guides"],
+  "instructionalFormat": "legislative advocacy seminar",
+  "portfolioArtifactName": "Written Public Testimony & Advocacy Brief",
+  "portfolioArtifactDescription": "A complete public comment speech draft and evidence brief prepared for a municipal committee hearing, structured for a 120-second delivery."
+}
