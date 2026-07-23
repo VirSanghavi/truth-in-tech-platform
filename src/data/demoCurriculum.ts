@@ -329,7 +329,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   "Prong 2: The high error rate and lack of hotlines create an unconstitutional risk of erroneous deprivation.",
                   "Prong 3: The government's interest overrides the individuals' claims."
                 ],
-                correctAnswer": "Prong 2: The high error rate and lack of hotlines create an unconstitutional risk of erroneous deprivation.",
+                correctAnswer: "Prong 2: The high error rate and lack of hotlines create an unconstitutional risk of erroneous deprivation.",
                 "rubric": "Grade short answers for (1) Identification of the Mathews balancing test prongs. (2) Logical application to database matching errors."
               }
             ],
@@ -433,7 +433,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   "Carpenter v. United States",
                   "Mathews v. Eldridge"
                 ],
-                correctAnswer": "Carpenter v. United States",
+                correctAnswer: "Carpenter v. United States",
                 "rubric": "Check for correct identification of the Carpenter ruling."
               }
             ],
@@ -537,7 +537,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   "Ratio: 1.33. Compliant.",
                   "Ratio: 0.80. Compliant."
                 ],
-                correctAnswer": "Ratio: 0.75. Non-compliant (fails the 80% rule).",
+                correctAnswer: "Ratio: 0.75. Non-compliant (fails the 80% rule).",
                 "rubric": "Assess short answers for step-by-step ratio calculations."
               }
             ],
@@ -641,7 +641,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   "Metrics",
                   "Training Data"
                 ],
-                correctAnswer": "Training Data",
+                correctAnswer: "Training Data",
                 "rubric": "Verify correct matching of model card components."
               }
             ],
@@ -745,7 +745,7 @@ export const DEMO_CURRICULA: Curriculum[] = [
                   "Enforcement & Remedies",
                   "Enacting Clause"
                 ],
-                correctAnswer": "Enforcement & Remedies",
+                correctAnswer: "Enforcement & Remedies",
                 "rubric": "Verify understanding of legislative drafting structures."
               }
             ],
