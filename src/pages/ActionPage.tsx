@@ -90,7 +90,7 @@ export default function ActionPage() {
         <Layout>
           {/* HERO SECTION */}
           <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden border-b border-white/10 group perspective-1000">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-[#020817] to-[#020817] scale-105 transition-transform duration-[10000ms] group-hover:scale-110"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-[#020817] to-[#020817] scale-105 transition-transform group-hover:scale-110" style={{ transitionDuration: "10000ms" }}></div>
             <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px] animate-[slideDown_60s_linear_infinite]" />
             <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[120px] mix-blend-screen pointer-events-none animate-pulse duration-10000" />
             
