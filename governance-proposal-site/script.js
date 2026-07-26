@@ -99,6 +99,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+
     // 2. TRANSPARENT Standard Risk Calculator
     const calcForm = document.getElementById('calculator-form');
     const calcResultCard = document.getElementById('calc-result-card');
@@ -107,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const calcResultDesc = document.getElementById('calc-result-desc');
     const calcMitigationTips = document.getElementById('calc-mitigation-tips');
 
-    const dimensions = ['truth', 'rep', 'access', 'net', 'safe', 'prec', 'acc', 'res', 'eq', 'inn', 'trust'];
+    const dimensions = ['truth', 'rep', 'access', 'safe', 'acc', 'eq', 'trust'];
 
     if (calcForm) {
         calcForm.addEventListener('input', () => {
@@ -124,15 +129,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Display live score preview
             if (answeredCount > 0) {
-                calcResultCard.classList.add('visible');
-                calcScoreValue.textContent = `${totalScore} / 55`;
+                calcResultCard.style.display = 'block';
+                calcScoreValue.textContent = `${totalScore} / 35`;
 
                 let status = '';
                 let statusClass = '';
                 let desc = '';
                 let tips = [];
 
-                if (totalScore >= 45) {
+                if (totalScore >= 30) {
                     status = 'GREEN (Approved for Deployment)';
                     statusClass = 'status-green';
                     desc = 'The automated system meets the highest ethical, legal, and transparency benchmarks under the TRANSPARENT standard. Deployment is approved with standard logging and annual audits.';
@@ -141,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         'Schedule the first annual algorithmic audit for 12 months post-deployment.',
                         'Publish the Model Card and completed AIA directly to the Houston Algorithmic Registry.'
                     ];
-                } else if (totalScore >= 30) {
+                } else if (totalScore >= 20) {
                     status = 'YELLOW (Conditional / Active Mitigation Required)';
                     statusClass = 'status-yellow';
                     desc = 'The system exhibits moderate risks or compliance gaps under the standard. Deployment is restricted and requires manual override safeguards, active monitoring, and a 6-month review cycle.';
@@ -164,7 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 calcResultStatus.textContent = status;
-                calcResultStatus.className = 'result-status ' + statusClass;
+                // Add custom classes or color highlights directly to styles
+                calcResultStatus.style.background = totalScore >= 30 ? 'rgba(16,185,129,0.1)' : (totalScore >= 20 ? 'rgba(245,158,11,0.1)' : 'rgba(239,68,68,0.1)');
+                calcResultStatus.style.borderColor = totalScore >= 30 ? 'var(--primary-glow)' : (totalScore >= 20 ? 'var(--warning)' : '#ef4444');
+                calcResultStatus.style.color = totalScore >= 30 ? '#10b981' : (totalScore >= 20 ? '#f59e0b' : '#ef4444');
                 calcResultDesc.textContent = desc;
 
                 // Render mitigation lists
@@ -175,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     calcMitigationTips.appendChild(li);
                 });
             } else {
-                calcResultCard.classList.remove('visible');
+                calcResultCard.style.display = 'none';
             }
         });
     }

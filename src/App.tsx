@@ -9,7 +9,6 @@ import FrameworkPage from "./pages/FrameworkPage";
 import ActionPage from "./pages/ActionPage";
 import EventsPage from "./pages/EventsPage";
 import AboutPage from "./pages/AboutPage";
-import CurriculumPage from "./pages/CurriculumPage";
 import ProposalPage from "./pages/ProposalPage";
 import NotFound from "./pages/NotFound";
 
@@ -28,7 +27,6 @@ const App = () => (
           <Route path="/action" element={<ActionPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/curriculum" element={<CurriculumPage />} />
           <Route path="/proposal" element={<ProposalPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
