@@ -565,37 +565,31 @@ export default function AboutPage() {
             </p>
           </RevealSection>
 
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto items-stretch">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
             {/* Long Nguyen (Left) */}
             <RevealSection animation="left" className="h-full">
-              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
+              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
+                <div className="relative aspect-square w-full overflow-hidden bg-black/40">
                   <img
                     src={founderImage}
                     alt="Long Nguyen"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
                 </div>
-                <div className="p-8 flex-1 flex flex-col justify-between">
+                <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-2">
+                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-1.5">
                       FOUNDER & DIRECTOR
                     </div>
-                    <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 tracking-tight">Long Nguyen</h3>
-                    <p className="text-sm font-medium text-emerald-400 mb-5">
+                    <h3 className="text-2xl font-bold text-white mb-1 tracking-tight">Long Nguyen</h3>
+                    <p className="text-xs font-semibold text-emerald-400 mb-4">
                       Youth AI Governance & International Policy
                     </p>
-                    <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
-                      <p>
-                        Long Nguyen founded TruthInTech to address the critical governance gap in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has represented youth perspectives at major international assemblies including the UN General Assembly (UNGA80), the United Nations STI Forum, and UNESCO's Learning Planet conference in Paris.
-                      </p>
-                      <p>
-                        With an interdisciplinary background spanning law, public policy, AI ethics, and global education, Long leads TruthInTech’s strategic outreach to ensure technology systems serve democratic values, civil liberties, and international public trust.
-                      </p>
-                    </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      Long Nguyen founded TruthInTech to address critical governance and accountability gaps in artificial intelligence. As a UN SDSN Youth Delegate, Long has represented youth AI perspectives at premier international assemblies including UNGA80, the United Nations STI Forum, and UNESCO's Learning Planet conference in Paris.
+                    </p>
                   </div>
-                  <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                  <div className="pt-4 mt-5 border-t border-white/5 flex items-center justify-between">
                     <span className="text-xs text-muted-foreground font-mono">Executive Leadership</span>
                     <a
                       href="https://www.linkedin.com/in/long-nguyen4/"
@@ -603,7 +597,7 @@ export default function AboutPage() {
                       rel="noopener noreferrer"
                       className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 transition-colors"
                     >
-                      LinkedIn Profile <ArrowRight className="w-3 h-3" />
+                      LinkedIn <ArrowRight className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
@@ -612,34 +606,28 @@ export default function AboutPage() {
 
             {/* Veera Gurusamy (Right) */}
             <RevealSection animation="right" delay={150} className="h-full">
-              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
+              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
+                <div className="relative aspect-square w-full overflow-hidden bg-black/40">
                   <img
                     src={veeraImage}
                     alt="Veera Gurusamy"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
                 </div>
-                <div className="p-8 flex-1 flex flex-col justify-between">
+                <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-2">
+                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-1.5">
                       LEGISLATIVE DIRECTOR
                     </div>
-                    <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 tracking-tight">Veera Gurusamy</h3>
-                    <p className="text-sm font-medium text-emerald-400 mb-5">
-                      Legislative Affairs, Congressional Policy & Civic Advocacy
+                    <h3 className="text-2xl font-bold text-white mb-1 tracking-tight">Veera Gurusamy</h3>
+                    <p className="text-xs font-semibold text-emerald-400 mb-4">
+                      Legislative Affairs, Congressional Policy & Advocacy
                     </p>
-                    <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
-                      <p>
-                        Veera Gurusamy serves as Legislative Director at TruthInTech, spearheading policy formulation and legislative engagement. He brings distinguished Capitol Hill experience from the Alliance for American Leadership in Washington, D.C.—meeting with Members of Congress and senior staff, authoring policy briefings and congressional leave-behinds, preparing bill summaries, and drafting newsletters distributed to over 10,000 congressional staffers.
-                      </p>
-                      <p>
-                        Veera also worked with CT State Representative Anthony Nolan observing General Assembly legislative sessions, leads the Connecticut chapter of the Budget Bridge Foundation drafting financial literacy policy papers for Senator Douglas McCrory, serves as Administrative Director for the High School Caucus, and won Best Delegate at Harvard Model Congress 2026. At TruthInTech, he leads legislative strategy to codify responsible AI standards into actionable public policy.
-                      </p>
-                    </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      Veera Gurusamy serves as Legislative Director at TruthInTech, spearheading policy formulation and legislative engagement. Bringing Capitol Hill and state legislative experience from the Alliance for American Leadership, CT General Assembly work, and Budget Bridge Foundation, Veera directs TruthInTech's legislative strategy to ensure responsible AI standards are codified into public policy.
+                    </p>
                   </div>
-                  <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                  <div className="pt-4 mt-5 border-t border-white/5 flex items-center justify-between">
                     <span className="text-xs text-muted-foreground font-mono">Legislative Affairs</span>
                     <a
                       href="https://www.linkedin.com/in/veera-gurusamy-1910a1344/"
@@ -647,7 +635,7 @@ export default function AboutPage() {
                       rel="noopener noreferrer"
                       className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 transition-colors"
                     >
-                      LinkedIn Profile <ArrowRight className="w-3 h-3" />
+                      LinkedIn <ArrowRight className="w-3 h-3" />
                     </a>
                   </div>
                 </div>

@@ -267,15 +267,6 @@ export default function EventsPage() {
                     Watch Recording <Play className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
-                <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
-                  <a
-                    href="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/view?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Drive <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
               </div>
             </div>
             <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center group shadow-2xl">
