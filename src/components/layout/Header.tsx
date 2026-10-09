@@ -9,7 +9,6 @@ const navigation = [
   { name: "Framework", href: "/framework" },
   { name: "Action", href: "/action" },
   { name: "Events", href: "/events" },
-  { name: "AI Proposal", href: "/proposal" },
   { name: "About", href: "/about" },
 ];
 

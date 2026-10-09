@@ -29,6 +29,7 @@ import unStiHall from "@/assets/un_sti_hall.jpg";
 import unStiBannerPose from "@/assets/un_sti_banner_pose.png";
 import unStiMeeting from "@/assets/un_sti_meeting.png";
 import pm4theworldLogo from "@/assets/pm4theworld-logo.png";
+import ethicaiBanner from "@/assets/ethicai-banner.png";
 
 // Reusable animated section component
 const RevealSection = ({ children, className, delay = 0, direction = "up" }: { children: React.ReactNode, className?: string, delay?: number, direction?: "up" | "left" | "right" }) => {
@@ -277,14 +278,23 @@ export default function EventsPage() {
                 </Button>
               </div>
             </div>
-            <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center shadow-2xl">
-              <iframe
-                src="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/preview"
-                className="w-full h-full border-0"
-                allow="autoplay; encrypted-media; fullscreen"
-                allowFullScreen
-                title="EthicaAI Caribbean Fellowship — AI x High School Guest Speaker Session"
+            <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center group shadow-2xl">
+              <img
+                src={ethicaiBanner}
+                alt="Truth In Tech x EthicAI Caribbean: AI High School x Boardroom"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              <a
+                href="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                aria-label="Watch Recording"
+              >
+                <div className="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg transition-transform transform group-hover:scale-110">
+                  <Play className="w-6 h-6 fill-white ml-0.5" />
+                </div>
+              </a>
             </div>
           </RevealSection>
 

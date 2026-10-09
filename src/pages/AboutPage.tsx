@@ -4,6 +4,7 @@ import { ArrowRight, Globe, Users, MapPin, Target, BookOpen } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import founderImage from "@/assets/founder-headshot.png";
+import veeraImage from "@/assets/veera-gurusamy.jpg";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 
@@ -549,6 +550,113 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Executive Leadership Section */}
+      <section className="section-padding bg-background border-t border-white/5">
+        <div className="section-container">
+          <RevealSection className="max-w-3xl mx-auto text-center mb-16">
+            <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-3">
+              LEADERSHIP
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+              Executive Leadership
+            </h2>
+            <p className="text-muted-foreground text-base max-w-xl mx-auto">
+              Guiding TruthInTech’s global governance agenda, legislative advocacy, and youth-led policy frameworks.
+            </p>
+          </RevealSection>
+
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto items-stretch">
+            {/* Long Nguyen (Left) */}
+            <RevealSection animation="left" className="h-full">
+              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
+                  <img
+                    src={founderImage}
+                    alt="Long Nguyen"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                </div>
+                <div className="p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-2">
+                      FOUNDER & DIRECTOR
+                    </div>
+                    <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 tracking-tight">Long Nguyen</h3>
+                    <p className="text-sm font-medium text-emerald-400 mb-5">
+                      Youth AI Governance & International Policy
+                    </p>
+                    <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
+                      <p>
+                        Long Nguyen founded TruthInTech to address the critical governance gap in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has represented youth perspectives at major international assemblies including the UN General Assembly (UNGA80), the United Nations STI Forum, and UNESCO's Learning Planet conference in Paris.
+                      </p>
+                      <p>
+                        With an interdisciplinary background spanning law, public policy, AI ethics, and global education, Long leads TruthInTech’s strategic outreach to ensure technology systems serve democratic values, civil liberties, and international public trust.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                    <span className="text-xs text-muted-foreground font-mono">Executive Leadership</span>
+                    <a
+                      href="https://www.linkedin.com/in/long-nguyen4/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 transition-colors"
+                    >
+                      LinkedIn Profile <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </RevealSection>
+
+            {/* Veera Gurusamy (Right) */}
+            <RevealSection animation="right" delay={150} className="h-full">
+              <div className="bg-card rounded-2xl border border-white/10 overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col h-full group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
+                  <img
+                    src={veeraImage}
+                    alt="Veera Gurusamy"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                </div>
+                <div className="p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="text-primary font-mono text-xs tracking-widest uppercase font-bold mb-2">
+                      LEGISLATIVE DIRECTOR
+                    </div>
+                    <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 tracking-tight">Veera Gurusamy</h3>
+                    <p className="text-sm font-medium text-emerald-400 mb-5">
+                      Legislative Affairs, Congressional Policy & Civic Advocacy
+                    </p>
+                    <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
+                      <p>
+                        Veera Gurusamy serves as Legislative Director at TruthInTech, spearheading policy formulation and legislative engagement. He brings distinguished Capitol Hill experience from the Alliance for American Leadership in Washington, D.C.—meeting with Members of Congress and senior staff, authoring policy briefings and congressional leave-behinds, preparing bill summaries, and drafting newsletters distributed to over 10,000 congressional staffers.
+                      </p>
+                      <p>
+                        Veera also worked with CT State Representative Anthony Nolan observing General Assembly legislative sessions, leads the Connecticut chapter of the Budget Bridge Foundation drafting financial literacy policy papers for Senator Douglas McCrory, serves as Administrative Director for the High School Caucus, and won Best Delegate at Harvard Model Congress 2026. At TruthInTech, he leads legislative strategy to codify responsible AI standards into actionable public policy.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                    <span className="text-xs text-muted-foreground font-mono">Legislative Affairs</span>
+                    <a
+                      href="https://www.linkedin.com/in/veera-gurusamy-1910a1344/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 transition-colors"
+                    >
+                      LinkedIn Profile <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </RevealSection>
+          </div>
+        </div>
+      </section>
+
       {/* Values Section */}
       <section className="section-padding bg-secondary/30">
         <div className="section-container">
@@ -592,47 +700,6 @@ export default function AboutPage() {
               </RevealSection>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Founder Section */}
-      <section className="section-padding bg-background">
-        <div className="section-container">
-          <RevealSection>
-            <div className="max-w-5xl mx-auto bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
-              <div className="grid md:grid-cols-12 gap-0">
-                <div className="md:col-span-5 h-64 md:h-auto relative bg-secondary">
-                  <img
-                    src={founderImage}
-                    alt="Long Nguyen"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-primary/10" />
-                </div>
-                <div className="md:col-span-7 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
-                  <div className="mb-2 text-accent font-bold tracking-widest uppercase text-xs">
-                    Leadership
-                  </div>
-                  <h2 className="text-3xl font-bold text-primary mb-2 tracking-tight">Long Nguyen</h2>
-                  <p className="text-muted-foreground font-medium mb-6">Founder & Director</p>
-
-                  <div className="space-y-4 text-muted-foreground leading-relaxed">
-                    <p>
-                      Long Nguyen founded TruthInTech to address the critical governance gap
-                      in artificial intelligence. As a UN SDSN Forum Youth Delegate, Long has
-                      presented at major international forums including UNGA80 and UNESCO's
-                      Learning Planet 2026 conference.
-                    </p>
-                    <p>
-                      With a background spanning law, public policy, AI ethics, and global
-                      education, Long brings an interdisciplinary perspective to the challenge
-                      of ensuring technology serves democratic values.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </RevealSection>
         </div>
       </section>
 
