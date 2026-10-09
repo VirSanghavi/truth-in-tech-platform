@@ -248,6 +248,46 @@ export default function EventsPage() {
         </RevealSection>
 
         <div className="space-y-12">
+          {/* EthicaAI Caribbean Fellowship */}
+          <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
+            <div className="order-2 md:order-1">
+              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-4">Jamaica • September 2026</div>
+              <h2 className="text-3xl font-bold text-white mb-4">EthicaAI Caribbean Fellowship — AI x High School</h2>
+              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
+                Featured guest speaker and mentorship session with the EthicaAI Caribbean Fellowship, centering on youth participation in AI governance. TruthInTech worked directly with fellows to guide their proposals—advancing AI literacy and education among children in Jamaica, leveraging AI tools to support local farmers, and ensuring grassroots policy presented to legislators and decision-makers is clear, practical, and community-centered.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button className="rounded-full bg-white text-black hover:bg-gray-200" asChild>
+                  <a
+                    href="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Watch Recording <Play className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
+                  <a
+                    href="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Drive <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <div className="order-1 md:order-2 aspect-[16/9] bg-black rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center shadow-2xl">
+              <iframe
+                src="https://drive.google.com/file/d/1FqFKphFzYtAYef9hQztbMKqJkFMMMcYQ/preview"
+                className="w-full h-full border-0"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+                title="EthicaAI Caribbean Fellowship — AI x High School Guest Speaker Session"
+              />
+            </div>
+          </RevealSection>
+
           {/* PM4TheWorld International Webinar */}
           <RevealSection className="grid md:grid-cols-2 gap-12 items-center border border-white/10 bg-white/5 rounded-3xl p-8 hover:border-primary/50 transition-colors duration-500">
             <div className="order-2 md:order-1">
